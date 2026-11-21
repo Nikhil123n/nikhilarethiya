@@ -42,7 +42,7 @@ Verification covers full content and semantic availability, a visually empty 0% 
 
 ## Runtime configuration
 
-`src/data/site.ts` reads the browser-visible `PUBLIC_*` values documented in `.env.example`. A missing `PUBLIC_CONTACT_FORM_ENDPOINT` disables form submission. When configured, the browser submits the form directly to that endpoint, so validation, spam protection, and privacy controls belong to the receiving service.
+`src/data/site.ts` reads the browser-visible `PUBLIC_*` values documented in `.env.example`. An absolute HTTP(S) `PUBLIC_CONTACT_FORM_ENDPOINT` renders the form. Otherwise, a correspondence card links to the configured email or GitHub profile. The browser submits a configured web form directly to its endpoint, so server-side validation, spam protection, and privacy controls belong to the receiving service.
 
 Google Analytics is rendered from `src/app/layout.tsx` with `@next/third-parties/google`. Its current measurement ID is set directly in that file; no analytics environment variable is read.
 

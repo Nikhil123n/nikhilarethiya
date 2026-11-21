@@ -33,16 +33,15 @@
   --cursor-x: 0;
   --cursor-y: 0;
   --font-logo: var(--font-permanent-marker), "Comic Sans MS", cursive;
-  --font-heading: var(--font-permanent-marker), var(--font-bangers), "Comic Sans MS", cursive;
+  --font-heading: var(--font-permanent-marker), "Comic Sans MS", cursive;
   --font-body: var(--font-kalam), var(--font-patrick-hand), system-ui, sans-serif;
   --font-marker: var(--font-permanent-marker), "Comic Sans MS", cursive;
-  --font-display: var(--font-bangers), Impact, fantasy;
   --font-hand: var(--font-patrick-hand), var(--font-kalam), "Comic Sans MS", cursive;
   --font-sketch: var(--font-patrick-hand), var(--font-kalam), "Comic Sans MS", cursive;
   --font-sketch-caps: var(--font-patrick-hand-sc), var(--font-patrick-hand), var(--font-kalam), "Comic Sans MS", cursive;
   --font-education-heading: var(--font-patrick-hand-sc), var(--font-patrick-hand), var(--font-kalam), "Comic Sans MS", cursive;
   --font-education-body: var(--font-patrick-hand), var(--font-kalam), "Comic Sans MS", cursive;
-  --font-ui: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+  --font-ui: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
 * {
@@ -947,7 +946,7 @@ textarea:focus-visible {
   border: 0;
   border-radius: 4px 7px 5px 6px;
   background:
-    url("/assets/artifacts/08-textures-background/transparent-png/notebook-paper-texture-soft.png") center / 210px 190px repeat,
+    var(--paper-grain) center / 440px repeat,
     linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 45%),
     rgba(255, 252, 244, 0.9);
   background-blend-mode: multiply, normal, normal;
@@ -3210,7 +3209,7 @@ textarea:focus-visible {
   border-radius: 18px 14px 20px 15px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent 48%),
-    url("/assets/artifacts/08-textures-background/transparent-png/notebook-paper-texture-soft.png") center / 280px 210px repeat,
+    var(--paper-grain) center / 500px repeat,
     var(--experience-paper);
   box-shadow:
     0 14px 32px rgba(36, 36, 35, 0.09),
@@ -3770,7 +3769,7 @@ textarea:focus-visible {
   border-radius: inherit;
   background:
     linear-gradient(178deg, #ffffff24 0%, #ffffff00 36%, #4738220d 100%),
-    url("/assets/artifacts/08-textures-background/transparent-png/notebook-paper-texture-soft.png") center / 280px 210px repeat;
+    var(--paper-grain) center / 500px repeat;
   mix-blend-mode: multiply;
   opacity: 0.24;
   pointer-events: none;
@@ -5102,7 +5101,7 @@ textarea:focus-visible {
   padding: 14px clamp(28px, 4.5vw, 70px);
   border-top: 2px solid rgba(36, 36, 35, 0.14);
   background:
-    url("/assets/artifacts/08-textures-background/transparent-png/notebook-paper-texture-soft.png") center / 360px 260px repeat,
+    var(--paper-grain) center / 640px repeat,
     rgba(248, 239, 227, 0.9);
   background-blend-mode: multiply, normal;
   color: var(--ink);

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 type TiltCardProps = {
   children: ReactNode;
@@ -14,13 +15,7 @@ export function TiltCard({
   className,
   baseRotate = "var(--tilt-base-rotate, 0deg)",
 }: TiltCardProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const [hasHydrated, setHasHydrated] = useState(false);
-  const reduceTiltMotion = hasHydrated && prefersReducedMotion;
-
-  useEffect(() => {
-    setHasHydrated(true);
-  }, []);
+  const reduceTiltMotion = usePrefersReducedMotion();
 
   return (
     <motion.div
@@ -30,18 +25,18 @@ export function TiltCard({
         transformPerspective: 1100,
         transformStyle: "preserve-3d",
       }}
+      animate={{ y: 0, rotateX: 0, rotateY: 0, scale: 1 }}
       whileHover={
         reduceTiltMotion
           ? undefined
           : {
-              y: -12,
-              scale: 1.01,
-              rotateX: 0.75,
-              rotateY: -0.65,
+              y: -5,
+              rotateX: 0.45,
+              rotateY: -0.4,
             }
       }
-      whileTap={reduceTiltMotion ? undefined : { y: -5, scale: 0.997 }}
-      transition={{
+      whileTap={reduceTiltMotion ? undefined : { y: -2, scale: 0.997 }}
+      transition={reduceTiltMotion ? { duration: 0 } : {
         type: "spring",
         stiffness: 145,
         damping: 20,

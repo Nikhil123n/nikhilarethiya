@@ -1,15 +1,12 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { motion, useScroll } from "motion/react";
 
-type SceneProgressProps = {
-  progress: number;
-};
-
-export function SceneProgress({ progress }: SceneProgressProps) {
+export function SceneProgress() {
+  const { scrollYProgress } = useScroll();
   return (
-    <div className="scene-progress" style={{ "--progress": `${progress}%` } as CSSProperties} aria-hidden="true">
-      <span className="scene-progress-fill" />
+    <div className="scene-progress" aria-hidden="true">
+      <motion.span className="scene-progress-fill" style={{ scaleX: scrollYProgress, originX: 0 }} />
     </div>
   );
 }

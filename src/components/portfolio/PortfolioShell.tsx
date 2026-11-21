@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { MotionConfig, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { MotionConfig } from "motion/react";
 import type {
   Certification,
   EducationEntry,
@@ -23,6 +23,7 @@ import { ReactiveAvatar } from "./ReactiveAvatar";
 import { SceneProgress } from "./SceneProgress";
 import { ToolkitSection } from "./ToolkitSection";
 import { Topbar } from "./Topbar";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 type PortfolioShellProps = {
   navItems: NavItem[];
@@ -45,41 +46,10 @@ export function PortfolioShell({
   education,
   experience,
 }: PortfolioShellProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [activeSceneId, setActiveSceneId] = useState(scenes[0]?.id ?? "home");
-  const [progress, setProgress] = useState(0);
-  const activeScene = useMemo(
-    () => scenes.find((scene) => scene.id === activeSceneId) ?? scenes[0],
-    [activeSceneId, scenes],
-  );
+  const activeScene = scenes.find((scene) => scene.id === activeSceneId) ?? scenes[0];
   const activeTarget = activeScene?.navTarget ?? "home";
-
-  useEffect(() => {
-    function updateProgress() {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const nextProgress = scrollHeight <= 0 ? 0 : Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100));
-      setProgress(Number(nextProgress.toFixed(2)));
-    }
-
-    let frame = 0;
-    function schedule() {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        updateProgress();
-      });
-    }
-
-    updateProgress();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, []);
 
   useEffect(() => {
     const elements = scenes
@@ -87,6 +57,8 @@ export function PortfolioShell({
       .filter((element): element is HTMLElement => Boolean(element));
 
     if (!elements.length) return;
+    let activeId = elements[0].id;
+    let frame = 0;
 
     function chooseCurrentScene() {
       const referenceY = Math.min(window.innerHeight * 0.38, 320);
@@ -109,53 +81,47 @@ export function PortfolioShell({
         }
       });
 
-      setActiveSceneId(current.id);
+      if (current.id !== activeId) {
+        activeId = current.id;
+        setActiveSceneId(current.id);
+      }
     }
 
-    const observer = new IntersectionObserver(() => chooseCurrentScene(), {
+    function schedule() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        chooseCurrentScene();
+      });
+    }
+
+    const observer = new IntersectionObserver(schedule, {
       threshold: [0, 0.18, 0.38, 0.62, 1],
     });
 
     elements.forEach((element) => observer.observe(element));
     chooseCurrentScene();
 
-    window.addEventListener("scroll", chooseCurrentScene, { passive: true });
-    window.addEventListener("resize", chooseCurrentScene, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
     return () => {
+      if (frame) window.cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener("scroll", chooseCurrentScene);
-      window.removeEventListener("resize", chooseCurrentScene);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [scenes]);
 
-  useEffect(() => {
-    if (reduceMotion) return;
-
-    function updateCursor(event: PointerEvent) {
-      const x = (event.clientX / window.innerWidth) * 2 - 1;
-      const y = (event.clientY / window.innerHeight) * 2 - 1;
-      document.documentElement.style.setProperty("--cursor-x", x.toFixed(4));
-      document.documentElement.style.setProperty("--cursor-y", y.toFixed(4));
-    }
-
-    window.addEventListener("pointermove", updateCursor, { passive: true });
-    return () => {
-      window.removeEventListener("pointermove", updateCursor);
-      document.documentElement.style.setProperty("--cursor-x", "0");
-      document.documentElement.style.setProperty("--cursor-y", "0");
-    };
-  }, [reduceMotion]);
-
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={reduceMotion ? "always" : "never"}>
       <div className="portfolio-shell" data-active-scene={activeSceneId}>
+        <a className="skip-link" href="#content" tabIndex={0}>Skip to content</a>
         <div className="paper-noise" aria-hidden="true" />
-        <div className="cursor-orb" aria-hidden="true" />
         <NotebookRail items={navItems} activeTarget={activeTarget} />
         <Topbar site={site} />
-        <SceneProgress progress={progress} />
+        <SceneProgress />
         {activeScene ? <ReactiveAvatar scene={activeScene} /> : null}
-        <main id="content">
+        <main id="content" tabIndex={-1}>
           <HeroSection site={site} />
           <AboutSection />
           <ToolkitSection skills={skills} certifications={certifications} />
@@ -165,8 +131,8 @@ export function PortfolioShell({
           <ContactSection site={site} />
         </main>
         <footer className="site-footer">
-          <span className="footer-copy">&copy; 2025 {site.displayName}. All rights reserved.</span>
-          <span className="footer-note">Built with passion. Framed with purpose.</span>
+          <span className="footer-copy">&copy; {new Date().getFullYear()} {site.displayName}. All rights reserved.</span>
+          <span className="footer-note">Made with care. Always a work in progress.</span>
         </footer>
       </div>
     </MotionConfig>

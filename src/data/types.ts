@@ -16,10 +16,11 @@ export type SceneMeta = {
 export type Project = {
   id: string;
   title: string;
+  category: string;
   description: string;
-  descriptionHighlights?: string[];
+  evidence: { value: string; label: string };
   tags: string[];
-  sketch: "dashboard" | "medical" | "neural";
+  sketch: "observability" | "case-graph" | "medical" | "recommendation" | "pipeline";
   githubUrl: string;
   liveDemoUrl?: string;
   demoUrl?: string;
@@ -42,6 +43,7 @@ export type EducationEntry = {
   school: string;
   date: string;
   degree: string;
+  gpa?: string;
   coursework?: string;
   icon: string;
 };

@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { ExperienceEntry } from "@/data";
 import { ExperienceStoryDiagram } from "./ExperienceStoryDiagram";
 import { NicExperienceCard } from "./NicExperienceCard";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -37,7 +37,7 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const roadRevealRef = useRef<SVGRectElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [hasHydrated, setHasHydrated] = useState(false);
   const [motionPreference, setMotionPreference] = useState<MotionPreference>("system");
   const reduceMotion =
@@ -253,19 +253,19 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
       <div className="experience-journey-stage" ref={stageRef}>
         <div className="experience-story-layout">
           <header className="experience-journey-heading">
-            <p className="experience-story-overline">Field notes · systems in motion</p>
+            <p className="experience-story-overline folio-kicker">04 / Field experience</p>
             <h2 id="experience-title" className="section-kicker">
               Professional Experience
             </h2>
             <p>
-              I follow the signal from public infrastructure to research systems—modernizing,
-              scaling, validating, and turning data into tools people can trust.
+              Four chapters in building software people can rely on. From public infrastructure
+              to research tools, each stop taught me something worth carrying forward.
             </p>
             {hasHydrated && (
               <button
                 className="experience-motion-toggle"
                 type="button"
-                aria-label={`Experience motion is ${reduceMotion ? "reduced" : "full"}. Activate to ${
+                aria-label={`Experience Motion: ${reduceMotion ? "Reduced" : "Full"}. Activate to ${
                   reduceMotion ? "play the scroll story" : "show the static story"
                 }.`}
                 aria-pressed={reduceMotion}
@@ -287,7 +287,8 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
           </ol>
 
           <div className="experience-road-scene" aria-hidden="true">
-            <p className="experience-route-caption">One living route · four system scales</p>
+            <p className="experience-route-caption">A route through real work</p>
+            <p className="experience-route-invitation">Follow the ink. Find the story.</p>
             <div className="experience-road-track">
               <svg className="experience-road" viewBox="0 0 1000 1600" focusable="false">
                 <defs>
@@ -358,7 +359,7 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
                         <p className="experience-stop-eyebrow">
                           Chapter {String(index + 1).padStart(2, "0")} · {entry.chapter}
                         </p>
-                        <time>{entry.date}</time>
+                        <span className="experience-date">{entry.date}</span>
                         <h3>{entry.role}</h3>
                         <p className="experience-company">{entry.company}</p>
                       </div>
@@ -390,7 +391,7 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
             <p>
               Public systems → reliable infrastructure → trusted data → human-centered research tooling.
             </p>
-            <span>Next stop: deeper study and education.</span>
+            <span>The work continues. So does the learning.</span>
           </aside>
         </div>
       </div>

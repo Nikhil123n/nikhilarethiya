@@ -7,6 +7,7 @@ This migration preserves the original static portfolio assets and copies them in
 | Type | Count |
 | --- | ---: |
 | PNG | 298 |
+| WebP | 2 |
 | SVG | 166 |
 | JPG | 8 |
 | JSON | 3 |
@@ -18,6 +19,8 @@ This migration preserves the original static portfolio assets and copies them in
 ## Primary Asset Groups
 
 - `avatars/` contains the seven transparent avatar illustrations plus the avatar contact sheet and manifest.
+- `avatars/working-at-desk-cutout.webp` is the cleaned working portrait used by the premium hero. The source PNG is preserved.
+- `materials/cotton-paper.webp` provides the generated cotton-paper grain shared by the page and loose sheets. Prompts and provenance are recorded in `premium-upgrade.md`.
 - `artifacts/01-homepage-layout/` contains separated homepage source crops, transparent PNGs, and recreated tech SVGs.
 - `artifacts/03-icons-doodles/` contains the hand-drawn icons, contact icons, education doodles, arrows, scribbles, and tech icon exports.
 - `artifacts/04-hand-drawn-ui-elements/` contains tape, sticky notes, paper clips, pushpins, buttons, bubbles, paper, and arrows.

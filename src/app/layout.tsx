@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import {
-  Bangers,
-  Comic_Neue,
-  Inter,
   Kalam,
   Patrick_Hand,
   Patrick_Hand_SC,
   Permanent_Marker,
-  Reenie_Beanie,
   Space_Grotesk,
 } from "next/font/google";
 import { siteConfig } from "@/data";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./styles/foundation-premium.css";
+import "./styles/opening-premium.css";
+import "./styles/projects-premium.css";
+import "./styles/chapters-premium.css";
+import "./styles/editorial-premium.css";
 
 const kalam = Kalam({
   subsets: ["latin"],
@@ -43,37 +44,10 @@ const permanentMarker = Permanent_Marker({
   display: "swap",
 });
 
-const bangers = Bangers({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bangers",
-  display: "swap",
-});
-
-const comicNeue = Comic_Neue({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-comic-neue",
-  display: "swap",
-});
-
-const reenieBeanie = Reenie_Beanie({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-reenie-beanie",
-  display: "swap",
-});
-
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
   display: "swap",
 });
 
@@ -82,11 +56,7 @@ const fontVariables = [
   patrickHand.variable,
   patrickHandSc.variable,
   permanentMarker.variable,
-  bangers.variable,
-  comicNeue.variable,
-  reenieBeanie.variable,
   spaceGrotesk.variable,
-  inter.variable,
 ].join(" ");
 
 export const metadata: Metadata = {
