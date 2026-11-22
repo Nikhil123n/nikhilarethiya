@@ -1,14 +1,23 @@
+"use client";
+
 import Image from "next/image";
+import { useRef } from "react";
+import { motion, useInView } from "motion/react";
 import { assets, type EducationEntry } from "@/data";
 import { MotionReveal } from "./MotionReveal";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 type EducationSectionProps = {
   education: EducationEntry[];
 };
 
 export function EducationSection({ education }: EducationSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const entered = useInView(sectionRef, { once: true, amount: 0.2 });
+  const reduceMotion = usePrefersReducedMotion();
+
   return (
-    <section id="education" className="scene section education-section education-premium" aria-labelledby="education-title">
+    <section ref={sectionRef} id="education" className="scene section education-section education-premium" aria-labelledby="education-title">
       <MotionReveal className="chapter-heading" rotate={false}>
         <p className="folio-kicker">05 / Foundations</p>
         <h2 id="education-title" className="folio-title">Education</h2>
@@ -20,7 +29,9 @@ export function EducationSection({ education }: EducationSectionProps) {
             <MotionReveal key={entry.school} delay={index * 0.06} rotate={false}>
               <article className="education-record">
                 <div className="education-record-topline">
-                  <span className="education-record-number">Study notes / 0{index + 1}</span>
+                  <span className="education-record-number">Study notes / 0{index + 1}
+                    <svg className="education-record-mark" viewBox="0 0 120 12" fill="none" aria-hidden="true"><motion.path d="M2 7C29 3 70 4 117 6M9 10C40 7 78 9 102 9" pathLength={1} initial={false} animate={{ pathLength: reduceMotion || entered ? 1 : 0 }} transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : index * 0.15 }} /></svg>
+                  </span>
                   <span className="education-date">{entry.date}</span>
                 </div>
                 <div className="education-record-body">

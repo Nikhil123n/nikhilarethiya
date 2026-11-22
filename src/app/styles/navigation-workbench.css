@@ -1,0 +1,87 @@
+.notebook-rail .tab,
+.notebook-rail .tab:is(:hover, .active) {
+  transform: rotate(var(--tab-rest-angle, -1.2deg));
+}
+
+.notebook-rail .tab:nth-child(even) {
+  --tab-rest-angle: 1.2deg;
+}
+
+.notebook-rail .tab span {
+  position: relative;
+  text-decoration: none;
+}
+
+.notebook-rail .tab span::after {
+  position: absolute;
+  right: -1px;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  border-radius: 50% 25% 45% 20%;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0) rotate(-1deg);
+  transform-origin: left center;
+  transition: transform 180ms ease-out;
+}
+
+.notebook-rail .tab:is(:hover, :focus-visible, .active) span::after {
+  transform: scaleX(1) rotate(-1deg);
+}
+
+.notebook-rail .tab img,
+.top-socials a svg {
+  transform: translateY(0) rotate(0deg);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.top-socials a:is(:hover, :focus-visible) {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .notebook-rail .tab:hover img {
+    transform: translateY(-1px) rotate(-6deg);
+  }
+
+  .top-socials a:hover svg {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 900px) {
+  .notebook-rail .tab,
+  .notebook-rail .tab:nth-child(even) {
+    --tab-rest-angle: 0deg;
+  }
+
+  .notebook-rail .tab-nav {
+    scrollbar-width: thin;
+    scrollbar-color: #82695180 transparent;
+    overscroll-behavior-x: contain;
+  }
+
+  .notebook-rail .tab-nav::-webkit-scrollbar {
+    display: block;
+    height: 3px;
+  }
+
+  .notebook-rail .tab-nav::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+    background: #82695180;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notebook-rail .tab,
+  .notebook-rail .tab:is(:hover, .active) {
+    transform: none;
+  }
+
+  .notebook-rail .tab span::after,
+  .notebook-rail .tab img,
+  .top-socials a svg {
+    transition: none;
+  }
+}

@@ -1,9 +1,8 @@
-# Portfolio interaction upgrade: proposed plan
+# Portfolio interaction upgrade: Living workbench
 
-Research and local tooling preparation, 2026-11-22. The user selected **Living
-workbench** and **inline project case notes** after reviewing the options. This plan
-describes the next implementation pass; no interaction redesign is implemented by
-this change.
+Research and implementation, 2026-11-22. The user selected **Living workbench** and
+**inline project case notes**, then approved the implementation. The contracts below
+record that direction; the implementation record describes the delivered behavior.
 Publication remains local until the user changes that instruction.
 
 ## Brief and visual authority
@@ -25,7 +24,7 @@ doodles or paper shadows does not justify removing an intentionally established
 sketchbook. It asks us to make the specific materials convincing: real texture,
 coherent lighting, deliberate linework and useful illustrations.
 
-## What the current implementation tells us
+## Baseline observations before this pass
 
 Source inspection found useful foundations and several opportunities:
 
@@ -115,7 +114,7 @@ MCP and official sources. Searchable skill data can lag installed framework vers
 | **Navigation:** locate the current chapter | Attached tabs answer hover/focus with a short pencil mark; selection settles into a clear active state. | Stable hit targets; native anchors and focus movement; direct-link/back navigation retained. | `Topbar`, `NotebookRail`, `SketchButton` |
 | **Hero:** meet the maker and enter the work | One desk/portrait settling sequence; a paper note pivots very slightly around its attachment; a separate shadow responds to lift. | Content visible immediately. Fine-pointer depth only, bounded to the illustration. Touch gets press feedback; reduced mode is composed and still. | `HeroSection`, `TiltCard`, opening styles |
 | **Buttons/links:** acknowledge intent | Paper compression for primary actions, a brief ink underline for text links, directional response where navigation has a direction. | Hover, focus, press, release and exit are designed separately. Move an inner surface, not the hit target. | Shared button/link primitives |
-| **About:** explain the working process | Three process marks activate in order; a return line completes the build loop. Counters settle once instead of repeatedly demanding attention. | Keep prose and final values available without JS. Reduced mode shows completed process and numbers. Confirm the replay change before implementation. | `AboutSection` |
+| **About:** explain the working process | Three process marks activate in order; a return line completes the build loop. Counters settle once instead of repeatedly demanding attention. | Keep prose and final values available without JS. Reduced mode shows completed process and numbers. | `AboutSection` |
 | **Toolkit:** connect tools to evidence | A selected tool can open a short inline note linking to a real project that uses it. Without verified mapping, retain a simple visible label and restrained feedback. | Explicit button/disclosure; equivalent tap/keyboard; never invent expertise or put essential information only on hover. | `ToolkitSection`, verified skill/project data |
 | **Projects:** explain what each system does | A visible “Run sketch” action plays a short conceptual sequence, settles and offers replay. A case-note disclosure can explain a source-backed decision. | No autoplay loop; interruptible and repeatable. Reduced mode shows labeled stages. Source links stay immediate. | `ProjectCard`, `ProjectDiagram`, `projects` data |
 | **Experience:** make chronology readable | Within each existing station: heading → one meaningful relationship → evidence → reading hold. Keep the current route, order and pin structure for initial refinement. | Test slow/fast scroll, reversal, direct anchors, resize and live motion preference changes. Natural flow on smaller/shorter viewports. | `ExperienceJourneySection`, `ExperienceStoryDiagram`, GSAP timeline |
@@ -238,9 +237,106 @@ page-wide behavior.
 6. **Explore the companion separately:** only after the underlying interactions work.
    Keep publication local unless explicitly authorized later.
 
-Direction and case-note behavior are now selected. The concrete next implementation
-slice is the hero, shared button and one project sketch. This task completes research,
-installation and planning; the code pass follows separately.
+The approved pilot covered the hero, shared button and Link-Shrink sketch before
+the interaction language was applied to the remaining chapters.
+
+## Implementation record
+
+The previous website and installed design skills are preserved at local commit
+`110d4e4` on `codex/sketchbook-premium`. This implementation lives on the separate
+`codex/living-workbench` branch. No remote publication is part of this pass.
+
+- **Material feedback:** stable outer button/card targets contain moving paper
+  surfaces. Fine-pointer cards respond with bounded angles and a separate shadow;
+  pins remain attached. Touch receives press feedback on actual controls. Reading
+  panels stay settled, with no perpetual floating loop.
+- **Opening and navigation:** the portrait and desk notes settle once. Button ink,
+  chapter marks and icons acknowledge input. Section links move keyboard focus;
+  mobile chapter tabs reveal the current chapter without scrolling the document.
+- **About:** process marks complete once. Counters start when the statistics grid
+  itself enters view, then stay settled. Final values remain available to assistive
+  technology, reduced-motion users and visitors without JavaScript.
+- **Toolkit:** native disclosures connect tools to exact matching project tags.
+  Unmapped tools remain readable labels. Project links retain native navigation.
+- **Projects:** all five conceptual diagrams have explicit Run/Stop/Replay controls
+  and inline case notes. Sequences stop offscreen, when the tab is hidden, or when
+  reduced motion is enabled. Reduced mode offers a static ordered explanation;
+  animation failure falls back to that explanation. In full motion, the explanation
+  opens with Run and remains after completion, avoiding a delayed layout change.
+  No live data is implied.
+- **Experience:** a short gradient at the existing reveal edge blends the road into
+  the paper. The single road, chronology, timeline, desktop pinning thresholds and
+  natural-flow fallback retain their existing structure.
+- **Closing:** education record marks complete once. Copy email reports actual
+  clipboard success or a useful fallback; opening a mail app never claims delivery.
+
+No new dependency, animation runtime or raster asset was needed for this pass.
+Motion owns local gestures/sequences, GSAP retains Experience, and CSS owns simple
+ink/focus transitions. Browser review caught conflicting SVG attribute/style owners
+and a mobile counter firing before the numbers were visible; regression checks now
+inspect intermediate rendered states as well as the completed UI.
+
+### Verification record
+
+- The optimized production build, standalone TypeScript check and whitespace check
+  pass. `npm audit` reports zero vulnerabilities; no dependency was added.
+- The production Chromium suite passes all 64 checks collected before the final
+  narrow-screen regression was added. It includes computed SVG visibility, actual
+  intermediate counting, Stop/Replay, offscreen cancellation, live reduced-motion
+  changes, native disclosures, keyboard navigation, clipboard success/failure and
+  readable content without JavaScript.
+- Independent source review found no remaining material correctness or security
+  issues after the counter and SVG fixes. No credential patterns were found in the
+  changed source, tests and documentation.
+- Desktop 1440×1000 and mobile 390×844 visual review covered every chapter, all five
+  active sketches, open notes, pin anchoring and the road reveal. A production
+  recording confirms that Run reveals the recap immediately and Stop/Replay does
+  not change card height or page scroll position afterward.
+- Narrow-screen review found an inherited no-wrap rule in the hero plan note.
+  Allowing normal wrapping preserves the paper and its content at 320px. Expanded
+  toolkit notes were checked in 21 visible states (seven tools across three engines)
+  and fit without clipping; closed disclosure geometry was excluded from that check.
+- After rebuilding the wrapping correction, all seven foundation tests pass,
+  including the new 320px regression. Chromium, Firefox and WebKit each pass the
+  320px layout check; larger 390, 768, 1024, 1200 and 1440px checks also pass. Road
+  reversal, direct entry, resizing, motion-toggle cleanup, touch and keyboard flows
+  retain their expected behavior across those engines.
+- Firefox and WebKit also pass four controlled-clock playback cases covering
+  Link-Shrink and DAIL: painted token/focus/route, token movement between sampled
+  times, decreasing route offset and Stop/reset. These establish functional states,
+  not smooth real-time playback. Both headless engines showed sparse real-time
+  animation frames in this Windows environment.
+- A local Firefox profile attributes most playback cost to its software renderer,
+  rather than JavaScript, style calculation or layout. The exact bundled Firefox
+  revision [disables hardware compositing in headless mode](https://github.com/mozilla-firefox/firefox/blob/f1b6c0f86b96b7e0688c26f65803576f27cdaf88/gfx/thebes/gfxPlatform.cpp#L2375).
+  Material, transform, containment, separate-SVG and Canvas prototypes did not
+  establish a useful full-page fix; none was applied to the application. Normal
+  hardware-accelerated Firefox/Safari smoothness remains unmeasured. The captured
+  profile identifies rendering cost, not a particular faulty graphics primitive.
+- A production Lighthouse 13.6.0 mobile snapshot reports Accessibility 100, Best
+  Practices 100 and SEO 100, with no failed checks. It excludes performance scoring
+  and is an automated structural audit, not assistive-device certification.
+- A separate quiet Chrome 157 production interaction trace at 1440×1000, DPR 1,
+  without CPU/network throttling or simultaneous video recording sampled 1,728
+  project-animation frames over 11 seconds: median 6.1ms, p95 6.2ms, maximum 36.3ms, with
+  no frame over 50ms. The observed Run interaction was 51ms; no long tasks were
+  observed after initial load. These are local lab observations, not field metrics.
+- A separate 5.28-second cold-cache landing trace measured LCP 249ms and CLS 0.00.
+  This is a landing-only result. The longer scripted jump/reversal trace recorded
+  CLS 2.55 at the Experience pin boundary; it must not be presented as a whole-session
+  zero-CLS result. Its late LCP candidate was a project card exposed by programmatic
+  scrolling before the first trusted input, so it is excluded from landing metrics.
+  A native PageDown/PageUp control confirmed the intended fixed stage through all
+  four chapters and natural exit/re-entry, without additional page-position
+  correction. Its three pin-boundary shift entries had recent user input, making
+  eligible keyboard-control CLS 0; this does not establish wheel-scroll CLS or the
+  absence of pin lifecycle shifts.
+
+Recordings, still frames, intermediate failure evidence and local browser reports
+are kept under `.playwright-mcp/workbench-review/`; Playwright runner artifacts are
+under ignored `test-results/`. These are local review evidence, not published assets.
+No contact message was sent. Physical-device testing, screen-reader hardware testing
+and numeric code coverage were not performed.
 
 ## Later character experiment
 

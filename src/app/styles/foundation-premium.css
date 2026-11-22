@@ -37,6 +37,118 @@
   width: 100%;
 }
 
+.paper-card {
+  position: relative;
+  min-width: 0;
+  perspective: 1100px;
+}
+
+.paper-card__surface {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.paper-card__shadow {
+  position: absolute;
+  inset: 8px 9px 3px;
+  z-index: 0;
+  border-radius: 3px;
+  box-shadow: 3px 12px 18px -5px #49351c38, 1px 4px 6px #49351c1a;
+  pointer-events: none;
+}
+
+.sketch-button.btn {
+  isolation: isolate;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  transition: color 140ms ease;
+}
+
+.sketch-button.btn::before {
+  display: none;
+}
+
+.sketch-button > .sketch-button__surface,
+.sketch-button > .sketch-button__content {
+  width: auto;
+  height: auto;
+  border: 0;
+}
+
+.sketch-button > .sketch-button__surface {
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border: 1px solid #79684c85;
+  border-radius: 2px 4px 3px 2px;
+  background: var(--paper-grain) center / 320px, #fff8e9;
+  box-shadow: 0 1px 1px #49351c30, 2px 4px 5px #49351c24, 4px 9px 14px -7px #49351c40;
+}
+
+.sketch-button > .sketch-button__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sketch-button.btn-primary > .sketch-button__surface {
+  border-color: #a32b24;
+  background: linear-gradient(#ffffff0d, #6a130a12), var(--paper-grain) center / 320px, var(--red-pencil);
+  background-blend-mode: normal, multiply, normal;
+  box-shadow: inset 0 1px 0 #fff4, 0 1px 1px #5c1d173d, 2px 4px 5px #49351c2b, 4px 9px 14px -7px #49351c40;
+}
+
+.sketch-button.btn-primary > .sketch-button__surface::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed #fff6;
+  border-radius: 1px;
+}
+
+.sketch-button.btn-line > .sketch-button__surface {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+.sketch-button.btn-line .sketch-button__content::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 2px;
+  background: var(--red-pencil);
+  transform: scaleX(0.24);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.sketch-button:focus-visible {
+  outline: 3px solid var(--blue-ink);
+  outline-offset: 6px;
+}
+
+.sketch-button:focus-visible .sketch-button__content::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sketch-button.btn-line:hover .sketch-button__content::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (forced-colors: active) {
+  .sketch-button > .sketch-button__surface { border-color: ButtonText; }
+  .sketch-button:focus-visible { outline-color: Highlight; }
+}
+
 .notebook-rail {
   background-image: url("/assets/artifacts/08-textures-background/svg/paper-texture.svg");
   background-size: 280px;

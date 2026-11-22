@@ -85,7 +85,6 @@ function captureHydrationErrors(page: Page) {
 }
 
 const finalStatValues = ["2+", "10+", "5+", "1000+", "24/7"];
-const zeroStatValues = ["0+", "0+", "0+", "0+", "0/7"];
 
 async function statValues(page: Page) {
   return page.locator("#about .stat-card strong").evaluateAll((values) =>
@@ -114,7 +113,7 @@ test("animates the portfolio stats once when they enter the viewport", async ({ 
 
   const stats = page.locator("#about .stat-card");
   await expect(stats).toHaveCount(5);
-  await expect.poll(() => statValues(page)).toEqual(zeroStatValues);
+  await expect.poll(() => statValues(page)).toEqual(finalStatValues);
 
   const cardGeometryBefore = await stats.evaluateAll((cards) =>
     cards.map((card) => {
@@ -123,7 +122,7 @@ test("animates the portfolio stats once when they enter the viewport", async ({ 
     }),
   );
 
-  await page.locator("#about").scrollIntoViewIfNeeded();
+  await page.locator("#about .stats-grid").scrollIntoViewIfNeeded();
   await expect.poll(() => statValues(page), { timeout: 3_000 }).toEqual(finalStatValues);
   await expect(page.locator("#about")).toHaveAttribute("data-count-state", "complete");
 
@@ -140,68 +139,53 @@ test("animates the portfolio stats once when they enter the viewport", async ({ 
   });
 
   await page.locator("#projects").scrollIntoViewIfNeeded();
-  await page.locator("#about").scrollIntoViewIfNeeded();
+  await page.locator("#about .stats-grid").scrollIntoViewIfNeeded();
   await page.waitForTimeout(200);
 
   expect(await statValues(page)).toEqual(finalStatValues);
   await expect(page.locator("#about")).toHaveAttribute("data-count-state", "complete");
 });
 
-test("replays the portfolio stats every 30 seconds and waits when offscreen", async ({ page }) => {
+test("keeps portfolio stats settled after time passes and on reentry", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.clock.install({ time: new Date("2026-08-09T12:00:00") });
   await page.goto("/");
 
   const about = page.locator("#about");
-  await expect.poll(() => statValues(page)).toEqual(zeroStatValues);
-  // Keep assertion and browser work from advancing the 30-second replay deadline.
+  await expect.poll(() => statValues(page)).toEqual(finalStatValues);
   await page.clock.pauseAt(new Date("2026-08-09T13:00:00"));
-  await about.scrollIntoViewIfNeeded();
+  await about.locator(".stats-grid").scrollIntoViewIfNeeded();
   await page.clock.runFor(2_400);
 
   await expect.poll(() => statValues(page)).toEqual(finalStatValues);
   await expect(about).toHaveAttribute("data-count-state", "complete");
-  await expect(about).toHaveAttribute("data-count-cycle", "0");
-
-  await page.clock.fastForward(29_000);
+  await page.clock.fastForward(60_000);
   expect(await statValues(page)).toEqual(finalStatValues);
-  await expect(about).toHaveAttribute("data-count-cycle", "0");
-
-  await page.clock.fastForward(1_000);
-  await expect(about).toHaveAttribute("data-count-cycle", "1");
-  await expect(about).toHaveAttribute("data-count-state", "counting");
-
-  await page.clock.runFor(2_400);
-  await expect.poll(() => statValues(page)).toEqual(finalStatValues);
   await expect(about).toHaveAttribute("data-count-state", "complete");
 
   await page.locator("#projects").scrollIntoViewIfNeeded();
   await page.clock.fastForward(30_000);
 
-  await expect(about).toHaveAttribute("data-count-cycle", "2");
-  await expect(about).toHaveAttribute("data-count-state", "idle");
-  await expect.poll(() => statValues(page)).toEqual(zeroStatValues);
+  await expect(about).toHaveAttribute("data-count-state", "complete");
+  expect(await statValues(page)).toEqual(finalStatValues);
 
-  await about.scrollIntoViewIfNeeded();
-  await expect(about).toHaveAttribute("data-count-state", "counting");
-  await page.clock.runFor(2_400);
-  await expect.poll(() => statValues(page)).toEqual(finalStatValues);
+  await about.locator(".stats-grid").scrollIntoViewIfNeeded();
+  await page.clock.runFor(200);
+  expect(await statValues(page)).toEqual(finalStatValues);
   await expect(about).toHaveAttribute("data-count-state", "complete");
 });
 
-test("counts the portfolio stats without spatial movement for reduced motion", async ({ page }) => {
+test("shows final portfolio stats without counting or spatial movement for reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("/");
 
   const about = page.locator("#about");
   await expect(about.locator(".stat-card")).toHaveCount(5);
-  await expect.poll(() => statValues(page)).toEqual(zeroStatValues);
-  await expect(about).toHaveAttribute("data-count-state", "idle");
+  await expect.poll(() => statValues(page)).toEqual(finalStatValues);
 
   await about.scrollIntoViewIfNeeded();
-  await expect(about).toHaveAttribute("data-count-state", "counting");
 
   const cardContentMotion = await about.locator(".stat-card__content").evaluateAll((cards) =>
     cards.map((card) => {
@@ -213,8 +197,7 @@ test("counts the portfolio stats without spatial movement for reduced motion", a
   expect(cardContentMotion).toEqual(
     Array.from({ length: 5 }, () => ({ opacity: "1", transform: "none" })),
   );
-  await expect.poll(() => statValues(page), { timeout: 3_000 }).toEqual(finalStatValues);
-  await expect(about).toHaveAttribute("data-count-state", "complete");
+  expect(await statValues(page)).toEqual(finalStatValues);
 });
 
 test("applies the approved warm paper surface and fine grain", async ({ page }) => {

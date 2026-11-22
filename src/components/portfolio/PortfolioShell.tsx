@@ -124,7 +124,7 @@ export function PortfolioShell({
         <main id="content" tabIndex={-1}>
           <HeroSection site={site} />
           <AboutSection />
-          <ToolkitSection skills={skills} certifications={certifications} />
+          <ToolkitSection skills={skills} certifications={certifications} projects={projects} />
           <ProjectsSection projects={projects} site={site} />
           <ExperienceJourneySection experience={experience} />
           <EducationSection education={education} />

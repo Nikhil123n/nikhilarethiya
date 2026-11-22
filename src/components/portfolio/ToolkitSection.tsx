@@ -1,13 +1,18 @@
-import { assets, type Certification, type SkillGroup } from "@/data";
+import { assets, type Certification, type Project, type SkillGroup } from "@/data";
 import { MotionReveal } from "./MotionReveal";
 import { PushPin } from "./PushPin";
 
 type ToolkitSectionProps = {
   skills: SkillGroup[];
   certifications: Certification[];
+  projects: Project[];
 };
 
-export function ToolkitSection({ skills, certifications }: ToolkitSectionProps) {
+function ToolFace({ symbol, label }: { symbol: string; label: string }) {
+  return <span className="toolkit-tool-face"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href={`${assets.sprites.toolkit}#${symbol}`} /></svg><span>{label}</span></span>;
+}
+
+export function ToolkitSection({ skills, certifications, projects }: ToolkitSectionProps) {
   return (
     <section id="toolkit" className="scene toolkit-strip-section toolkit-premium" aria-labelledby="toolkit-title">
       <MotionReveal className="chapter-heading" rotate={false}>
@@ -23,19 +28,25 @@ export function ToolkitSection({ skills, certifications }: ToolkitSectionProps) 
               <div className="toolkit-family" key={group.title}>
                 <h3><span aria-hidden="true">0{index + 1}</span>{group.title}</h3>
                 <ul className="toolkit-tools" aria-label={group.title}>
-                  {group.iconIds.map((icon) => (
-                    <li className="toolkit-tool" key={icon.symbol}>
-                      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-                        <use href={`${assets.sprites.toolkit}#${icon.symbol}`} />
-                      </svg>
-                      <span>{icon.label}</span>
-                    </li>
-                  ))}
+                  {group.iconIds.map((icon) => {
+                    const examples = projects.filter((project) => project.tags.includes(icon.label));
+                    return <li className="toolkit-tool" key={icon.symbol}>
+                      {examples.length ? (
+                        <details className="toolkit-evidence" data-tool={icon.label}>
+                          <summary><ToolFace {...icon} /><span className="toolkit-tool-cue" aria-hidden="true">+</span><span className="sr-only"> — see projects</span></summary>
+                          <div className="toolkit-evidence-note">
+                            <p>{icon.label} in the work</p>
+                            <ul>{examples.map((project) => <li key={project.id}><a href={`#project-${project.id}`}>{project.title}</a></li>)}</ul>
+                          </div>
+                        </details>
+                      ) : <ToolFace {...icon} />}
+                    </li>;
+                  })}
                 </ul>
               </div>
             ))}
           </div>
-          <p className="toolkit-ledger-footer">The right tool is the one that helps the idea hold up in practice.</p>
+          <p className="toolkit-ledger-footer">Open a marked tool to see where it appears in my projects.</p>
         </MotionReveal>
         <MotionReveal className="certifications-showcase" delay={0.08} rotate={false}>
           <article className="certifications-card certifications-card--toolkit">

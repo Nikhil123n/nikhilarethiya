@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { assets, type SiteConfig } from "@/data";
 import { MotionReveal } from "./MotionReveal";
 
@@ -12,6 +15,34 @@ function hasWebFormEndpoint(endpoint: string) {
   } catch {
     return false;
   }
+}
+
+function CopyEmail({ email }: { email: string }) {
+  const [ready, setReady] = useState(false);
+  const [state, setState] = useState<"idle" | "copying" | "copied" | "error">("idle");
+  useEffect(() => setReady(true), []);
+
+  const copy = async () => {
+    if (state === "copying") return;
+    setState("copying");
+    try {
+      await navigator.clipboard.writeText(email);
+      setState("copied");
+    } catch {
+      setState("error");
+    }
+  };
+
+  return <div className="contact-copy-control" data-copy-state={state}>
+    {ready ? <button className="contact-copy-email" type="button" onClick={copy} aria-disabled={state === "copying"}>
+      <span className="contact-copy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 7V4h11v14h-3M4 8h11v13H4z" /></svg></span>
+      <span>Copy email</span>
+      <span className="contact-copy-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m3 10 4 4 10-10" /></svg></span>
+    </button> : null}
+    <p className="contact-copy-status" role="status" aria-atomic="true">
+      {state === "copied" ? "Email copied. Ready to paste into your message." : state === "error" ? "Copy is unavailable here. Select the email address above, or open your email app." : state === "copying" ? "Copying email…" : ""}
+    </p>
+  </div>;
 }
 
 export function ContactSection({ site }: ContactSectionProps) {
@@ -31,6 +62,7 @@ export function ContactSection({ site }: ContactSectionProps) {
           {site.githubUrl ? <a className="contact-link" href={site.githubUrl} target="_blank" rel="noreferrer"><Image src={assets.doodles.github} alt="" width={34} height={34} aria-hidden="true" /><span>GitHub <span aria-hidden="true">↗</span></span></a> : null}
           {site.linkedinUrl ? <a className="contact-link" href={site.linkedinUrl} target="_blank" rel="noreferrer"><Image src={assets.doodles.linkedin} alt="" width={34} height={34} aria-hidden="true" /><span>LinkedIn <span aria-hidden="true">↗</span></span></a> : null}
         </div>
+        {site.contactEmail ? <CopyEmail email={site.contactEmail} /> : null}
       </MotionReveal>
       <MotionReveal className="contact-form-wrap" delay={0.08} rotate={false}>
         {hasWebFormEndpoint(site.contactFormEndpoint) ? (

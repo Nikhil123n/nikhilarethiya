@@ -15,6 +15,7 @@ import "./styles/opening-premium.css";
 import "./styles/projects-premium.css";
 import "./styles/chapters-premium.css";
 import "./styles/editorial-premium.css";
+import "./styles/navigation-workbench.css";
 
 const kalam = Kalam({
   subsets: ["latin"],

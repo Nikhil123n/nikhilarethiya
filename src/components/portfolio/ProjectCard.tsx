@@ -1,6 +1,7 @@
 import type { Project } from "@/data";
 import { ProjectDiagram } from "./ProjectDiagram";
 import { PushPin, type PushPinColor } from "./PushPin";
+import { TiltCard } from "./TiltCard";
 
 type ProjectCardProps = {
   project: Project;
@@ -8,8 +9,32 @@ type ProjectCardProps = {
   pinColor?: PushPinColor;
 };
 
+const caseNotes: Record<Project["sketch"], { title: string; body: string }> = {
+  observability: {
+    title: "Own the operating picture.",
+    body: "Self-hosted Prometheus and Grafana keep telemetry in the same stack. That also leaves the team responsible for metrics storage, alert rules and dashboards. Runbooks connect those signals to an operator's next step.",
+  },
+  "case-graph": {
+    title: "Make relationships explorable.",
+    body: "Cases connect to organizations, AI systems, courts and source documents in Neo4j. A review queue holds lower-confidence extractions for human approval before they become part of the research graph.",
+  },
+  medical: {
+    title: "Keep the source in view.",
+    body: "The project brings hybrid retrieval, entity extraction and confidence scoring into one document workflow. This sketch follows the relationship between the source material, retrieved context and an answer.",
+  },
+  recommendation: {
+    title: "Make a large set easier to compare.",
+    body: "Julia supports the project's data processing, filtering and visualization of New York City Airbnb listings. The sketch follows that progression from the listing data to a smaller set of options to explore.",
+  },
+  pipeline: {
+    title: "Keep the work visible as it moves.",
+    body: "The platform separates ingestion, orchestration and processing in a distributed workflow. Its monitoring interface helps follow the work across those stages; the sketch shows their relationship without live job data.",
+  },
+};
+
 export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardProps) {
   const demoHref = project.liveDemoUrl || project.demoUrl;
+  const note = caseNotes[project.sketch];
 
   return (
     <article
@@ -19,6 +44,7 @@ export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardPr
       tabIndex={-1}
     >
       <PushPin color={pinColor} className="project-card__pin project-folio__pin" />
+      <TiltCard className="project-folio__paper" surfaceClassName="project-folio__surface" baseRotate={index % 2 === 0 ? "0.3deg" : "-0.25deg"} pinned>
       <header className="project-folio__header">
         <p className="project-folio__category">
           <span className="project-folio__number">{String(index + 1).padStart(2, "0")}</span>
@@ -27,7 +53,7 @@ export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardPr
         <h3 id={`project-title-${project.id}`}>{project.title}</h3>
       </header>
 
-      <ProjectDiagram sketch={project.sketch} />
+      <ProjectDiagram sketch={project.sketch} title={project.title} />
 
       <div className="project-folio__body">
         <p className="project-folio__description">{project.description}</p>
@@ -38,6 +64,13 @@ export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardPr
         <ul className="project-folio__technologies" aria-label="Technologies">
           {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
         </ul>
+        <details className="project-case-note">
+          <summary>Case note <span className="project-case-note__mark" aria-hidden="true" /></summary>
+          <div className="project-case-note__body">
+            <strong>{note.title}</strong>
+            <p>{note.body}</p>
+          </div>
+        </details>
       </div>
 
       <footer className="project-folio__actions">
@@ -51,6 +84,7 @@ export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardPr
         ) : null}
         <span className="project-folio__annotation" aria-hidden="true">a closer look ↗</span>
       </footer>
+      </TiltCard>
     </article>
   );
 }

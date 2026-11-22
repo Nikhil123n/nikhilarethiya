@@ -37,6 +37,7 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const roadRevealRef = useRef<SVGRectElement | null>(null);
+  const roadEdgeRef = useRef<SVGRectElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const [hasHydrated, setHasHydrated] = useState(false);
   const [motionPreference, setMotionPreference] = useState<MotionPreference>("system");
@@ -95,7 +96,8 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
       const section = sectionRef.current;
       const stage = stageRef.current;
       const roadReveal = roadRevealRef.current;
-      if (!hasHydrated || !section || !stage || !roadReveal) return;
+      const roadEdge = roadEdgeRef.current;
+      if (!hasHydrated || !section || !stage || !roadReveal || !roadEdge) return;
 
       const chapters = gsap.utils.toArray<HTMLElement>(".experience-stop-callout", section);
       const chapterShells = gsap.utils.toArray<HTMLElement>(".experience-story-chapter", section);
@@ -126,6 +128,7 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
           clearProps: "all",
         });
         gsap.set(roadReveal, { attr: { height: 1600 } });
+        gsap.set(roadEdge, { attr: { y: 1600 } });
         return;
       }
 
@@ -157,6 +160,7 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
         };
 
         gsap.set(roadReveal, { attr: { height: 0 } });
+        gsap.set(roadEdge, { attr: { y: 0 } });
         gsap.set(chapterShells, { opacity: 0, y: 18, scale: 0.985 });
         gsap.set(chapterDetails, { opacity: 0, y: 10 });
         const openingChapter = chapterShells[0];
@@ -193,6 +197,7 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
 
         timeline.addLabel("intro", 0);
         timeline.to(roadReveal, { attr: { height: 1600 }, duration: 0.88, ease: "none" }, 0.02);
+        timeline.to(roadEdge, { attr: { y: 1600 }, duration: 0.88, ease: "none" }, 0.02);
 
         chapterShells.forEach((chapter, index) => {
           const start = chapterStarts[index] ?? 0.1 + index * 0.19;
@@ -292,6 +297,11 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
             <div className="experience-road-track">
               <svg className="experience-road" viewBox="0 0 1000 1600" focusable="false">
                 <defs>
+                  <linearGradient id="experience-road-edge" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="white" />
+                    <stop offset="0.45" stopColor="#b8b8b8" />
+                    <stop offset="1" stopColor="black" />
+                  </linearGradient>
                   <mask
                     id="experience-road-artifact-mask"
                     className="experience-road-mask"
@@ -310,6 +320,14 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
                       width="1000"
                       height="1600"
                       fill="white"
+                    />
+                    <rect
+                      ref={roadEdgeRef}
+                      x="0"
+                      y="1600"
+                      width="1000"
+                      height="140"
+                      fill="url(#experience-road-edge)"
                     />
                   </mask>
                 </defs>
