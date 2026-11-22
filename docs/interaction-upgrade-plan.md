@@ -1,0 +1,271 @@
+# Portfolio interaction upgrade: proposed plan
+
+Research and local tooling preparation, 2026-11-22. The user selected **Living
+workbench** and **inline project case notes** after reviewing the options. This plan
+describes the next implementation pass; no interaction redesign is implemented by
+this change.
+Publication remains local until the user changes that instruction.
+
+## Brief and visual authority
+
+Make the existing engineer's field notebook feel handled, responsive and alive.
+Preserve warm paper, pencil/ink, restrained red/blue/green annotation, Patrick Hand/SC
+typography, the illustrated portrait, chapter tabs, pushpins and continuous career
+road. Use material depth, texture, purposeful animation and precise input feedback
+to strengthen that identity. The previous visual work is recorded in
+[premium-upgrade.md](premium-upgrade.md).
+
+Working audience assumption: a recruiter should quickly understand the person and
+reach projects/contact; a technical reader should be able to explore real engineering
+decisions. Neither needs to complete an animation to read evidence or follow a link.
+The notebook can be playful while its claims remain exact.
+
+The user's brief overrides imported taste. A rule against generic cream backgrounds,
+doodles or paper shadows does not justify removing an intentionally established
+sketchbook. It asks us to make the specific materials convincing: real texture,
+coherent lighting, deliberate linework and useful illustrations.
+
+## What the current implementation tells us
+
+Source inspection found useful foundations and several opportunities:
+
+- `SketchButton` gives nearly every action the same small lift, rotation and press.
+  `TiltCard` supplies a uniform lift; `MotionReveal` repeats an 18px entrance.
+- The five project diagrams communicate different systems, but most animation is
+  shared dash movement. They can explain the actual project through input and response.
+- Hero, toolkit, education and contact largely settle into static content after entry.
+- About's five counters replay every 30 seconds, including with reduced spatial
+  motion. Decide explicitly whether to retain that prior behavior; the proposal is
+  stable values in reduced motion and at most one introductory count otherwise.
+- Pointer-depth CSS variables exist, but no pointer updater currently drives them.
+  Reintroducing bounded depth is a new choice, not automatically a bug fix.
+- Experience already owns a substantial four-chapter scroll story. It pins only at
+  least 1200px wide and 860px tall, uses one GSAP timeline and 3400–4600px of travel,
+  and has a natural-flow fallback. Preserve that architecture during the first slice.
+- The companion changes pose/art by section; a walking character would need an
+  authored movement system, assets and a separate review.
+
+These observations explain the proposed work; they are not a fresh performance score.
+
+### Live browser observations
+
+A separate browser owner inspected the running local site at 1440×1000 and 390×844:
+
+- The hero button's 2px lift/1-degree rotation was visible; the illustration moves
+  as one large layer. The current materials already establish the notebook identity.
+- Link-Shrink's settled hover produced little additional explanatory response.
+- Experience chapters advanced and reversed while pinned. The opening road panel
+  felt sparse, and a conspicuous horizontal clipping edge interrupted the road reveal.
+  Review that reveal's craft before proposing structural changes.
+- Mobile projects were readable, document width did not overflow, and Experience
+  had zero pin spacers. Reaching later fixed navigation tabs required horizontal
+  scrolling; assess discoverability and keyboard/touch access in the next pass.
+- No console errors or warnings appeared during this inspection.
+
+Short recordings are in ignored `test-results/research-hero-hover.mp4` and
+`test-results/research-experience-scroll.mp4`. This was a focused visual inspection,
+not a full regression, physical-device, wheel-scroll or performance test.
+
+## Three directions within the existing identity
+
+| Direction | Signature and story | Desktop | Mobile / reduced motion | Main risk |
+|---|---|---|---|---|
+| **Living workbench — selected** | Paper responds around pins; tools answer input; project sketches show a system doing work. Meet maker → inspect process → operate projects → follow career → correspond. | Natural page flow, bounded gestures, existing Experience road. | Clear press/selection states and explicit controls; stable final illustrations when reduced. | Every surface wobbling. Reserve movement for useful controls and a few authored beats. |
+| **Ink in motion** | Lines show cause and effect: input → processing → evidence. The page progressively explains the engineering. | Local drawing sequences and selected scroll annotations; sustained pinning stays in Experience. | Play an explanation on request or show its finished state. | Decorative path drawing that adds no understanding, or too much SVG painting. |
+| **Paper theatre** | Folios hinge, notes unfold and layers reveal useful details. The notebook acts as a miniature stage. | A small number of carefully composed depth/reveal moments. | Explicit disclosures in document flow; flat, fully readable reduced version. | Complexity, text distortion and elaborate transitions delaying access. |
+
+Selected direction: lead with Living workbench and test an explanatory ink sequence
+in one project. Paper theatre remains a possible later signature treatment. The
+other directions are retained as research alternatives, not additional scope.
+
+## Skill routing: use the right tool for the next decision
+
+Only load references relevant to the current section and task. The full installed
+catalog is not a checklist to execute every time.
+
+| Decision or phase | Lead | Supporting guidance | Concrete output |
+|---|---|---|---|
+| Understand the section and choose an intervention | Impeccable `shape`, `critique`, `audit` references | Existing content, screenshots, `better-layout`/`better-typography` when relevant | A small section brief: visitor action, focal moment, constraints, states and evidence |
+| Resolve a particular UX question | UI-UX-Pro-Max explicit domain/stack search | `better-accessibility`, official documentation | Applicable rule and a checked implementation consequence; reject irrelevant search hits |
+| Develop the material/motion idea | `motion-design`, Impeccable `animate`/`delight` | Taste motion reference as a selective second opinion | Trigger → action → settle → reverse/interrupt contract |
+| Build component gestures or local state transitions | Existing `motion` skill and Motion MCP | `better-ui`, installed React/Next documentation | One owner per animated property, reusable behavior where it genuinely repeats |
+| Change the Experience story | `portfolio-experience-story-director` | Relevant GSAP core/react/timeline/scrolltrigger/performance skills | Storyboard and responsive/reduced alternatives; major changes follow its concept process |
+| Check whether the result feels generic | Anthropic `frontend-design` | Original brief and rendered evidence | Independent critique of specific decisions, not a replacement palette/font kit |
+| Finish the slice | Impeccable `polish`, `adapt`, `optimize` | `web-design-guidelines`, accessibility, existing tests | Reviewed normal/reduced recordings and passing behavior checks |
+| Find a genuine capability gap | `find-skills` | Official repository and source inspection | A narrowly justified candidate; local install only if needed |
+
+Impeccable's [routing reference](../.agents/skills/impeccable/reference/routing.md)
+already explains its command selection. `find-skills` discovers new tools; this
+document supplies portfolio-specific orchestration. No extra workflow framework is
+needed. Existing browser tools substitute for imported launcher-specific capture
+commands; current review agents substitute for unregistered bundled agent roles.
+
+Taste's starter, global aesthetic restrictions, fixed viewport sections and fake
+contact defaults are outside this brief. UI-UX-Pro-Max should answer targeted questions;
+do not generate a new palette and font system for an already established portfolio.
+
+Before frontend implementation, run the project's pinned `modern-web-guidance`
+workflow and read relevant installed Next docs. Verify APIs through Context7/Motion
+MCP and official sources. Searchable skill data can lag installed framework versions.
+
+## Section-by-section interaction proposal
+
+| Surface and purpose | Proposed interaction | Input, fallback and limits | Main implementation surface |
+|---|---|---|---|
+| **Navigation:** locate the current chapter | Attached tabs answer hover/focus with a short pencil mark; selection settles into a clear active state. | Stable hit targets; native anchors and focus movement; direct-link/back navigation retained. | `Topbar`, `NotebookRail`, `SketchButton` |
+| **Hero:** meet the maker and enter the work | One desk/portrait settling sequence; a paper note pivots very slightly around its attachment; a separate shadow responds to lift. | Content visible immediately. Fine-pointer depth only, bounded to the illustration. Touch gets press feedback; reduced mode is composed and still. | `HeroSection`, `TiltCard`, opening styles |
+| **Buttons/links:** acknowledge intent | Paper compression for primary actions, a brief ink underline for text links, directional response where navigation has a direction. | Hover, focus, press, release and exit are designed separately. Move an inner surface, not the hit target. | Shared button/link primitives |
+| **About:** explain the working process | Three process marks activate in order; a return line completes the build loop. Counters settle once instead of repeatedly demanding attention. | Keep prose and final values available without JS. Reduced mode shows completed process and numbers. Confirm the replay change before implementation. | `AboutSection` |
+| **Toolkit:** connect tools to evidence | A selected tool can open a short inline note linking to a real project that uses it. Without verified mapping, retain a simple visible label and restrained feedback. | Explicit button/disclosure; equivalent tap/keyboard; never invent expertise or put essential information only on hover. | `ToolkitSection`, verified skill/project data |
+| **Projects:** explain what each system does | A visible “Run sketch” action plays a short conceptual sequence, settles and offers replay. A case-note disclosure can explain a source-backed decision. | No autoplay loop; interruptible and repeatable. Reduced mode shows labeled stages. Source links stay immediate. | `ProjectCard`, `ProjectDiagram`, `projects` data |
+| **Experience:** make chronology readable | Within each existing station: heading → one meaningful relationship → evidence → reading hold. Keep the current route, order and pin structure for initial refinement. | Test slow/fast scroll, reversal, direct anchors, resize and live motion preference changes. Natural flow on smaller/shorter viewports. | `ExperienceJourneySection`, `ExperienceStoryDiagram`, GSAP timeline |
+| **Education:** present a collected record | One small pencil bracket or record-stamp completion, followed by stillness. Real certificate details may use an explicit disclosure. | No fabricated credentials or decorative control affordances. Keep GPA and facts legible. | `EducationSection` |
+| **Contact:** help a real action complete | Envelope/arrow responds to focus/press. A copy-email action may acknowledge actual clipboard success and offer a failure fallback. | Opening a mail app must not say “sent.” Announce real status accessibly; never submit a form during design testing. | `ContactSection` |
+
+Project sketches should remain clearly **illustrative**, not simulated live metrics:
+
+- Link-Shrink: request → Flask → Postgres acknowledgement → monitoring/runbook branch.
+- DAIL: source records → entities and relationships → one explanatory cluster.
+- Medical Document AI: documents → retrieval → context → answer → supporting source.
+- Airbnb: example listings → a conceptual comparison/filter → settled comparison.
+- Neural pipeline: job → queue → worker → monitored completion.
+
+Check each sequence against the actual repository before writing new explanatory
+copy. Quantitative plots require real data, units and scope. No invented benchmarks,
+dashboards, testimonials or screenshots.
+
+### Card interaction contract
+
+Cards are an explicit part of the Living workbench pass. Their movement should
+express the object and the available action, with a clear response and a settled state:
+
+| Card type | Hover / focus | Press / activation | Exit and reduced motion |
+|---|---|---|---|
+| Project paper folio | Lift the inner paper surface slightly; shift the shadow beneath it; allow a small pointer-aware angle on fine-pointer devices. An ink mark identifies the available case-note action. | Brief compression, then open the selected inline case note beside the diagram. The separate Run sketch control plays the explanatory sequence. | Settle smoothly on pointer exit; keep the note open until explicitly closed. Reduced mode uses an ink/border state and immediate disclosure without tilt or lift. |
+| Pinned note or interactive tool card | A small damped pivot around the attachment point, with the pin staying anchored. Keyboard focus gets a clear ink outline and action label. | A concise paper press; reveal useful, verified detail only where a disclosure exists. | Return to the resting pose without a perpetual floating loop. Touch uses press/selection feedback; reduced mode keeps the static selection indicator. |
+| Reading-only record or panel | Preserve the material depth and readable composition without implying an unavailable action. | Any actual link or disclosure inside receives its own feedback. | Remain settled while the visitor reads. |
+
+Keep the pointer target and neighboring layout stable while an inner surface moves.
+Bound pointer tracking to the hovered card and stop it on exit, offscreen, or hidden
+tab. Review hover, edge entry/exit, focus, press, rapid repeat input and mobile tap.
+Do not let a parent tilt compete with a GSAP-controlled transform or distort text.
+The first project folio calibrates lift, angle, shadow and settling before reuse.
+
+## Material and technical contract
+
+Use scanned/generated texture assets and authored illustrations where they improve
+the material. Preserve existing art when it carries identity. Paper needs consistent
+contact shadows, restrained edge irregularity and plausible attachment points.
+Keep substantial texture and shadow work static; animate a separate layer's transform
+or opacity where suitable. Prototype expensive masks/filters only in a bounded region.
+
+Initial timing ranges for browser judgment: 100–150ms feedback, about 220–320ms to
+settle, 500–800ms for a deliberately illustrated beat. These are starting values,
+not rules to apply mechanically. Paper should not bounce like rubber. One focal
+movement should lead while surrounding content is quiet.
+
+| System | Ownership |
+|---|---|
+| CSS | Simple colour, underline and focus transitions |
+| Motion | Independent component gestures, local sequences and state transitions |
+| GSAP | Experience scroll progress, pinning and chapter choreography |
+| Lenis | One existing smooth-scroll driver; never add a second ticker alongside autoRaf |
+
+Do not let two systems write the same transform/opacity. Use separate nested surfaces
+when independent gestures coexist with a scroll-controlled parent. Motion values can
+avoid React renders per pointer frame. Stop decorative work offscreen/in hidden tabs;
+keep effects interruptible and clean up on unmount and breakpoint changes.
+
+Use SVG for interactive explanatory graphics. For genuinely raster motion, compare a
+short video with poster against GIF before selecting an asset format. Avoid adding
+another animation library, Framer site migration, WebGL engine, Rive runtime or paid
+plugin until a concrete prototype establishes a need.
+
+The user selected inline case notes beside project diagrams, preserving page context.
+Use explicit accessible disclosure controls and readable mobile flow. A focused
+case-study dialog is outside the selected first pass.
+
+## Browser evidence and acceptance
+
+Existing tools cover the needed work: Playwright MCP for exploratory input, local
+Playwright Test for repeatable cross-browser behavior, Chrome DevTools MCP for video
+and frame/performance diagnosis, Motion MCP and Context7 for API verification.
+No additional MCP server was installed.
+
+Assign one owner to each browser profile. A successful agent-session smoke check was
+followed by a profile-in-use error from another agent's Chrome instance. Use the
+owning session or separate isolated contexts; do not terminate unrelated browsers.
+Tool capability is not the same as readiness in every parallel agent session.
+
+For every changed interaction:
+
+1. Record idle → hover/focus → press → release → settled → exit, including an interrupted
+   and repeated activation. Inspect intermediate frames, not only final screenshots.
+2. Record slow forward scroll, reversal and fast passage for scroll-linked moments.
+   Capture normal and reduced motion using the same path and region.
+3. Check desktop 1440×1000, short desktop 1366×768, mobile 390×844 and 320px width.
+   Test Experience's breakpoint crossings, direct `#experience` entry and resize
+   while inside the scene; preserve single-pin creation and cleanup.
+4. Confirm keyboard order, visible focus, touch parity, stable hit targets, labels,
+   reduced-motion changes while active, no-JavaScript readability and no overflow.
+5. Measure production behavior separately from video recording: frames, long tasks,
+   paint/layout cost and layout shifts. Report local conditions; do not describe a
+   local result as real-user performance. Preserve the current loading budget and
+   reject unnecessary new client dependencies or unbounded loops.
+6. Run tests appropriate to changed behavior, then the existing production regression
+   and cross-engine checks for the integrated slice. Keep review videos/frames in the
+   existing ignored test/review output locations and record material findings in docs.
+
+For autoplay that meets WCAG's pause/stop/hide conditions, provide the required
+control. A future site-wide motion preference should govern the companion and
+decorative loops consistently. Do not rely on an Experience-only toggle for new
+page-wide behavior.
+
+## Delivery sequence and decision points
+
+1. **Calibrate one slice:** hero + shared button + one project sketch. Capture short
+   comparisons at normal/reduced motion and desktop/mobile. This determines motion
+   intensity and material response before broad propagation.
+2. **Build the interaction language:** navigation, shared feedback and optional
+   disclosures. Verify focus/touch/interruption before reusing them.
+3. **Develop the chapters:** About, Toolkit and Projects, followed by Education and
+   Contact. Review and fix each slice before moving on; preserve truthful content.
+4. **Refine Experience:** begin with pacing inside the existing story. If layout,
+   pinning, scroll distance, dependencies or metaphor change, follow the existing
+   story-director's exactly-three-concepts workflow before code changes.
+5. **Integrate and review:** independent visual/motion review, responsive and
+   cross-browser regression, production performance check, then final local preview.
+6. **Explore the companion separately:** only after the underlying interactions work.
+   Keep publication local unless explicitly authorized later.
+
+Direction and case-note behavior are now selected. The concrete next implementation
+slice is the hero, shared button and one project sketch. This task completes research,
+installation and planning; the code pass follows separately.
+
+## Later character experiment
+
+Start with one custom character study that belongs to the existing illustration style
+and one journey between two sections. Prototype idle → walk → anticipate → jump or
+rope descent → land → settle, including reverse-scroll behavior. Test whether it adds
+charm without covering text, links or controls.
+
+A 2D sprite or articulated SVG plus the existing GSAP MotionPath capability is a
+plausible first approach. Path geometry, pose timing, landing contact/shadow and
+resize behavior need custom work. No new character runtime is justified yet.
+
+Keep its movement corridor outside reading and hit-target regions; offer hide/pause,
+use a static reduced-motion alternative, stop offscreen work, and design a separate
+mobile treatment. Do not animate every pixel of scroll into a new pose or make the
+character necessary for navigation. ChatGPT Work Pets tools are for a different
+product and are not a website animation pipeline.
+
+## Research sources
+
+- [Impeccable routing and commands](https://github.com/pbakaus/impeccable/tree/b49177d32788f2dc585c42831d845dacf1ebed2c/.agents/skills/impeccable): diagnosis, scoped refinement and motion evidence.
+- [Taste motion reference](https://github.com/Leonxlnx/taste-skill/blob/f6b76575f949707b4e3c37cd86cb44b0b98643e8/skills/taste-skill/references/motion.md): selective interaction craft; project overrides are documented above.
+- [Motion values](https://motion.dev/docs/react-motion-value), [hover](https://motion.dev/docs/react-hover-animation), [accessibility](https://motion.dev/docs/react-accessibility): component input and reduced-motion implementation.
+- [GSAP matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/), [React cleanup](https://gsap.com/resources/React/), [MotionPath](https://gsap.com/docs/v3/Plugins/MotionPathPlugin/): responsive timelines and possible character path work.
+- [Lenis integration](https://github.com/darkroomengineering/lenis#gsap-scrolltrigger): preserve a single scroll driver.
+- [Playwright MCP](https://github.com/microsoft/playwright-mcp), [trace viewer](https://playwright.dev/docs/trace-viewer), [videos](https://playwright.dev/docs/videos), [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp): interaction evidence and browser tooling.
+- [Rendering animation efficiently](https://web.dev/articles/animations-guide), [video instead of GIF](https://web.dev/articles/replace-gifs-with-videos): asset and rendering choices to evaluate.
+- [Native dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog), [WCAG hover/focus content](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html), [pause/stop/hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [animation from interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions): interaction alternatives and user control.

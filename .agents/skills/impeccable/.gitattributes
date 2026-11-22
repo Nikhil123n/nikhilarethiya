@@ -1,0 +1,2 @@
+# Preserve the upstream Windows launcher requirement.
+scripts/impeccable.cmd text eol=crlf
