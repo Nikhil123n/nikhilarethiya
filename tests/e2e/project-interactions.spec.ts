@@ -136,7 +136,9 @@ test.describe("Project notes without JavaScript", () => {
     for (const id of projectIds) {
       const project = page.locator(`#project-${id}`);
       await expect(project.getByRole("img")).toBeVisible();
-      await expect(project.getByRole("link")).not.toHaveCount(0);
+      const sourceLinks = await project.getByRole("link").count();
+      const noSource = await project.locator(".project-folio__no-source").count();
+      expect(sourceLinks + noSource, "each project links its source or says none is available").toBeGreaterThan(0);
       const note = project.locator("details.project-case-note");
       await note.locator("summary").click();
       await expect(note.locator(".project-case-note__body")).toBeVisible();

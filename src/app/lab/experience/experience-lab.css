@@ -1,0 +1,635 @@
+/* Experience review page (/lab/experience) only. Every rule is scoped to the lab
+   page or to the polished variant, so this sheet cannot restyle the home page even
+   after client navigation keeps it loaded. */
+
+/* Review page chrome ------------------------------------------------------- */
+
+.experience-lab {
+  --lab-gutter: clamp(16px, 6vw, 92px);
+  overflow-x: clip;
+}
+
+.experience-lab-note {
+  position: relative;
+  isolation: isolate;
+  width: min(calc(100% - 2 * var(--lab-gutter)), 760px);
+  margin: clamp(28px, 5vw, 56px) var(--lab-gutter) 0;
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-0.3deg);
+}
+
+.experience-lab-note::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: var(--paper-grain) center / 440px, #f3dfa0;
+  background-blend-mode: multiply;
+  -webkit-mask: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.experience-lab-note::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 38%;
+  width: 96px;
+  height: 28px;
+  background: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / 100% 100% no-repeat;
+  transform: rotate(-4deg);
+}
+
+.experience-lab-note h1 {
+  margin: 0;
+  font-family: var(--font-sketch-caps);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.experience-lab-note > p:not(.folio-kicker) {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.4;
+}
+
+.experience-lab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+  font-family: var(--font-hand);
+  font-size: 18px;
+}
+
+.experience-lab-links a {
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.experience-lab-links a:first-child {
+  color: var(--red-ink);
+}
+
+/* Polished Experience variant --------------------------------------------- */
+
+.scene.experience-journey-section[data-variant="polished"] {
+  --polished-sheet: #fcf6ea;
+  --polished-pencil: rgb(10 10 10 / 56%);
+  --polished-pencil-soft: rgb(10 10 10 / 22%);
+  --polished-hand-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --deckle: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat;
+  --tape: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / 100% 100% no-repeat;
+
+  /* Progress row: pencil ruling and hand-lettered steps instead of UI dots. */
+  & .experience-progress-item {
+    padding-top: 15px;
+    border-top: 0;
+    background: linear-gradient(178deg, transparent 0 38%, var(--polished-pencil-soft) 42% 62%, transparent 66%) 0 0 / 100% 4px no-repeat;
+    color: var(--ink-muted);
+    font-family: var(--font-hand);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+
+  & .experience-progress-item::before {
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
+    background: var(--paper-2);
+  }
+
+  & .experience-progress-item > span {
+    font-size: 16px;
+  }
+
+  & .experience-progress-item[data-active="true"] {
+    color: var(--ink);
+    background: linear-gradient(176deg, transparent 0 26%, var(--red-pencil) 32% 58%, transparent 64%) 0 0 / 100% 5px no-repeat;
+  }
+
+  & .experience-progress-item[data-active="true"]::before {
+    border-color: var(--red-pencil);
+    background: var(--red-pencil);
+    box-shadow: none;
+    transform: rotate(-10deg);
+  }
+
+  /* Road page: a deckled, taped sheet sized so the road fills it. */
+  & .experience-road-scene {
+    /* Road artwork width: fills the page height, or the width on narrow pages. */
+    --road-width: min(100cqw, 66.67cqh);
+    /* Stations and notes scale with the road; the pinned page reaches the 46px maximum. */
+    --station-size: clamp(34px, calc(var(--road-width) * 0.08), 46px);
+    container-type: size;
+    isolation: isolate;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Natural flow (laptops under 860px tall, tablets): a taller page so the road reads larger. */
+  &:not([data-layout="pinned"]) .experience-road-scene {
+    height: clamp(330px, 56vw, 620px);
+  }
+
+  & .experience-road-scene::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: var(--paper-grain) center / 520px, var(--polished-sheet);
+    background-blend-mode: multiply;
+    -webkit-mask: var(--deckle);
+    mask: var(--deckle);
+    pointer-events: none;
+  }
+
+  & .experience-road-scene::after {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 18%;
+    z-index: 5;
+    width: 104px;
+    height: 28px;
+    background: var(--tape);
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+
+  & .experience-road-track {
+    top: 50%;
+    left: 50%;
+    width: var(--road-width);
+    height: auto;
+    aspect-ratio: 5 / 8;
+    transform: translate(-50%, -50%);
+  }
+
+  & .experience-road-artifact--ghost {
+    opacity: 0.2;
+  }
+
+  & .experience-route-caption {
+    top: 20px;
+    right: 24px;
+    left: auto;
+    color: var(--ink-muted);
+    font-family: var(--font-sketch-caps);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+
+  & .experience-route-invitation {
+    right: auto;
+    bottom: 18px;
+    left: 24px;
+  }
+
+  & .experience-route-station {
+    width: var(--station-size);
+    height: var(--station-size);
+    margin: calc(var(--station-size) / -2) 0 0 calc(var(--station-size) / -2);
+    box-shadow: var(--shadow-sm);
+  }
+
+  & .experience-route-station-number {
+    z-index: 1;
+  }
+
+  & .experience-route-station::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border: 2px solid var(--red-pencil);
+    border-radius: 46% 54% 42% 58% / 55% 44% 56% 45%;
+    opacity: 0;
+    transform: rotate(-14deg);
+    transition: opacity 180ms ease;
+    pointer-events: none;
+  }
+
+  &[data-active-chapter="nic"] .experience-route-station--nic::after,
+  &[data-active-chapter="sndl"] .experience-route-station--sndl::after,
+  &[data-active-chapter="un"] .experience-route-station--un::after,
+  &[data-active-chapter="hive"] .experience-route-station--hive::after {
+    opacity: 1;
+  }
+
+  /* Margin notes: the real chapter name and dates beside each stop. */
+  & .experience-route-station-note {
+    position: absolute;
+    top: calc(50% + var(--note-dy, 0) * var(--road-width));
+    display: grid;
+    gap: 1px;
+    width: max-content;
+    max-width: 150px;
+    color: var(--ink-muted);
+    font-family: var(--font-hand);
+    font-size: clamp(11px, calc(var(--road-width) * 0.025), 14px);
+    line-height: 1.15;
+    text-align: left;
+    transform: translateY(-50%) rotate(-1.5deg);
+    pointer-events: none;
+  }
+
+  & .experience-route-station-note > span {
+    color: var(--ink);
+    font-family: var(--font-sketch-caps);
+    font-size: clamp(13px, calc(var(--road-width) * 0.03), 17px);
+  }
+
+  /* Never closer than the station and its number badge. */
+  & .experience-route-station-note[data-side="right"] {
+    left: max(calc(50% + var(--note-dx, 0) * var(--road-width)), calc(100% + 14px));
+  }
+
+  & .experience-route-station-note[data-side="left"] {
+    right: max(calc(50% + var(--note-dx, 0) * var(--road-width)), calc(100% + 8px));
+    text-align: right;
+  }
+
+  &[data-active-chapter="nic"] .experience-route-station--nic .experience-route-station-note > span,
+  &[data-active-chapter="sndl"] .experience-route-station--sndl .experience-route-station-note > span,
+  &[data-active-chapter="un"] .experience-route-station--un .experience-route-station-note > span,
+  &[data-active-chapter="hive"] .experience-route-station--hive .experience-route-station-note > span {
+    color: var(--red-ink);
+  }
+
+  /* Story cards: deckled paper sheets with tape, not rounded white UI cards. */
+  & .experience-stop-callout.experience-story-card {
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: var(--paper-lift);
+  }
+
+  & .experience-stop-callout.experience-story-card::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: 0;
+    background: var(--paper-grain) center / 480px, var(--polished-sheet);
+    background-blend-mode: multiply;
+    mix-blend-mode: normal;
+    opacity: 1;
+    -webkit-mask: var(--deckle);
+    mask: var(--deckle);
+    pointer-events: none;
+  }
+
+  & .experience-stop-callout.experience-story-card:not(.experience-story-card--nic)::before {
+    top: -13px;
+    left: 30px;
+    z-index: 2;
+    width: 94px;
+    height: 27px;
+    background: var(--tape);
+    clip-path: none;
+    box-shadow: none;
+    transform: rotate(-3deg);
+  }
+
+  & .experience-story-card .experience-date {
+    font-family: var(--font-hand);
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  & .experience-story-metric {
+    border-top: 1.5px dashed var(--polished-pencil-soft);
+    border-bottom: 1.5px dashed var(--polished-pencil-soft);
+  }
+
+  & .experience-story-metric span {
+    color: var(--ink-soft);
+    font-family: var(--font-hand);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  /* Pencil-outlined tags in hand lettering. */
+  & .experience-tag,
+  & .experience-story-card--nic .experience-tag,
+  & .experience-story-card--nic .experience-nic-date {
+    min-height: 0;
+    padding: 3px 10px 4px;
+    border: 1.5px solid var(--polished-pencil);
+    border-radius: var(--polished-hand-radius);
+    background: none;
+    box-shadow: none;
+    color: var(--ink);
+    font-family: var(--font-hand);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+
+  & .experience-tag:nth-child(even) {
+    transform: rotate(0.8deg);
+  }
+
+  & .experience-tag:nth-child(odd) {
+    transform: rotate(-0.6deg);
+  }
+
+  & .experience-story-card--nic .experience-tags {
+    gap: 4px;
+  }
+
+  & .experience-story-card--nic .experience-tag {
+    gap: 3px;
+    padding: 2px 6px 3px 5px;
+    font-size: 13px;
+  }
+
+  /* The takeaway reads as a blue-pencil field note in the margin. */
+  & .experience-takeaway {
+    padding: 10px 0 0;
+    border-top: 1.5px dashed rgb(53 101 164 / 42%);
+    border-left: 0;
+    background: none;
+    color: var(--blue-ink);
+    font-family: var(--font-hand);
+    font-size: 17px;
+  }
+
+  & .experience-takeaway::before {
+    color: var(--blue-ink);
+    font-family: var(--font-sketch-caps);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+
+  /* NIC keeps its pushpin and sticky note; it moves onto the same deckled paper. */
+  & .experience-stop-callout.experience-story-card.experience-story-card--nic {
+    border: 0;
+    background: none;
+    box-shadow: var(--paper-lift);
+  }
+
+  & .experience-story-card--nic .experience-nic-date {
+    transform: rotate(0.4deg);
+  }
+
+  /* Synthesis: a taped yellow note on deckled paper. */
+  & .experience-synthesis {
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: var(--shadow);
+  }
+
+  & .experience-synthesis::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: var(--paper-grain) center / 440px, #f3dfa0;
+    background-blend-mode: multiply;
+    -webkit-mask: var(--deckle);
+    mask: var(--deckle);
+    pointer-events: none;
+  }
+
+  & .experience-synthesis::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    right: 22%;
+    width: 98px;
+    height: 28px;
+    background: var(--tape);
+    transform: rotate(4deg);
+  }
+}
+
+@media (min-width: 1200px) and (min-height: 860px) {
+  .scene.experience-journey-section[data-variant="polished"][data-layout="pinned"] {
+    & .experience-tag {
+      padding: 2px 9px 3px;
+      font-size: 14px;
+    }
+
+    & .experience-takeaway {
+      padding: 8px 0 0;
+      font-size: 16px;
+    }
+  }
+}
+
+@media (max-width: 719px) {
+  .scene.experience-journey-section[data-variant="polished"] {
+
+    & .experience-road-scene {
+      --station-size: 36px;
+    }
+
+    /* The cards below carry the same facts; the narrow page keeps only the route. */
+    & .experience-route-station-note,
+    & .experience-route-caption {
+      display: none;
+    }
+  }
+}
+
+/* Concept storyboards ------------------------------------------------------ */
+
+.experience-concepts {
+  display: grid;
+  gap: clamp(36px, 5vw, 64px);
+  padding: clamp(48px, 7vw, 96px) var(--lab-gutter) clamp(72px, 8vw, 120px);
+}
+
+.experience-concepts-header {
+  max-width: 760px;
+}
+
+.experience-concepts-header h2 {
+  margin: 0;
+  font-family: var(--font-sketch-caps);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.experience-concepts-header > p:not(.folio-kicker),
+.experience-concept-copy p {
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.4;
+}
+
+.experience-concepts code {
+  font-size: 0.85em;
+}
+
+.experience-concept {
+  display: grid;
+  gap: 18px;
+}
+
+.experience-concept-copy {
+  max-width: 820px;
+}
+
+.experience-concept-copy h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin: 0;
+  font-family: var(--font-sketch-caps);
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.experience-concept-copy h3 > span {
+  color: var(--red-ink);
+}
+
+.experience-concept-pick {
+  padding: 2px 10px 3px;
+  border: 1.5px solid var(--red-pencil);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  color: var(--red-ink);
+  font-family: var(--font-hand);
+  font-size: 16px;
+  font-style: normal;
+  transform: rotate(-2deg);
+}
+
+.experience-concept-signature strong {
+  color: var(--ink);
+  font-weight: 400;
+  font-family: var(--font-sketch-caps);
+}
+
+.experience-concept-frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 18px;
+  max-width: 1180px;
+}
+
+@media (max-width: 899px) {
+  .experience-concept-frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 519px) {
+  .experience-concept-frames { grid-template-columns: minmax(0, 1fr); }
+}
+
+.experience-concept-frame {
+  margin: 0;
+}
+
+.experience-concept-frame svg {
+  width: 100%;
+  height: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.experience-concept-frame figcaption {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.experience-concept-frame figcaption span {
+  color: var(--red-ink);
+  font-family: var(--font-sketch-caps);
+}
+
+.experience-concepts-gate {
+  max-width: 760px;
+  padding: 16px 20px;
+  border: 1.5px dashed rgb(177 45 36 / 55%);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.experience-concepts-gate strong {
+  color: var(--red-ink);
+  font-family: var(--font-sketch-caps);
+  font-weight: 400;
+}
+
+/* Storyboard drawing vocabulary: paper, pencil, ink, red and blue pencil. */
+.experience-concept-frame {
+  & text {
+    font-family: var(--font-hand);
+    fill: var(--ink);
+  }
+
+  & .ec-sheet { fill: var(--paper-2); stroke: rgb(10 10 10 / 24%); }
+  & .ec-drafting { fill: #fffaf0; stroke: rgb(10 10 10 / 30%); stroke-dasharray: 3 2; }
+  & .ec-card { fill: #fffaf0; stroke: rgb(10 10 10 / 34%); }
+  & .ec-pencil { fill: none; stroke: rgb(10 10 10 / 32%); stroke-width: 1; }
+  & .ec-dashed { stroke-dasharray: 3 3; stroke: var(--blue); }
+  & .ec-ink { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  & .ec-node { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.1; }
+  & .ec-red { fill: none; stroke: var(--red-pencil); stroke-width: 1.6; stroke-linecap: round; }
+  & .ec-stamp { fill: none; stroke: var(--red-pencil); stroke-width: 1.6; }
+  & .ec-wave { fill: none; stroke: var(--red-pencil); stroke-width: 1.6; stroke-linecap: round; }
+  & .ec-heading { font-family: var(--font-sketch-caps); font-size: 11px; }
+  & .ec-kicker { fill: var(--red-ink); font-family: var(--font-sketch-caps); font-size: 7.5px; }
+  & .ec-label { font-size: 9px; }
+  & .ec-metric { fill: var(--red-ink); font-family: var(--font-sketch-caps); font-size: 14px; }
+  & .ec-small { fill: var(--ink-muted); font-size: 7px; }
+  & .ec-small--blue { fill: var(--blue-ink); }
+  & .ec-annotation { fill: var(--red-ink); font-size: 8px; }
+  & .ec-note { fill: var(--blue-ink); font-size: 9px; }
+
+  & .ec-layer[data-state="hidden"] { display: none; }
+  & .ec-layer[data-state="pencil"] { opacity: 0.32; }
+  & .ec-layer[data-state="pencil"] .ec-annotation { fill: var(--ink-muted); }
+
+  & .ec-road-outline { fill: none; stroke: rgb(10 10 10 / 55%); stroke-width: 20; }
+  & .ec-road-fill { fill: none; stroke: #e9dfcd; stroke-width: 17; }
+  & .ec-road-centre { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 5; }
+  & .ec-post path { stroke: var(--ink); stroke-width: 1.4; }
+  & .ec-post rect { fill: #fffaf0; stroke: var(--ink); stroke-width: 1.1; }
+  & .ec-post text { font-family: var(--font-sketch-caps); font-size: 8px; text-anchor: middle; }
+  & .ec-post[data-state="future"] { opacity: 0.38; }
+  & .ec-post[data-state="active"] rect { fill: var(--yellow-note); stroke: var(--red-pencil); stroke-width: 1.6; }
+  & .ec-minimap circle { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1; }
+  & .ec-minimap circle[data-state="past"] { fill: var(--ink); }
+  & .ec-minimap circle[data-state="active"] { fill: var(--red-pencil); stroke: var(--red-pencil); }
+
+  & .ec-bar-ink { fill: var(--blue); opacity: 0.8; }
+  & .ec-bar-active { fill: var(--red-pencil); }
+  & .ec-cursor path { fill: var(--red-pencil); stroke: var(--red-pencil); stroke-width: 1.4; }
+}

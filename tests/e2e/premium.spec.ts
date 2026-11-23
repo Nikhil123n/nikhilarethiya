@@ -53,7 +53,11 @@ test("labels project destinations honestly", async ({ page }) => {
 
   for (const project of await projects.all()) {
     const links = project.getByRole("link");
-    expect(await links.count(), "Each project offers a way to learn more").toBeGreaterThan(0);
+    // A project without a public repository says so instead of linking elsewhere.
+    if ((await links.count()) === 0) {
+      await expect(project.locator(".project-folio__no-source")).toHaveText(/source not available/i);
+      continue;
+    }
     for (const link of await links.all()) {
       const destination = new URL((await link.getAttribute("href"))!);
       if (destination.hostname !== "github.com") continue;

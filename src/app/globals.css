@@ -3301,3 +3301,8 @@ html[data-motion="reduce"] *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* The tilted key-impact paper is drawn wider than its card; keep it inside 320px screens. */
+@media (max-width: 360px) {
+  .experience-nic-key-impact__paper { transform: scale(1.26, 1.9); }
+}

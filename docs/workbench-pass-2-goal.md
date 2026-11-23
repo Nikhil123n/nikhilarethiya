@@ -34,7 +34,7 @@ changelog records each change.
 - [x] Dead CSS removed: 299 rules / 80 classes with no source reference (CSS 6,703 → 4,510 lines), `--cursor-x/y`, unused `PaperNote` and `assets.cards`
 - [x] Contact "LET'S" apostrophe renders correctly
 - [x] Copy-email text ≥ 4.5:1 contrast (was 4.01:1)
-- [ ] Hero image preload warning gone at 390px
+- [x] Hero image preload warning gone at 390px (production: zero console warnings at 1440/390/320)
 - [x] `.playwright-mcp/` ignored; unused road drafts moved out of `public/`
 - [x] Medical Document AI shows "Source not available"; Neural pipeline links `Nikhil123n/SND_Lab`
 
@@ -62,9 +62,9 @@ changelog records each change.
 - [x] Interactive hero avatar: 2.5D chosen over three.js/Spline/Rive/Live2D (style fit, 0 KB new JS). Eyes follow the pointer, glance with scroll, wander when idle and blink; built from the original art (7.6 KB of iris patches); rest state matches the drawing
 
 ### 5. Experience lab (`/lab/experience`)
-- [ ] Polished variant: fuller road panel, card never half blank, paper-styled card/toggle
-- [ ] Three story-director concepts as storyboards with a recommendation
-- [ ] Home page Experience unchanged (verified)
+- [x] Polished variant: pencil underdrawing fills the road panel, dated margin notes per stop, cards arrive complete, paper materials (`variant="polished"`, lab only)
+- [x] Three story-director concepts (A The Route, Walked; B One System, Redrawn — recommended; C The Honest Calendar) as six-frame storyboards plus `docs/experience-concepts.md`; bigger change paused for the owner's pick
+- [x] Home page Experience unchanged: renders without `data-variant`, wheel-scroll CLS regression and Living Systems Road tests pass
 
 ### 6. Toolkit
 - [x] All toolkit icons pencil-tinted; colour returns on hover, focus and open (top-bar LinkedIn too)
@@ -75,9 +75,9 @@ changelog records each change.
 - [x] No native scrollbar under the tab bar; the scroll-into-view effect it needed was deleted
 
 ### 8. Integration
-- [ ] Typecheck, production build, Playwright suite pass
-- [ ] Screens at 1440×1000, 1366×768, 390×844, 320px; reduced motion on/off; console clean
-- [ ] `CHANGELOG.md` updated
+- [x] Typecheck, production build (5 static routes) and full Playwright suite (83/83 on Chromium) pass
+- [x] Screens at 1440×1000, 1366×768, 390×844, 320px; reduced motion on/off; production console clean; landing CLS 0, local LCP 192–368 ms; 320px overflow fixed
+- [x] `CHANGELOG.md` updated
 
 ## Proposal: About stats (not shipped)
 
