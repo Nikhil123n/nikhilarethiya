@@ -32,3 +32,6 @@ __pycache__/
 .pytest_cache/
 
 font_map.md
+
+# Local browser review evidence
+.playwright-mcp/

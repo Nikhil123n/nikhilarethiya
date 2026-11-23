@@ -31,8 +31,7 @@ export const projects: Project[] = [
     sketch: "medical",
     description: "An assistant for finding useful information in medical documents, bringing hybrid retrieval, entity extraction, and confidence scoring into one workflow.",
     evidence: { value: "Context before answers", label: "Hybrid retrieval and confidence scoring" },
-    githubUrl: "https://github.com/Nikhil123n/",
-    ctaLabel: "GitHub profile",
+    ctaLabel: "Source not available",
   },
   {
     id: "airbnb-recommendation-system",
@@ -53,7 +52,7 @@ export const projects: Project[] = [
     sketch: "pipeline",
     description: "A distributed workflow that moves neural data from ingestion through orchestration and processing, with a monitoring interface to follow the work.",
     evidence: { value: "A pipeline you can follow", label: "Ingestion, orchestration, and monitoring" },
-    githubUrl: "https://github.com/Nikhil123n/",
-    ctaLabel: "GitHub profile",
+    githubUrl: "https://github.com/Nikhil123n/SND_Lab",
+    ctaLabel: "View source",
   },
 ];

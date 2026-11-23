@@ -14,7 +14,7 @@ const experienceEntries = [
   },
   {
     id: "sndl",
-    date: "Mar 2025 - May 2025",
+    date: "Mar 2025 – May 2025",
     role: "Backend Software Engineer",
     company: "System Neural Development Lab",
     impact:
@@ -25,7 +25,7 @@ const experienceEntries = [
   },
   {
     id: "un",
-    date: "May 2025 - Aug 2025",
+    date: "May 2025 – Aug 2025",
     role: "Data Research Intern",
     company: "United Nations",
     impact:
@@ -36,7 +36,7 @@ const experienceEntries = [
   },
   {
     id: "hive",
-    date: "May 2025 - Dec 2025",
+    date: "May 2025 – Dec 2025",
     role: "Software Engineer",
     company: "HIVE Labs",
     impact:

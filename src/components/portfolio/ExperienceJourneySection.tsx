@@ -18,7 +18,7 @@ type ExperienceJourneySectionProps = {
 type MotionPreference = "system" | "full" | "reduce";
 
 const WIDE_STORY_QUERY = "(min-width: 1200px) and (min-height: 860px)";
-const ROAD_ARTIFACT_PATH = "/assets/artifacts/experience-road/sketchbook-road-diagonal-selected.png";
+const ROAD_ARTIFACT_PATH = "/assets/artifacts/experience-road/sketchbook-road-diagonal-selected.webp";
 
 const stopIconLabels: Record<string, string> = {
   nic: "</>",

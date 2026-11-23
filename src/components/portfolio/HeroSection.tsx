@@ -77,7 +77,7 @@ export function HeroSection({ site }: HeroSectionProps) {
     <section id="home" className="scene hero" aria-labelledby="hero-title">
       <MotionReveal className="hero-copy">
         <p className="hero-edition folio-kicker">A working notebook / by</p>
-        <p className="hero-kicker">Hi, I&apos;m</p>
+        <p className="hero-kicker">Hi, I’m</p>
         <div className="hero-name-wrap">
           <h1 id="hero-title" className="hero-name">
             {site.displayName}
@@ -86,9 +86,9 @@ export function HeroSection({ site }: HeroSectionProps) {
         <p className="hero-role">
           Software Engineer.
           <br />
-          <span className="role-underlined">Problem Solver.</span> <span className="accent">Builder.</span> Storyteller.
+          <span className="role-underlined">Data. Backend.</span> <span className="accent">AI infrastructure.</span>
         </p>
-        <p className="hero-description">I turn rough ideas into reliable systems and thoughtful digital experiences. A little curiosity. A lot of care.</p>
+        <p className="hero-description">I build the systems people rely on without seeing them: data pipelines, backend services, and the infrastructure around AI. A little curiosity. A lot of care.</p>
         <p className="hero-mantra">
           Code is my tool.
           <br />
@@ -104,7 +104,7 @@ export function HeroSection({ site }: HeroSectionProps) {
           </SketchButton>
         </div>
         <a className="hero-page-turn" href="#about" onClick={focusSectionLink}>
-          <span aria-hidden="true">↓</span> There&apos;s a story behind the code
+          <span aria-hidden="true">↓</span> There’s a story behind the code
         </a>
       </MotionReveal>
 
@@ -122,7 +122,8 @@ export function HeroSection({ site }: HeroSectionProps) {
                 alt="Hand-drawn avatar working at a laptop"
                 width={1300}
                 height={1210}
-                priority
+                loading="eager"
+                fetchPriority="high"
                 sizes="(min-width: 1220px) 560px, (min-width: 901px) 46vw, (min-width: 600px) 560px, calc(100vw - 32px)"
               />
               </TiltCard>

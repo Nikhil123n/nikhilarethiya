@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
   title: clean(process.env.PUBLIC_SITE_TITLE) || "Nikhil Arethiya | Software Engineer Portfolio",
   description:
     clean(process.env.PUBLIC_SITE_DESCRIPTION) ||
-    "Sketchbook style scroll-telling software engineering portfolio.",
+    "Software engineer building data pipelines, backend services, and AI infrastructure. MS Computer Science, The George Washington University.",
   githubUrl: clean(process.env.PUBLIC_GITHUB_URL) || "https://github.com/Nikhil123n",
   linkedinUrl: clean(process.env.PUBLIC_LINKEDIN_URL),
   contactEmail: clean(process.env.PUBLIC_CONTACT_EMAIL),

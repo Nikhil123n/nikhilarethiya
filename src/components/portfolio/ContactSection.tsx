@@ -53,8 +53,8 @@ export function ContactSection({ site }: ContactSectionProps) {
     <section id="contact" className="scene section contact-section contact-premium" aria-labelledby="contact-title">
       <MotionReveal className="contact-copy" rotate={false}>
         <p className="folio-kicker">06 / The next page</p>
-        <h2 id="contact-title" className="folio-title">Let&apos;s build<br />something real.</h2>
-        <p>I am open to software engineering roles, product engineering collaborations, and systems work with meaningful impact.</p>
+        <h2 id="contact-title" className="folio-title">Let’s build<br />something real.</h2>
+        <p>I’m open to data engineering, backend, AI infrastructure, and software engineering roles, and to systems work with real impact.</p>
         <p className="contact-invitation">A good conversation is a good place to start.</p>
         <div className="contact-links">
           {site.contactEmail ? <a className="contact-link" href={emailHref}><Image src={assets.doodles.mail} alt="" width={34} height={34} aria-hidden="true" /><span>{site.contactEmail}</span></a> : null}
@@ -76,10 +76,10 @@ export function ContactSection({ site }: ContactSectionProps) {
           </form>
         ) : (
           <article className="contact-stationery correspondence-card">
-            <div className="correspondence-topline"><span className="correspondence-label">Open correspondence</span><span className="correspondence-stamp" aria-hidden="true">N / A<br /><small>LET&apos;S MAKE IT</small></span></div>
+            <div className="correspondence-topline"><span className="correspondence-label">Open correspondence</span><span className="correspondence-stamp" aria-hidden="true">N / A<br /><small>LET’S MAKE IT</small></span></div>
             <p className="correspondence-to">To: {site.displayName}</p>
             <h3>Got something<br />on your mind?</h3>
-            <p>A role, a problem worth solving, or an idea you can&apos;t leave alone. I&apos;d love to hear it.</p>
+            <p>A role, a problem worth solving, or an idea you can’t leave alone. I’d love to hear it.</p>
             <a className="btn btn-primary correspondence-action" href={site.contactEmail ? emailHref : site.githubUrl} target={site.contactEmail ? undefined : "_blank"} rel={site.contactEmail ? undefined : "noreferrer"}>
               <span aria-hidden="true" />{site.contactEmail ? "Write me a note" : "Find me on GitHub"}<span className="correspondence-action-arrow" aria-hidden="true">↗</span>
             </a>

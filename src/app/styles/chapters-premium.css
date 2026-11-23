@@ -150,7 +150,7 @@
 .scene.contact-premium .contact-links a { min-height: 44px; padding: 5px 0; font-family: var(--font-hand); font-size: 21px; font-weight: 400; line-height: 1.25; letter-spacing: 0; }
 .scene.contact-premium .contact-links a > span { overflow-wrap: anywhere; letter-spacing: 0; }
 .contact-copy-control { margin-top: 12px; }
-.contact-copy-email { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 7px 12px; border: 1px solid rgb(65 91 119 / 32%); border-radius: 4px 2px 5px 3px; background: rgb(255 250 239 / 70%); color: var(--blue); font: 18px/1.2 var(--font-hand); cursor: pointer; }
+.contact-copy-email { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 7px 12px; border: 1px solid rgb(65 91 119 / 32%); border-radius: 4px 2px 5px 3px; background: rgb(255 250 239 / 70%); color: var(--blue-ink); font: 18px/1.2 var(--font-hand); cursor: pointer; }
 .contact-copy-email:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .contact-copy-email[aria-disabled="true"] { cursor: progress; }
 .contact-copy-icon, .contact-copy-check { display: inline-flex; width: 21px; height: 21px; flex: 0 0 auto; }

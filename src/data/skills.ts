@@ -43,7 +43,7 @@ export const skills: SkillGroup[] = [
 ];
 
 export const certifications: Certification[] = [
-  { title: "Building Production Ready React Apps", lines: ["Building Production", "Ready React Apps"], provider: "Linkedin" },
+  { title: "Building Production Ready React Apps", lines: ["Building Production", "Ready React Apps"], provider: "LinkedIn" },
   { title: "AWS Cloud Foundations", lines: ["AWS Cloud", "Foundations"] },
   { title: "MongoDB Developers' Toolkit", lines: ["MongoDB Developers'", "Toolkit"] },
 ];

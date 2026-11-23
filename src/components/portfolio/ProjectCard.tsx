@@ -74,15 +74,18 @@ export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardPr
       </div>
 
       <footer className="project-folio__actions">
-        <a href={project.githubUrl} target="_blank" rel="noreferrer">
-          {project.ctaLabel} <span aria-hidden="true">↗</span>
-        </a>
+        {project.githubUrl ? (
+          <a href={project.githubUrl} target="_blank" rel="noreferrer">
+            {project.ctaLabel} <span aria-hidden="true">↗</span>
+          </a>
+        ) : (
+          <span className="project-folio__no-source">{project.ctaLabel}</span>
+        )}
         {demoHref ? (
           <a href={demoHref} target="_blank" rel="noreferrer">
             {project.liveDemoLabel || "Live demo"} <span aria-hidden="true">↗</span>
           </a>
         ) : null}
-        <span className="project-folio__annotation" aria-hidden="true">a closer look ↗</span>
       </footer>
       </TiltCard>
     </article>

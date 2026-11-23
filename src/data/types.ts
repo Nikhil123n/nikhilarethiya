@@ -21,7 +21,8 @@ export type Project = {
   evidence: { value: string; label: string };
   tags: string[];
   sketch: "observability" | "case-graph" | "medical" | "recommendation" | "pipeline";
-  githubUrl: string;
+  /** Omit when no public repository exists; the card then shows `ctaLabel` as plain text. */
+  githubUrl?: string;
   liveDemoUrl?: string;
   demoUrl?: string;
   ctaLabel: string;
