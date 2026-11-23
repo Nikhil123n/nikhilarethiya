@@ -67,8 +67,8 @@ changelog records each change.
 - [ ] Home page Experience unchanged (verified)
 
 ### 6. Toolkit
-- [ ] All icons pencil-tinted; colour returns on hover/open
-- [ ] Django clip fixed; "+" replaced with a project count cue
+- [x] All toolkit icons pencil-tinted; colour returns on hover, focus and open (top-bar LinkedIn too)
+- [x] Django logo fits its symbol; "+" replaced by a circled project count (announced as "used in N projects")
 
 ### 7. Mobile nav
 - [ ] All seven chapters reachable without sideways scrolling at 320–390px

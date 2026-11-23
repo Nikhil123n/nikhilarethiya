@@ -33,7 +33,7 @@ export function ToolkitSection({ skills, certifications, projects }: ToolkitSect
                     return <li className="toolkit-tool" key={icon.symbol}>
                       {examples.length ? (
                         <details className="toolkit-evidence" data-tool={icon.label}>
-                          <summary><ToolFace {...icon} /><span className="toolkit-tool-cue" aria-hidden="true">+</span><span className="sr-only"> — see projects</span></summary>
+                          <summary><ToolFace {...icon} /><span className="toolkit-tool-cue" aria-hidden="true">{examples.length}</span><span className="sr-only"> — used in {examples.length} {examples.length === 1 ? "project" : "projects"}</span></summary>
                           <div className="toolkit-evidence-note">
                             <p>{icon.label} in the work</p>
                             <ul>{examples.map((project) => <li key={project.id}><a href={`#project-${project.id}`}>{project.title}</a></li>)}</ul>
@@ -46,7 +46,7 @@ export function ToolkitSection({ skills, certifications, projects }: ToolkitSect
               </div>
             ))}
           </div>
-          <p className="toolkit-ledger-footer">Open a marked tool to see where it appears in my projects.</p>
+          <p className="toolkit-ledger-footer">A circled number opens the projects that use that tool.</p>
         </MotionReveal>
         <MotionReveal className="certifications-showcase" delay={0.08} rotate={false}>
           <article className="certifications-card certifications-card--toolkit">
