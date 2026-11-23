@@ -2573,21 +2573,6 @@ textarea:focus-visible {
   padding-bottom: 18px;
 }
 
-.contact-copy h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 1px;
-  width: min(100%, 430px);
-  height: 9px;
-  border-radius: 999px;
-  background:
-    linear-gradient(175deg, transparent 0 35%, var(--blue) 36% 52%, transparent 53%),
-    linear-gradient(179deg, transparent 0 58%, var(--blue) 59% 74%, transparent 75%);
-  background-repeat: no-repeat;
-  opacity: 0.95;
-  transform: rotate(-1.2deg);
-}
 
 .contact-copy p {
   max-width: 560px;

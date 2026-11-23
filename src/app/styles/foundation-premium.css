@@ -33,8 +33,15 @@
   outline-offset: -6px;
 }
 
+.scene-progress { height: 6px; background: none; }
+
+/* Reading progress is a red-pencil line drawn across the top of the page. */
 .scene-progress-fill {
   width: 100%;
+  background: var(--red-pencil);
+  opacity: 0.82;
+  -webkit-mask: url("/assets/materials/pencil-stroke.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/materials/pencil-stroke.svg") 0 0 / 100% 100% no-repeat;
 }
 
 .paper-card {

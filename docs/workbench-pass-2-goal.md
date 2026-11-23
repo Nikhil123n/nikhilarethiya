@@ -52,9 +52,9 @@ changelog records each change.
 - [x] Spiral rings redrawn as wire with highlight, cast shadow and punched holes
 
 ### 3. Chapter signature
-- [ ] Every chapter title gets a pencil underline drawn once on entry
-- [ ] Section boundaries get a subtle page-edge curl tied to scroll
-- [ ] Rainbow progress bar becomes a pencil line in theme colours
+- [x] Every chapter title gets a pencil underline, drawn as the chapter scrolls in (CSS scroll timeline; static where unsupported or reduced)
+- [x] Chapter turn: each chapter's closing divider draws across as the reader reaches it (page-curl dropped: full-bleed sections have no page corner to curl)
+- [x] Rainbow progress bar becomes a red-pencil line
 
 ### 4. Companion and motion preference
 - [x] Avatar changes scene by tearing the finished sheet off the pin (≈380 ms, interpolation sampled) instead of a hard swap

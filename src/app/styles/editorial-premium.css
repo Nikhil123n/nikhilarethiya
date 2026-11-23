@@ -126,3 +126,48 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Chapter signature: every chapter title is underlined by a pencil stroke that is drawn
+   as the chapter scrolls in, and each chapter's closing divider draws across as the
+   reader reaches it. Scroll-driven CSS only; without support, or with reduced motion,
+   both are simply drawn. */
+.scene { view-timeline: --chapter block; }
+.folio-title { position: relative; padding-bottom: 0.3em; }
+.folio-title::after {
+  content: "";
+  position: absolute;
+  left: -0.08em;
+  bottom: 0.02em;
+  width: min(100%, 6.4em);
+  height: 0.24em;
+  background: var(--title-ink, var(--blue-ink));
+  -webkit-mask: url("/assets/materials/pencil-stroke.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/materials/pencil-stroke.svg") 0 0 / 100% 100% no-repeat;
+  transform: rotate(-1deg);
+  pointer-events: none;
+}
+#about .folio-title { --title-ink: #1bab72; }
+#toolkit .folio-title { --title-ink: var(--red-pencil); }
+#projects .folio-title { --title-ink: var(--blue-ink); }
+#education .folio-title { --title-ink: var(--red-pencil); }
+#contact .folio-title { --title-ink: var(--blue-ink); }
+
+@keyframes ink-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="reduce"]) .folio-title::after {
+      animation: ink-draw linear both;
+      animation-timeline: --chapter;
+      animation-range: entry 35% entry 85%;
+    }
+    html:not([data-motion="reduce"]) .section::after {
+      animation: ink-draw linear both;
+      animation-timeline: --chapter;
+      animation-range: exit 0% exit 30%;
+    }
+  }
+}
