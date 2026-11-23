@@ -332,6 +332,85 @@ inspect intermediate rendered states as well as the completed UI.
   eligible keyboard-control CLS 0; this does not establish wheel-scroll CLS or the
   absence of pin lifecycle shifts.
 
+### Desktop verification retry
+
+The desktop-only retry reproduced a real Experience entry defect with trusted
+wheel input. The original stage snapped early by up to 154px in the regression;
+the separate quiet run recorded a maximum session-window CLS of 1.8168. Disabling
+`anticipatePin` removed that visible snap, but fixed-position lifecycle shifts
+still produced CLS 1.8031. Transform pinning with no anticipation preserves the
+same stage, spacer, timeline, chapter order, thresholds and scroll distance while
+keeping its layout box stable across the boundaries.
+
+A combined native-control flow found stale boundaries after upstream content grew:
+opening Link-Shrink's note moved Experience by 80.609px; its Run recap increased
+the displacement to 121.5625px. A scoped `ResizeObserver` now watches preceding
+sections and coalesces real size changes into a boundary refresh. It does not
+observe Experience or its spacer, move focus, change the URL or scroll to the
+section. A separate regression covers note opening, closing and Run/Stop recap
+growth; it reproduced both offsets before the fix.
+
+A temporary transform hint prepares the single stage near the viewport and is
+removed on departure or responsive/motion cleanup. A browser-only comparison
+reduced the initial entry stall from 248.5ms to 48.5ms before that hint was adopted;
+the final built behavior is checked separately below.
+
+The new `experience-wheel.spec.ts` regression checks 102 trusted wheel events:
+slow and fast forward/reverse traversal, sampled positions before/during/after
+every traversal, stage geometry within 2px, and maximum session-window CLS ≤0.1.
+It fails against the original implementation and passes with the correction.
+A separate quiet production run records CLS 0 and exact requested scroll
+displacement. Its median/p95 frame intervals are 6.1/6.2ms, with one 248.5ms
+outlier near first entry; that outlier is retained in the evidence.
+
+The final production build with the temporary hint records CLS 0, all 102 trusted
+wheel events, exact ±5400px settled displacement, median/p95 intervals of
+6.1/6.2ms and a maximum of 42.3ms. No interval exceeded 50ms and no long task was
+observed in that quiet run; recording and frame extraction were kept separate.
+These remain local lab measurements. The complete Chromium suite passes all 67
+tests. After the final observer cleanup safeguard and native-scroll fallback,
+the production build and all three affected wheel/expansion/live-motion
+regression checks pass again. Review
+found no remaining correctness or security blocker; dependency audit reports zero
+vulnerabilities.
+
+The exact 1366×768 desktop and 720×500 CSS viewport both pass section availability,
+horizontal overflow, natural Experience chronology and keyboard-focus checks.
+The latter is equivalent reflow for a 1440×1000 viewport at 200%, not a native
+browser zoom test. Baseline and corrected artifacts are preserved separately
+under `.playwright-mcp/workbench-review/retry/` with source/build identifiers.
+
+A clean, regular-window Firefox 153 retry passes all five native Run/Stop/Replay
+flows with visible real-time token movement and completed recaps. Observed playback
+averages range from 47.2 to 88.8 frames/second; idle is about 166. Opening project
+recaps, a case note and a Toolkit disclosure before the road also passes, with
+maximum sampled stage-position error 0.117px. The window stayed visible and focused.
+Hardware compositing could not be established, so these results do not certify
+hardware-accelerated Firefox or Safari. Earlier attempts involving an unavailable
+diagnostics tab stalled even the home page and are retained as failed harness runs.
+
+The OS-reduced-motion + explicit Experience Full override uses native scrolling
+because Lenis is disabled. Transform pinning produced blank recorded frames in
+Chrome and transient 700px position errors in Firefox on large wheel steps.
+That specific path now retains fixed pinning with no anticipation; a live OS
+preference change also rebuilds the correct strategy. The normal reduced story
+remains unpinned. Chrome's targeted fallback recording has continuous stage
+content in the inspected forward/reverse frames, 12 trusted wheel events and
+zero sampled position error. The tradeoff is fixed-boundary session-window CLS
+1.3231 in that explicit override, separate from the normal smooth-wheel CLS 0.
+Default PageDown/PageUp entry and reversal recordings also show no blank stage
+in the inspected frames. Rendering hints and pin styles clear on reduced/short
+layouts and restore exactly one pin when Full motion is enabled again.
+
+The scoped Firefox fallback retest passes native keyboard input, live
+fixed/transform preference switching and cleanup, and removes the earlier
+interior 700px drift. Two transient boundary position samples remain; a separate
+recording shows a brief reverse-entry flash in this OS-reduced + explicit-Full
+mode. This edge is not counted as a clean visual pass. Default smooth-wheel
+behavior and the five project interactions have separate passing evidence.
+A temporary local build disabling 3D transform promotion and the layer hint for
+that fixed path did not improve the recorded flash; the experiment was removed.
+
 Recordings, still frames, intermediate failure evidence and local browser reports
 are kept under `.playwright-mcp/workbench-review/`; Playwright runner artifacts are
 under ignored `test-results/`. These are local review evidence, not published assets.

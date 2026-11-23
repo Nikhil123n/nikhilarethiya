@@ -33,6 +33,49 @@ function scrollDistance() {
   return Math.min(4600, Math.max(3400, Math.round(window.innerHeight * 4.25)));
 }
 
+function observeStoryLayout(section: HTMLElement, stage: HTMLElement) {
+  const siblings = Array.from(section.parentElement?.children ?? []);
+  const preceding = siblings.slice(0, siblings.indexOf(section))
+    .filter((element) => element.tagName === "SECTION");
+  let heights = new Map(preceding.map((element) => [element, element.getBoundingClientRect().height]));
+  let refreshFrame = 0;
+  let observing = true;
+
+  // Observe upstream content only: refreshing our own pin spacer must not
+  // schedule another refresh. Transform-only animations do not resize these boxes.
+  const sizes = new ResizeObserver((entries) => {
+    if (!observing) return;
+    const next = entries.map((entry) => [entry.target,
+      entry.borderBoxSize[0]?.blockSize ?? entry.target.getBoundingClientRect().height,
+    ] as const);
+    const changed = next.some(([element, height]) => heights.get(element) !== height);
+    heights = new Map([...heights, ...next]);
+    if (!changed || refreshFrame) return;
+    refreshFrame = requestAnimationFrame(() => {
+      refreshFrame = 0;
+      ScrollTrigger.refresh();
+    });
+  });
+  preceding.forEach((element) => sizes.observe(element, { box: "border-box" }));
+
+  // Prepare this single moving paper layer before entry, then release the hint
+  // after leaving its vicinity. This avoids paying the raster cost at pin entry.
+  const previousWillChange = stage.style.willChange;
+  const nearby = new IntersectionObserver((entries) => {
+    const entry = entries.at(-1);
+    if (observing && entry) stage.style.willChange = entry.isIntersecting ? "transform" : previousWillChange;
+  }, { rootMargin: "100% 0px" });
+  nearby.observe(section);
+
+  return () => {
+    observing = false;
+    sizes.disconnect();
+    cancelAnimationFrame(refreshFrame);
+    nearby.disconnect();
+    stage.style.willChange = previousWillChange;
+  };
+}
+
 export function ExperienceJourneySection({ experience }: ExperienceJourneySectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -185,7 +228,13 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
             end: () => `+=${scrollDistance()}`,
             scrub: 0.32,
             pin: stage,
-            anticipatePin: 1,
+            // Lenis keeps transform pinning in step with smooth wheel scrolling.
+            // An explicit Full override under OS reduced motion has no Lenis:
+            // fixed positioning prevents native compositor scroll from outrunning it.
+            pinType: prefersReducedMotion ? "fixed" : "transform",
+            // Lenis already synchronizes scroll updates; early pinning snaps the
+            // approaching paper to the viewport before it reaches the boundary.
+            anticipatePin: 0,
             invalidateOnRefresh: true,
             onEnter: () => section.classList.add("is-animating"),
             onEnterBack: () => section.classList.add("is-animating"),
@@ -230,7 +279,10 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
         }
         timeline.to({}, { duration: 0.02 }, 0.98);
 
+        const stopObservingLayout = observeStoryLayout(section, stage);
+
         return () => {
+          stopObservingLayout();
           timeline.kill();
           section.classList.remove("is-animating");
           section.dataset.layout = "natural";
@@ -240,7 +292,7 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
 
       return () => media.revert();
     },
-    { scope: sectionRef, dependencies: [hasHydrated, reduceMotion], revertOnUpdate: true },
+    { scope: sectionRef, dependencies: [hasHydrated, reduceMotion, prefersReducedMotion], revertOnUpdate: true },
   );
 
   return (
