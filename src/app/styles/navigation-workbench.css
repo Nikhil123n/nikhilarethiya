@@ -56,21 +56,29 @@
     --tab-rest-angle: 0deg;
   }
 
+  /* All seven chapters fit across the phone: icon over label, no sideways scrolling. */
+  .notebook-rail { height: calc(64px + env(safe-area-inset-bottom)); }
   .notebook-rail .tab-nav {
-    scrollbar-width: thin;
-    scrollbar-color: #82695180 transparent;
-    overscroll-behavior-x: contain;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    overflow: visible;
   }
-
-  .notebook-rail .tab-nav::-webkit-scrollbar {
-    display: block;
-    height: 3px;
+  .notebook-rail .tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 5px 1px 4px;
+    font-size: clamp(9.5px, 2.85vw, 13px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-align: center;
   }
-
-  .notebook-rail .tab-nav::-webkit-scrollbar-thumb {
-    border-radius: 2px;
-    background: #82695180;
-  }
+  .notebook-rail .tab img { width: 19px; height: 19px; }
+  .notebook-rail .tab span { max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -109,3 +117,8 @@
 .motion-toggle[aria-pressed="true"] svg { stroke: var(--ink-muted); }
 .motion-toggle:hover { border-color: rgb(53 101 164 / 60%); }
 @media (max-width: 900px) { .motion-toggle { right: 170px; } }
+
+@media (max-width: 360px) {
+  .notebook-rail .tab-nav { gap: 3px; padding-inline: 4px; }
+  .notebook-rail .tab { padding-inline: 0; letter-spacing: -0.035em; }
+}

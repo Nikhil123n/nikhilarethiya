@@ -71,8 +71,8 @@ changelog records each change.
 - [x] Django logo fits its symbol; "+" replaced by a circled project count (announced as "used in N projects")
 
 ### 7. Mobile nav
-- [ ] All seven chapters reachable without sideways scrolling at 320–390px
-- [ ] No native scrollbar under the tab bar
+- [x] All seven chapters fit at 320–390px (seven-column grid, icon over label, no label clipping measured at 320px)
+- [x] No native scrollbar under the tab bar; the scroll-into-view effect it needed was deleted
 
 ### 8. Integration
 - [ ] Typecheck, production build, Playwright suite pass
