@@ -8,6 +8,7 @@ import { MotionReveal } from "./MotionReveal";
 import { PushPin } from "./PushPin";
 import { SketchButton } from "./SketchButton";
 import { TiltCard } from "./TiltCard";
+import { focusSectionLink } from "./focusSectionLink";
 
 type HeroSectionProps = {
   site: SiteConfig;
@@ -102,7 +103,7 @@ export function HeroSection({ site }: HeroSectionProps) {
             Contact Me
           </SketchButton>
         </div>
-        <a className="hero-page-turn" href="#about">
+        <a className="hero-page-turn" href="#about" onClick={focusSectionLink}>
           <span aria-hidden="true">↓</span> There&apos;s a story behind the code
         </a>
       </MotionReveal>

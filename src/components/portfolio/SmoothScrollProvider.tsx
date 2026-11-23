@@ -22,7 +22,38 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       smoothWheel: true,
     });
     lenis.on("scroll", ScrollTrigger.update);
-    return () => lenis.destroy();
+
+    const onAnchorClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+      if (
+        !link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || link.hasAttribute("download") || (link.target && link.target !== "_self")
+      ) return;
+
+      let target: HTMLElement | null;
+      try { target = document.getElementById(decodeURIComponent(link.hash.slice(1))); }
+      catch { return; } // Leave malformed fragments to native navigation.
+      if (!target) return;
+
+      // One scroll owner: native anchor scrolling can fight active wheel inertia.
+      event.preventDefault();
+      if (window.location.hash !== link.hash) window.history.pushState(window.history.state, "", link.hash);
+      if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      lenis.scrollTo(target);
+    };
+    const onHistoryNavigation = () => {
+      // Let browser history restore its position without an old animation resuming.
+      lenis.stop();
+      lenis.start();
+    };
+    window.addEventListener("click", onAnchorClick);
+    window.addEventListener("popstate", onHistoryNavigation);
+    return () => {
+      window.removeEventListener("click", onAnchorClick);
+      window.removeEventListener("popstate", onHistoryNavigation);
+      lenis.destroy();
+    };
   }, [reduceMotion]);
 
   return <>{children}</>;
