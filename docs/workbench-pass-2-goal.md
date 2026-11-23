@@ -59,7 +59,7 @@ changelog records each change.
 ### 4. Companion and motion preference
 - [x] Avatar changes scene by tearing the finished sheet off the pin (≈380 ms, interpolation sampled) instead of a hard swap
 - [x] One site-wide motion preference (top bar, remembered, `?motion=` still wins) replaces the Experience-only toggle; also silences CSS motion
-- [ ] Interactive hero avatar: approach chosen from research, prototype if it fits
+- [x] Interactive hero avatar: 2.5D chosen over three.js/Spline/Rive/Live2D (style fit, 0 KB new JS). Eyes follow the pointer, glance with scroll, wander when idle and blink; built from the original art (7.6 KB of iris patches); rest state matches the drawing
 
 ### 5. Experience lab (`/lab/experience`)
 - [ ] Polished variant: fuller road panel, card never half blank, paper-styled card/toggle

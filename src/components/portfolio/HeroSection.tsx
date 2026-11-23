@@ -9,6 +9,7 @@ import { PushPin } from "./PushPin";
 import { SketchButton } from "./SketchButton";
 import { TiltCard } from "./TiltCard";
 import { focusSectionLink } from "./focusSectionLink";
+import { HeroEyes } from "./HeroEyes";
 import { subscribeMotionPreference } from "./motionPreference";
 import { shouldReduceMotion } from "./usePrefersReducedMotion";
 
@@ -130,6 +131,7 @@ export function HeroSection({ site }: HeroSectionProps) {
                 fetchPriority="high"
                 sizes="(min-width: 1220px) 560px, (min-width: 901px) 46vw, (min-width: 600px) 560px, calc(100vw - 32px)"
               />
+              <HeroEyes />
               </TiltCard>
             </div>
             <p className="hero-portrait-caption">Somewhere between a first sketch<br />and something that works.</p>
