@@ -41,7 +41,7 @@ changelog records each change.
 ### 1. Content accuracy
 - [x] Hero role line says what is built (data, backend, AI infrastructure)
 - [x] Contact availability names the four role areas
-- [ ] Meta description describes the person; social preview image exists
+- [x] Meta description default describes the person (a local/deployed `PUBLIC_SITE_DESCRIPTION` still overrides it); hero social preview image (1200×630 JPEG, alt text) with `metadataBase`
 - [x] Toolkit "Linkedin" → "LinkedIn"; date dashes consistent
 - [x] Stats replacement proposal written (not shipped)
 

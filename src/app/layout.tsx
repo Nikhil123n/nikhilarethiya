@@ -61,6 +61,8 @@ const fontVariables = [
 ].join(" ");
 
 export const metadata: Metadata = {
+  // Social cards need absolute image URLs; override with PUBLIC_SITE_URL on another domain.
+  metadataBase: new URL(process.env.PUBLIC_SITE_URL || "https://nikhilarethiya.vercel.app"),
   title: siteConfig.title,
   description: siteConfig.description,
   icons: {
