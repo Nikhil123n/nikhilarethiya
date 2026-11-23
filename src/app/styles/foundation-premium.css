@@ -189,7 +189,7 @@
   pointer-events: none;
 }
 
-.reactive-avatar > img {
+.reactive-avatar__sheet > img {
   height: 82px;
   filter: drop-shadow(1px 2px 1px rgb(52 36 18 / 12%));
 }
@@ -257,3 +257,14 @@
     outline-color: Highlight;
   }
 }
+
+/* Scene sheets: the paper lives on each sheet so a finished scene can tear off the pin. */
+.reactive-avatar { padding: 0; border: 0; background: none; box-shadow: none; }
+.reactive-avatar__sheet {
+  padding: 12px 7px 10px;
+  border: 1px solid rgb(87 64 38 / 25%);
+  border-radius: 1px 3px 2px 1px;
+  background: url("/assets/artifacts/08-textures-background/svg/paper-texture.svg") center / 260px, #fff9ef;
+  box-shadow: 0 1px 1px rgb(44 29 13 / 22%), 2px 4px 5px rgb(44 29 13 / 14%), 5px 10px 16px rgb(44 29 13 / 10%);
+}
+.reactive-avatar > .reactive-avatar__pin { z-index: 3; }

@@ -9,6 +9,8 @@ import { PushPin } from "./PushPin";
 import { SketchButton } from "./SketchButton";
 import { TiltCard } from "./TiltCard";
 import { focusSectionLink } from "./focusSectionLink";
+import { subscribeMotionPreference } from "./motionPreference";
+import { shouldReduceMotion } from "./usePrefersReducedMotion";
 
 type HeroSectionProps = {
   site: SiteConfig;
@@ -27,7 +29,7 @@ function useHeroSettling() {
       for (const element of stage.querySelectorAll<HTMLElement>(".hero-settle")) element.style.transform = "none";
     };
     const rect = stage.getBoundingClientRect();
-    if (played.current || preference.matches || document.hidden || rect.bottom <= 0 || rect.top >= window.innerHeight) {
+    if (played.current || shouldReduceMotion() || document.hidden || rect.bottom <= 0 || rect.top >= window.innerHeight) {
       played.current = true;
       snapToRest();
       setPhase("settled");
@@ -38,7 +40,7 @@ function useHeroSettling() {
     const frame = requestAnimationFrame(() => {
       played.current = true;
       setPhase("playing");
-      // Use the native preference checked above rather than the conservative server snapshot.
+      // Use the live preference checked above rather than the conservative server snapshot.
       controls = animate([
         [".hero-settle--portrait", { y: [12, 0], rotate: [-0.65, 0] }, { duration: 0.72, ease: [0.22, 1, 0.36, 1] }],
         [".hero-settle--code", { x: [-4, 0], y: [8, 0] }, { at: 0.12, duration: 0.56, ease: [0.22, 1, 0.36, 1] }],
@@ -53,9 +55,10 @@ function useHeroSettling() {
       snapToRest();
       if (mounted) setPhase("settled");
     };
-    const onPreference = () => { if (preference.matches) settle(); };
+    const onPreference = () => { if (shouldReduceMotion()) settle(); };
     const onVisibility = () => { if (document.hidden) settle(); };
     preference.addEventListener("change", onPreference);
+    const unsubscribeChoice = subscribeMotionPreference(onPreference);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
       mounted = false;
@@ -63,6 +66,7 @@ function useHeroSettling() {
       controls?.stop();
       snapToRest();
       preference.removeEventListener("change", onPreference);
+      unsubscribeChoice();
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [animate, scope]);

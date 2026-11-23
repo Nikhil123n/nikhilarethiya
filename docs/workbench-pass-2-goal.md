@@ -57,8 +57,8 @@ changelog records each change.
 - [ ] Rainbow progress bar becomes a pencil line in theme colours
 
 ### 4. Companion and motion preference
-- [ ] Avatar changes scene with a page-peel instead of a hard swap
-- [ ] One site-wide motion preference replaces the Experience-only toggle
+- [x] Avatar changes scene by tearing the finished sheet off the pin (≈380 ms, interpolation sampled) instead of a hard swap
+- [x] One site-wide motion preference (top bar, remembered, `?motion=` still wins) replaces the Experience-only toggle; also silences CSS motion
 - [ ] Interactive hero avatar: approach chosen from research, prototype if it fits
 
 ### 5. Experience lab (`/lab/experience`)

@@ -272,7 +272,6 @@ textarea:focus-visible {
   height: 72px;
   padding: 0 42px;
   background: linear-gradient(to bottom, rgba(248, 239, 227, 0.95), rgba(248, 239, 227, 0.65), transparent);
-  backdrop-filter: blur(8px);
 }
 
 .top-socials {
@@ -296,9 +295,10 @@ textarea:focus-visible {
   transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
+/* Pencil-tinted at rest; the brand colour returns on hover. */
 .top-socials a:nth-child(2) {
   background: transparent;
-  color: #0a66c2;
+  color: var(--ink);
   transform: none;
 }
 
@@ -376,7 +376,7 @@ textarea:focus-visible {
   transform: translateX(-50%);
 }
 
-.reactive-avatar > img {
+.reactive-avatar__sheet > img {
   width: 100%;
   height: 130px;
   object-fit: contain;
@@ -664,28 +664,6 @@ textarea:focus-visible {
   color: var(--blue);
   font-family: var(--font-hand);
   font-size: 24px;
-}
-
-.paper-note {
-  position: relative;
-  border: 2px solid rgba(36, 36, 35, 0.68);
-  border-radius: 8px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 38%),
-    var(--yellow-note);
-  box-shadow: var(--shadow-sm);
-}
-
-.paper-note::before {
-  content: "";
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  width: 76px;
-  height: 24px;
-  background: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / cover no-repeat;
-  opacity: 0.86;
-  transform: translateX(-50%) rotate(-3deg);
 }
 
 .plan-note {
@@ -1295,40 +1273,6 @@ textarea:focus-visible {
   transform: rotate(-1.5deg);
 }
 
-.project-card {
-  position: relative;
-  display: grid;
-  min-height: 440px;
-  gap: 14px;
-  padding: 24px;
-  border: 2px solid rgba(36, 36, 35, 0.78);
-  border-radius: 8px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 42%),
-    var(--paper-2);
-  box-shadow: var(--shadow);
-  transform-style: preserve-3d;
-}
-
-.project-card::before {
-  content: "";
-  position: absolute;
-  top: -14px;
-  left: 28px;
-  width: 92px;
-  height: 26px;
-  background: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / cover no-repeat;
-  opacity: 0.9;
-  transform: rotate(-4deg);
-}
-
-.project-card h3 {
-  margin: 0;
-  font-family: var(--font-sketch-caps);
-  font-size: clamp(27px, 2vw, 34px);
-  line-height: 0.95;
-}
-
 .tags,
 .experience-tags {
   display: flex;
@@ -1346,21 +1290,6 @@ textarea:focus-visible {
   font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 700;
-}
-
-.project-card p {
-  margin: 0;
-  color: var(--ink-soft);
-  font-family: var(--font-hand);
-  font-size: 22px;
-  line-height: 1.13;
-}
-
-.project-card a {
-  align-self: end;
-  color: var(--red);
-  font-family: var(--font-marker);
-  font-size: 18px;
 }
 
 .node {
@@ -1487,53 +1416,6 @@ textarea:focus-visible {
   line-height: 1.42;
   letter-spacing: 0.02em;
   text-wrap: pretty;
-}
-
-.experience-motion-toggle {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 44px;
-  margin: 20px 0 0;
-  padding: 9px 14px 10px;
-  border: 1.5px solid rgba(36, 36, 35, 0.7);
-  border-radius: 999px;
-  background: rgba(255, 251, 241, 0.88);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.015em;
-  box-shadow: 2px 3px 0 rgba(36, 36, 35, 0.12);
-  transform: none;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(70, 118, 191, 0.18);
-  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
-}
-
-.experience-motion-toggle:hover,
-.experience-motion-toggle:focus-visible {
-  border-color: var(--experience-route-blue);
-  background: #fffdf7;
-  box-shadow: 3px 4px 0 rgba(70, 118, 191, 0.16);
-  transform: none;
-}
-
-.experience-motion-toggle-dot {
-  width: 8px;
-  height: 8px;
-  border: 1px solid rgba(36, 36, 35, 0.6);
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px rgba(27, 171, 114, 0.12);
-}
-
-.experience-motion-toggle[aria-pressed="true"] .experience-motion-toggle-dot {
-  background: var(--tab-yellow);
-  box-shadow: 0 0 0 3px rgba(238, 220, 141, 0.24);
 }
 
 .experience-progress {
@@ -2014,12 +1896,6 @@ textarea:focus-visible {
     margin-top: 12px;
     font-size: clamp(17px, 1.25vw, 20px);
     line-height: 1.4;
-  }
-
-  .experience-journey-section[data-layout="pinned"] .experience-motion-toggle {
-    min-height: 38px;
-    margin-top: 12px;
-    padding-block: 7px;
   }
 
   .experience-journey-section[data-layout="pinned"] .experience-progress {
@@ -3429,4 +3305,14 @@ textarea:focus-visible {
     transition-duration: 0.001ms !important;
   }
 
+}
+
+/* The site motion switch also silences CSS animation and transition. */
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

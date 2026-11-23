@@ -7,15 +7,13 @@ import { useGSAP } from "@gsap/react";
 import type { ExperienceEntry } from "@/data";
 import { ExperienceStoryDiagram } from "./ExperienceStoryDiagram";
 import { NicExperienceCard } from "./NicExperienceCard";
-import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
+import { useMotionPreference, usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type ExperienceJourneySectionProps = {
   experience: ExperienceEntry[];
 };
-
-type MotionPreference = "system" | "full" | "reduce";
 
 const WIDE_STORY_QUERY = "(min-width: 1200px) and (min-height: 860px)";
 const ROAD_ARTIFACT_PATH = "/assets/artifacts/experience-road/sketchbook-road-diagonal-selected.webp";
@@ -82,21 +80,13 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
   const roadRevealRef = useRef<SVGRectElement | null>(null);
   const roadEdgeRef = useRef<SVGRectElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const sitePreference = useMotionPreference();
   const [hasHydrated, setHasHydrated] = useState(false);
-  const [motionPreference, setMotionPreference] = useState<MotionPreference>("system");
-  const reduceMotion =
-    motionPreference === "reduce" ||
-    (hasHydrated && motionPreference === "system" && Boolean(prefersReducedMotion));
+  // Server markup is the full story; the site-wide motion choice applies after hydration.
+  const motionPreference = hasHydrated ? sitePreference : "system";
+  const reduceMotion = hasHydrated && prefersReducedMotion;
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const queryPreference = params.get("motion") || params.get("experienceMotion");
-
-    if (queryPreference === "full" || queryPreference === "reduce" || queryPreference === "system") {
-      setMotionPreference(queryPreference);
-    }
-    setHasHydrated(true);
-  }, []);
+  useEffect(() => setHasHydrated(true), []);
 
   useEffect(() => {
     let correctionTimer: number | undefined;
@@ -129,10 +119,6 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
       if (correctionTimer) window.clearTimeout(correctionTimer);
     };
   }, [hasHydrated, motionPreference, reduceMotion]);
-
-  const handleMotionPreference = () => {
-    setMotionPreference(reduceMotion ? "full" : "reduce");
-  };
 
   useGSAP(
     () => {
@@ -318,20 +304,6 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
               Four chapters in building software people can rely on. From public infrastructure
               to research tools, each stop taught me something worth carrying forward.
             </p>
-            {hasHydrated && (
-              <button
-                className="experience-motion-toggle"
-                type="button"
-                aria-label={`Experience Motion: ${reduceMotion ? "Reduced" : "Full"}. Activate to ${
-                  reduceMotion ? "play the scroll story" : "show the static story"
-                }.`}
-                aria-pressed={reduceMotion}
-                onClick={handleMotionPreference}
-              >
-                <span aria-hidden="true" className="experience-motion-toggle-dot" />
-                Experience Motion: {reduceMotion ? "Reduced" : "Full"}
-              </button>
-            )}
           </header>
 
           <ol className="experience-progress" aria-hidden="true">

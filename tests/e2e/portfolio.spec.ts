@@ -365,12 +365,12 @@ test.describe("Living Systems Road", () => {
     await page.goto("/#experience");
 
     const experience = await waitForExperienceHydration(page, "system");
-    const toggle = experience.locator(".experience-motion-toggle");
+    const toggle = page.locator(".topbar .motion-toggle");
 
     await expect(experience).toHaveAttribute("data-reduced-motion", "true");
-    await expect(toggle).toHaveText(/Experience Motion:\s*Reduced/);
+    await expect(toggle).toHaveText(/Motion:\s*Reduced/);
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    await expect(toggle).toHaveAccessibleName(/^Experience Motion:\s*Reduced\./i);
+    await expect(toggle).toHaveAccessibleName(/^Motion:\s*Reduced\./i);
     await expect(experience).toHaveAttribute("data-layout", "natural");
     await expect(experience.locator(".pin-spacer")).toHaveCount(0);
   });
@@ -858,10 +858,10 @@ test.describe("Living Systems Road", () => {
     }
   });
 
-  test("keeps the motion preference control keyboard-accessible after hydration", async ({ page }) => {
+  test("keeps the site-wide motion control keyboard-accessible after hydration", async ({ page }) => {
     await page.goto("/?motion=full");
     const experience = await waitForExperienceHydration(page, "full");
-    const toggle = experience.locator(".experience-motion-toggle");
+    const toggle = page.locator(".topbar .motion-toggle");
 
     await expect(toggle).toHaveCount(1);
     await expect(toggle).toBeVisible();
@@ -878,6 +878,20 @@ test.describe("Living Systems Road", () => {
     await toggle.press("Space");
     await expect(experience).toHaveAttribute("data-reduced-motion", "false");
     await expect(toggle).toBeVisible();
+  });
+
+  test("applies the motion choice to the whole page and remembers it", async ({ page }) => {
+    await page.goto("/");
+    const toggle = page.locator(".topbar .motion-toggle");
+    await expect(toggle).toBeVisible();
+    if ((await toggle.getAttribute("aria-pressed")) === "false") await toggle.click();
+
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "reduce");
+    await expect(page.locator("html")).not.toHaveClass(/lenis/);
+
+    await page.reload();
+    await expect(page.locator(".topbar .motion-toggle")).toHaveAttribute("aria-pressed", "true");
   });
 });
 

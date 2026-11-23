@@ -35,7 +35,7 @@ async function recordClick(page: Page) {
 for (const input of ["click", "click during wheel", "Enter"] as const) {
   test(`hero story link scrolls progressively to About with ${input}`, async ({ page }, testInfo) => {
     const destination = await prepareHero(page);
-    const link = page.getByRole("link", { name: "There's a story behind the code" });
+    const link = page.getByRole("link", { name: /There[’']s a story behind the code/ });
     await recordClick(page);
     if (input === "click during wheel") {
       await page.mouse.move(900, 600);
@@ -68,7 +68,7 @@ for (const input of ["click", "click during wheel", "Enter"] as const) {
 test("hero story link preserves reduced-motion navigation and focus", async ({ page }) => {
   const destination = await prepareHero(page, "reduce");
   await recordClick(page);
-  await page.getByRole("link", { name: "There's a story behind the code" }).click();
+  await page.getByRole("link", { name: /There[’']s a story behind the code/ }).click();
   await expect(page).toHaveURL(/#about$/);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, 0);
   await expect(page.locator("#about")).toBeFocused();
@@ -81,7 +81,7 @@ test("hero story link preserves reduced-motion navigation and focus", async ({ p
 test("hero story link keeps history and lets Back interrupt its scroll", async ({ page }) => {
   await prepareHero(page);
   const before = await page.evaluate(() => history.length);
-  await page.getByRole("link", { name: "There's a story behind the code" }).click();
+  await page.getByRole("link", { name: /There[’']s a story behind the code/ }).click();
   await expect(page).toHaveURL(/#about$/);
   expect(await page.evaluate(() => history.length)).toBe(before + 1);
   await page.waitForTimeout(180);
@@ -96,7 +96,7 @@ test("hero story link remains a working anchor without JavaScript", async ({ bro
   try {
     const page = await context.newPage();
     await page.goto("http://localhost:3100/");
-    await page.getByRole("link", { name: "There's a story behind the code" }).click();
+    await page.getByRole("link", { name: /There[’']s a story behind the code/ }).click();
     await expect(page).toHaveURL(/#about$/);
     await expect.poll(() => page.locator("#about").evaluate((section) => section.getBoundingClientRect().top)).toBeLessThan(150);
   } finally { await context.close(); }
@@ -119,7 +119,7 @@ test("shared anchor scrolling lands on the Experience tab without a hash-correct
 
 test("reusing the hero story hash does not add duplicate history entries", async ({ page }) => {
   const destination = await prepareHero(page);
-  const link = page.getByRole("link", { name: "There's a story behind the code" });
+  const link = page.getByRole("link", { name: /There[’']s a story behind the code/ });
   await link.click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, 0);
   const historyLength = await page.evaluate(() => history.length);
@@ -133,7 +133,7 @@ test("reusing the hero story hash does not add duplicate history entries", async
 test("modified hero link clicks keep the current page in place", async ({ page, context }) => {
   await prepareHero(page);
   const popupPromise = context.waitForEvent("page");
-  await page.getByRole("link", { name: "There's a story behind the code" }).click({ modifiers: ["Control"] });
+  await page.getByRole("link", { name: /There[’']s a story behind the code/ }).click({ modifiers: ["Control"] });
   const popup = await popupPromise;
   try {
     await popup.waitForURL(/#about$/);

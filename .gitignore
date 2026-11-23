@@ -35,3 +35,4 @@ font_map.md
 
 # Local browser review evidence
 .playwright-mcp/
+tests/*.local.config.ts
