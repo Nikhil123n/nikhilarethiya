@@ -27,8 +27,10 @@
   --tab-purple: #c59ae6;
   --tab-border: rgba(20, 20, 20, 0.42);
   --sketch-shadow: rgba(30, 25, 18, 0.18);
-  --shadow: 0 16px 40px rgba(30, 25, 18, 0.12);
-  --shadow-sm: 0 8px 20px rgba(30, 25, 18, 0.1);
+  /* Light falls from the top left: every paper shadow drops to the bottom right.
+     Contact shadow (sharp, close) + ambient (soft, far). */
+  --shadow: 0 1px 2px rgb(61 44 33 / 10%), 3px 8px 14px rgb(61 44 33 / 9%), 8px 22px 40px rgb(61 44 33 / 9%);
+  --shadow-sm: 0 1px 1px rgb(61 44 33 / 12%), 2px 5px 10px rgb(61 44 33 / 9%);
   --rail-width: 126px;
   --max-width: 1220px;
   --font-logo: var(--font-permanent-marker), "Comic Sans MS", cursive;
@@ -52,6 +54,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
@@ -63,15 +66,22 @@ body {
   font-family: var(--font-body);
 }
 
+/* One grain layer that scrolls with the page, like real paper. Fibre flecks sit on top
+   of the cotton scan; their alpha is pre-scaled for the layer opacity. */
 body::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background-image: url("/assets/artifacts/08-textures-background/svg/paper-texture.svg");
-  background-size: 280px 280px;
-  opacity: 0.6;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(93, 72, 44, 0.11) 0 0.45px, transparent 0.72px),
+    radial-gradient(circle at 72% 64%, rgba(118, 88, 52, 0.09) 0 0.4px, transparent 0.68px),
+    radial-gradient(circle at 42% 82%, rgba(255, 255, 255, 0.19) 0 0.5px, transparent 0.84px),
+    var(--paper-grain);
+  background-position: 0 0, 7px 11px, 13px 5px, 0 0;
+  background-size: 17px 19px, 23px 29px, 31px 37px, 640px 640px;
+  opacity: 0.42;
   mix-blend-mode: multiply;
 }
 
@@ -97,21 +107,6 @@ input:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 4px;
-}
-
-.paper-noise {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 22%, rgba(93, 72, 44, 0.3) 0 0.45px, transparent 0.72px),
-    radial-gradient(circle at 72% 64%, rgba(118, 88, 52, 0.24) 0 0.4px, transparent 0.68px),
-    radial-gradient(circle at 42% 82%, rgba(255, 255, 255, 0.5) 0 0.5px, transparent 0.84px);
-  background-position: 0 0, 7px 11px, 13px 5px;
-  background-size: 17px 19px, 23px 29px, 31px 37px;
-  opacity: 0.16;
-  mix-blend-mode: multiply;
 }
 
 #content {

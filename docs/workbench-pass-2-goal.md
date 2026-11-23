@@ -46,10 +46,10 @@ changelog records each change.
 - [x] Stats replacement proposal written (not shipped)
 
 ### 2. Light and material
-- [ ] Shadow tokens: one light direction, contact / ambient / lift levels
-- [ ] Two full-screen texture layers merged into one
-- [ ] Rough deckled edges on a few notes; fibrous translucent tape
-- [ ] Spiral rings get highlight and punched holes
+- [x] Shadow tokens: shared `--shadow`/`--shadow-sm` re-cut as contact + ambient layers falling bottom-right (they fell straight down)
+- [x] Two full-screen texture layers merged into one, and the grain now scrolls with the page instead of sitting fixed
+- [x] Deckled edges (seeded mask) on both hero notes and the contact letter; tape redrawn with torn ends, fibres and sheen
+- [x] Spiral rings redrawn as wire with highlight, cast shadow and punched holes
 
 ### 3. Chapter signature
 - [ ] Every chapter title gets a pencil underline drawn once on entry

@@ -116,7 +116,6 @@ export function PortfolioShell({
     <MotionConfig reducedMotion={reduceMotion ? "always" : "never"}>
       <div className="portfolio-shell" data-active-scene={activeSceneId}>
         <a className="skip-link" href="#content" tabIndex={0}>Skip to content</a>
-        <div className="paper-noise" aria-hidden="true" />
         <NotebookRail items={navItems} activeTarget={activeTarget} />
         <Topbar site={site} />
         <SceneProgress />

@@ -147,3 +147,22 @@
   .about-section .stats-grid strong { font-size: 40px; }
   .about-section .stats-grid span { font-size: 22px; }
 }
+
+/* Deckled sheets: the paper is a masked layer 2px outside the box, so its uneven
+   fibre edge always covers the rectangular contact shadow underneath. */
+.hero .code-note,
+.hero .certifications-card.plan-note { background: none; border-color: transparent; }
+.hero .code-note::before,
+.hero .certifications-card.plan-note::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: var(--paper-grain) center / 440px, var(--sheet, #fdf8ec);
+  background-blend-mode: multiply;
+  -webkit-mask: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.hero .certifications-card.plan-note { --sheet: #f3dfa0; }

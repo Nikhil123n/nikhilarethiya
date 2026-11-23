@@ -27,13 +27,6 @@ body {
   background: var(--paper-bg);
 }
 
-body::before {
-  background-image: var(--paper-grain);
-  background-size: 640px 640px;
-  opacity: 0.42;
-  mix-blend-mode: multiply;
-}
-
 ::selection {
   color: var(--ink);
   background: #eedc8d;

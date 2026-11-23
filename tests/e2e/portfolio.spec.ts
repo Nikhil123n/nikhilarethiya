@@ -207,11 +207,6 @@ test("applies the approved warm paper surface and fine grain", async ({ page }) 
     const rootStyles = getComputedStyle(document.documentElement);
     const bodyStyles = getComputedStyle(document.body);
     const bodyTextureStyles = getComputedStyle(document.body, "::before");
-    const noise = document.querySelector<HTMLElement>(".paper-noise");
-
-    if (!noise) throw new Error("Paper noise overlay is missing");
-
-    const noiseStyles = getComputedStyle(noise);
 
     return {
       paperBackground: rootStyles.getPropertyValue("--paper-bg").trim().toLowerCase(),
@@ -221,11 +216,8 @@ test("applies the approved warm paper surface and fine grain", async ({ page }) 
       textureOpacity: Number(bodyTextureStyles.opacity),
       textureBlendMode: bodyTextureStyles.mixBlendMode,
       texturePointerEvents: bodyTextureStyles.pointerEvents,
-      noiseAriaHidden: noise.getAttribute("aria-hidden"),
-      noisePosition: noiseStyles.position,
-      noiseImage: noiseStyles.backgroundImage,
-      noiseOpacity: Number(noiseStyles.opacity),
-      noisePointerEvents: noiseStyles.pointerEvents,
+      texturePosition: bodyTextureStyles.position,
+      separateNoiseLayers: document.querySelectorAll(".paper-noise").length,
     };
   });
 
@@ -241,12 +233,10 @@ test("applies the approved warm paper surface and fine grain", async ({ page }) 
   expect(surface.textureOpacity).toBeLessThan(1);
   expect(surface.textureBlendMode).toBe("multiply");
   expect(surface.texturePointerEvents).toBe("none");
-  expect(surface.noiseAriaHidden).toBe("true");
-  expect(surface.noisePosition).toBe("fixed");
-  expect(surface.noiseImage).toContain("radial-gradient");
-  expect(surface.noiseOpacity).toBeGreaterThan(0);
-  expect(surface.noiseOpacity).toBeLessThanOrEqual(0.2);
-  expect(surface.noisePointerEvents).toBe("none");
+  // Fibre flecks share the one grain layer, which scrolls with the page like real paper.
+  expect(surface.textureImage).toContain("radial-gradient");
+  expect(surface.texturePosition).toBe("absolute");
+  expect(surface.separateNoiseLayers).toBe(0);
 });
 
 test("uses color-coded pushpins on the intended paper surfaces", async ({ page }) => {
