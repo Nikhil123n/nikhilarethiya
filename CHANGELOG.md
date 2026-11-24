@@ -4,6 +4,13 @@ All notable changes to this portfolio are tracked here.
 
 ## Unreleased
 
+### Workbench pass 3 (2026-11-23)
+
+- The polished Experience story replaces the original on the home page: pencil underdrawing of the route, dated stops, ink travelling station to station, complete paper chapter cards.
+- Every remaining straight box is hand-drawn: deckled paper for stat notes, the process note, toolkit ledger, project folios and education records; pencil-framed buttons, chips and toggles; a torn red-paper primary button.
+- The neural pipeline project card now matches its repository (Django job wizard, SpikeInterface worker, Nginx/Supervisord; no Celery, PostgreSQL or job queue).
+- Site description updated to describe the person.
+
 ### Workbench pass 2 (2026-11-22)
 
 - Hero portrait has living eyes: they follow the pointer, glance with scroll, wander when idle and blink, built from the original art with no new dependency. The rest state matches the drawing.
