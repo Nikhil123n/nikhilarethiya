@@ -122,7 +122,7 @@ test("explains each project diagram to assistive technology", async ({ page }) =
     { id: "dail-living-case-graph", terms: [/source rows/i, /organizations/i, /cases/i, /entities/i] },
     { id: "medical-document-ai-rag", terms: [/documents/i, /retriev/i, /context/i, /answer/i] },
     { id: "airbnb-recommendation-system", terms: [/(?:NYC|New York City) listings/i, /filter/i, /compar/i] },
-    { id: "neural-data-processing-platform", terms: [/neural data/i, /job queue/i, /workers/i] },
+    { id: "neural-data-processing-platform", terms: [/neural data/i, /job wizard/i, /worker/i] },
   ];
 
   for (const { id, terms } of diagramStories) {

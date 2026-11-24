@@ -14,7 +14,7 @@ const descriptions: Record<Project["sketch"], string> = {
   "case-graph": "System sketch: source rows become connected evidence linking cases, organizations, and entities in a knowledge graph.",
   medical: "System sketch: documents supply retrieved context for an answer. The answer is traced back to its source documents.",
   recommendation: "System sketch: NYC listings pass through a filter to support exploration and comparison.",
-  pipeline: "System sketch: neural data enters a job queue and is processed by workers, with monitoring across every stage.",
+  pipeline: "System sketch: a job wizard configures each neural recording, a sorting worker processes it, and the dashboard follows every stage.",
 };
 
 const sketchSteps: Record<Project["sketch"], readonly SketchStep[]> = {
@@ -42,9 +42,9 @@ const sketchSteps: Record<Project["sketch"], readonly SketchStep[]> = {
     { label: "Explore and compare the resulting choices.", path: "M322 88V202", points: [[322, 88], [322, 126], [322, 164], [322, 202]], focus: [322, 202, 31] },
   ],
   pipeline: [
-    { label: "Neural data enters the job queue.", path: "M69 122H183", points: [[69, 122], [115, 122], [144, 122], [183, 122]], focus: [183, 122, 32] },
-    { label: "Queued work is handed to a worker.", path: "M183 122H252V83H322", points: [[183, 122], [224, 122], [252, 122], [252, 83], [322, 83]], focus: [322, 83, 28] },
-    { label: "Monitoring keeps the processing stages visible.", path: "M183 174V215H314V194", points: [[183, 174], [183, 215], [252, 215], [314, 215], [314, 194]], focus: [322, 166, 29] },
+    { label: "A neural recording is configured in the job wizard.", path: "M69 122H183", points: [[69, 122], [115, 122], [144, 122], [183, 122]], focus: [183, 122, 32] },
+    { label: "The configured job is handed to the sorting worker.", path: "M183 122H252V83H322", points: [[183, 122], [224, 122], [252, 122], [252, 83], [322, 83]], focus: [322, 83, 28] },
+    { label: "The dashboard and job history keep every stage visible.", path: "M183 174V215H314V194", points: [[183, 174], [183, 215], [252, 215], [314, 215], [314, 194]], focus: [322, 166, 29] },
   ],
 };
 
@@ -124,7 +124,7 @@ function PipelineDiagram() {
       <path d="M290 63l65 2v42l-65-1Z M291 146l64-1 1 43-67-1Z M303 76l-7 8 7 8m30-16 7 8-7 8 M303 158l-7 8 7 8m30-16 7 8-7 8" />
       <path className="diagram-observe" d="M322 110v25m-6-8 6 8 6-8 M183 174v41h131v-21m-6 8 6-8 6 8" />
     </g>
-    <g className="diagram-label"><text x="69" y="76">neural data</text><text x="183" y="65">job queue</text><text x="322" y="47">workers</text><text x="244" y="244">follow every stage</text></g>
+    <g className="diagram-label"><text x="69" y="76">neural data</text><text x="183" y="65">job wizard</text><text x="322" y="47">worker</text><text x="244" y="244">follow every stage</text></g>
     <path className="diagram-pencil" d="M187 251q53 6 107-2" />
   </>;
 }

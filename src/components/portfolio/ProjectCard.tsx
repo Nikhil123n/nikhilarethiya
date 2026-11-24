@@ -28,7 +28,7 @@ const caseNotes: Record<Project["sketch"], { title: string; body: string }> = {
   },
   pipeline: {
     title: "Keep the work visible as it moves.",
-    body: "The platform separates ingestion, orchestration and processing in a distributed workflow. Its monitoring interface helps follow the work across those stages; the sketch shows their relationship without live job data.",
+    body: "A guided wizard collects the recording and each processing step, from bad channels to sorting and post-processing. A separate SpikeInterface worker, run under Supervisord behind Nginx, does the sorting while the dashboard and job history keep each run visible. The sketch shows that flow without live job data.",
   },
 };
 
