@@ -14,7 +14,7 @@ const descriptions: Record<Project["sketch"], string> = {
   "case-graph": "System sketch: source rows become connected evidence linking cases, organizations, and entities in a knowledge graph.",
   medical: "System sketch: documents supply retrieved context for an answer. The answer is traced back to its source documents.",
   recommendation: "System sketch: NYC listings pass through a filter to support exploration and comparison.",
-  pipeline: "System sketch: a job wizard configures each neural recording, a sorting worker processes it, and the dashboard follows every stage.",
+  pipeline: "System sketch: neural data is configured in a job wizard, processed by a sorting worker, and followed on the dashboard at every stage.",
 };
 
 const sketchSteps: Record<Project["sketch"], readonly SketchStep[]> = {
