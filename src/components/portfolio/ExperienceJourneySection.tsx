@@ -13,8 +13,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type ExperienceJourneySectionProps = {
   experience: ExperienceEntry[];
-  /** "polished" is the review-only treatment on /lab/experience; the home page uses "home". */
-  variant?: "home" | "polished";
 };
 
 const WIDE_STORY_QUERY = "(min-width: 1200px) and (min-height: 860px)";
@@ -29,7 +27,7 @@ const stopIconLabels: Record<string, string> = {
 
 const chapterStarts = [0.1, 0.29, 0.5, 0.7];
 
-// Polished variant only. Stations sit on the road's centreline, in the road's
+// Stations sit on the road's centreline, in the road's
 // 1000 x 1600 viewBox units. Each margin note goes to measured empty paper: `side` is
 // the note edge nearest the station; dx/dy are offsets in road widths (1 = 1000 units).
 const POLISHED_STATIONS = [
@@ -95,8 +93,7 @@ function observeStoryLayout(section: HTMLElement, stage: HTMLElement) {
   };
 }
 
-export function ExperienceJourneySection({ experience, variant = "home" }: ExperienceJourneySectionProps) {
-  const isPolished = variant === "polished";
+export function ExperienceJourneySection({ experience }: ExperienceJourneySectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const roadRevealRef = useRef<SVGRectElement | null>(null);
@@ -210,21 +207,19 @@ export function ExperienceJourneySection({ experience, variant = "home" }: Exper
           else syncActiveChapter(experience[0]?.id ?? "nic");
         };
 
-        // Polished: the opening stop is already inked and each card's details travel with
-        // the card, so no chapter is ever shown half-filled.
-        const openingInk = isPolished ? polishedInkHeight(0) : 0;
+        // The opening stop is already inked and each card's details travel with the card,
+        // so no chapter is ever shown half-filled.
+        const openingInk = polishedInkHeight(0);
         gsap.set(roadReveal, { attr: { height: openingInk } });
         gsap.set(roadEdge, { attr: { y: openingInk } });
         gsap.set(chapterShells, { opacity: 0, y: 18, scale: 0.985 });
-        if (!isPolished) gsap.set(chapterDetails, { opacity: 0, y: 10 });
         const openingChapter = chapterShells[0];
         const openingDetails = openingChapter?.querySelectorAll<HTMLElement>(
           ".experience-story-metric, .experience-impact, .experience-tags, .experience-takeaway",
         );
         if (openingChapter) gsap.set(openingChapter, { opacity: 1, y: 0, scale: 1 });
-        if (openingDetails && !isPolished) gsap.set(openingDetails, { opacity: 1, y: 0 });
         gsap.set(stations, {
-          opacity: isPolished ? POLISHED_UPCOMING_STATION_OPACITY : 0,
+          opacity: POLISHED_UPCOMING_STATION_OPACITY,
           scale: 0.92,
           transformOrigin: "50% 50%",
         });
@@ -260,25 +255,17 @@ export function ExperienceJourneySection({ experience, variant = "home" }: Exper
         });
 
         timeline.addLabel("intro", 0);
-        if (isPolished) {
-          // Ink travels to the next station just before its chapter opens (synthesis at 0.9).
-          [...chapterStarts.slice(1), 0.9].forEach((arrival, index) => {
-            const height = polishedInkHeight(index + 1);
-            const travelStart = arrival - POLISHED_INK_TRAVEL;
-            const travel = { duration: POLISHED_INK_TRAVEL, ease: "sine.inOut" };
-            timeline.to(roadReveal, { attr: { height }, ...travel }, travelStart);
-            timeline.to(roadEdge, { attr: { y: height }, ...travel }, travelStart);
-          });
-        } else {
-          timeline.to(roadReveal, { attr: { height: 1600 }, duration: 0.88, ease: "none" }, 0.02);
-          timeline.to(roadEdge, { attr: { y: 1600 }, duration: 0.88, ease: "none" }, 0.02);
-        }
+        // Ink travels to the next station just before its chapter opens (synthesis at 0.9).
+        [...chapterStarts.slice(1), 0.9].forEach((arrival, index) => {
+          const height = polishedInkHeight(index + 1);
+          const travelStart = arrival - POLISHED_INK_TRAVEL;
+          const travel = { duration: POLISHED_INK_TRAVEL, ease: "sine.inOut" };
+          timeline.to(roadReveal, { attr: { height }, ...travel }, travelStart);
+          timeline.to(roadEdge, { attr: { y: height }, ...travel }, travelStart);
+        });
 
         chapterShells.forEach((chapter, index) => {
           const start = chapterStarts[index] ?? 0.1 + index * 0.19;
-          const detailElements = chapter.querySelectorAll<HTMLElement>(
-            ".experience-story-metric, .experience-impact, .experience-tags, .experience-takeaway",
-          );
           const station = stations[index];
 
           timeline.addLabel(experience[index]?.id ?? `chapter-${index + 1}`, start);
@@ -286,13 +273,6 @@ export function ExperienceJourneySection({ experience, variant = "home" }: Exper
             timeline.to(chapterShells[index - 1], { opacity: 0, y: -12, duration: 0.06, ease: "power2.in" }, start - 0.035);
           }
           timeline.to(chapter, { opacity: 1, y: 0, scale: 1, duration: 0.085, ease: "power3.out" }, start);
-          if (!isPolished) {
-            timeline.to(
-              detailElements,
-              { opacity: 1, y: 0, duration: 0.07, stagger: 0.012, ease: "power2.out" },
-              start + 0.025,
-            );
-          }
           if (station) {
             timeline.to(station, { opacity: 1, scale: 1, duration: 0.07, ease: "power2.out" }, start);
           }
@@ -320,7 +300,7 @@ export function ExperienceJourneySection({ experience, variant = "home" }: Exper
 
       return () => media.revert();
     },
-    { scope: sectionRef, dependencies: [hasHydrated, reduceMotion, prefersReducedMotion, isPolished], revertOnUpdate: true },
+    { scope: sectionRef, dependencies: [hasHydrated, reduceMotion, prefersReducedMotion], revertOnUpdate: true },
   );
 
   return (
@@ -333,7 +313,6 @@ export function ExperienceJourneySection({ experience, variant = "home" }: Exper
       data-layout="natural"
       data-active-chapter="all"
       data-hydrated={hasHydrated ? "true" : "false"}
-      data-variant={isPolished ? "polished" : undefined}
       ref={sectionRef}
     >
       <div className="experience-journey-stage" ref={stageRef}>
@@ -396,10 +375,8 @@ export function ExperienceJourneySection({ experience, variant = "home" }: Exper
                       height="140"
                       fill="url(#experience-road-edge)"
                     />
-                    {isPolished && <use href="#experience-road-paper-fades" />}
+                    <use href="#experience-road-paper-fades" />
                   </mask>
-                  {isPolished && (
-                    <>
                       {/* The artwork's cut edges fade into the paper instead of ending in a hard line. */}
                       <linearGradient id="experience-road-fade-x" x1="0" y1="0" x2="1" y2="0">
                         <stop offset="0" stopColor="black" />
@@ -428,11 +405,8 @@ export function ExperienceJourneySection({ experience, variant = "home" }: Exper
                         <rect x="0" y="0" width="1000" height="1600" fill="white" />
                         <use href="#experience-road-paper-fades" />
                       </mask>
-                    </>
-                  )}
                 </defs>
-                {isPolished && (
-                  // Pencil underdrawing of the whole route; the ink reveal travels over it.
+                {/* Pencil underdrawing of the whole route; the ink reveal travels over it. */}
                   <image
                     className="experience-road-artifact experience-road-artifact--ghost"
                     href={ROAD_ARTIFACT_PATH}
@@ -443,7 +417,6 @@ export function ExperienceJourneySection({ experience, variant = "home" }: Exper
                     preserveAspectRatio="xMidYMid meet"
                     mask="url(#experience-road-ghost-mask)"
                   />
-                )}
                 <image
                   className="experience-road-artifact experience-road-artifact--draw"
                   href={ROAD_ARTIFACT_PATH}
@@ -458,7 +431,7 @@ export function ExperienceJourneySection({ experience, variant = "home" }: Exper
 
               <div className="experience-route-stations">
                 {experience.map((entry, index) => {
-                  const polishedStation = isPolished ? POLISHED_STATIONS[index] : undefined;
+                  const polishedStation = POLISHED_STATIONS[index];
                   return (
                     <span
                       className={`experience-route-station experience-route-station--${entry.id}`}

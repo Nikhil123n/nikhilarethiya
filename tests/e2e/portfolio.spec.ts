@@ -389,15 +389,19 @@ test.describe("Living Systems Road", () => {
       const sectionStyles = getComputedStyle(section);
       const stageStyles = getComputedStyle(stage);
       const roadStyles = getComputedStyle(roadScene);
-      const cardStyles = getComputedStyle(storyCard);
+      // Paper may be painted by the element or by a pseudo-element layer (deckled sheets).
+      const paper = (element: HTMLElement) =>
+        [getComputedStyle(element), getComputedStyle(element, "::before"), getComputedStyle(element, "::after")]
+          .map((styles) => styles.backgroundImage)
+          .find((image) => image !== "none") ?? "none";
 
       return {
         sectionBackgroundColor: sectionStyles.backgroundColor,
         sectionBackgroundImage: sectionStyles.backgroundImage,
         stageBackgroundColor: stageStyles.backgroundColor,
         stageBackgroundImage: stageStyles.backgroundImage,
-        roadBackgroundImage: roadStyles.backgroundImage,
-        cardBackgroundImage: cardStyles.backgroundImage,
+        roadBackgroundImage: paper(roadScene),
+        cardBackgroundImage: paper(storyCard),
       };
     });
 
@@ -619,14 +623,15 @@ test.describe("Living Systems Road", () => {
     });
   }
 
-  test("reveals one continuous road without a ghost, fork, or future stations", async ({ page }) => {
+  test("inks one continuous road over its pencil underdrawing, stop by stop", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/?motion=full#experience");
     const experience = await waitForExperienceHydration(page, "full");
 
     await expect.poll(() => experience.getAttribute("data-layout"), { timeout: 3_000 }).toBe("pinned");
-    await expect(experience.locator(".experience-road image.experience-road-artifact")).toHaveCount(1);
-    await expect(experience.locator(".experience-road-artifact--ghost")).toHaveCount(0);
+    // One ink layer over one pencil underdrawing of the same route.
+    await expect(experience.locator(".experience-road image.experience-road-artifact--draw")).toHaveCount(1);
+    await expect(experience.locator(".experience-road-artifact--ghost")).toHaveCount(1);
     const roadRevealWindow = experience.locator(".experience-road-reveal-window");
     await expect(roadRevealWindow).toHaveCount(1);
     await expect(roadRevealWindow).toHaveAttribute("fill", "white");
@@ -645,7 +650,8 @@ test.describe("Living Systems Road", () => {
       });
 
     await scrollExperienceTo(page, 0);
-    await expect.poll(revealFraction, { timeout: 3_000 }).toBeLessThanOrEqual(0.03);
+    // Only the opening stop is inked; the rest of the route waits in pencil.
+    await expect.poll(revealFraction, { timeout: 3_000 }).toBeLessThanOrEqual(0.25);
 
     const openingStationOpacity = await experience.locator(".experience-route-station").evaluateAll((stations) =>
       stations.map((station) => Number.parseFloat(getComputedStyle(station).opacity)),
@@ -653,7 +659,8 @@ test.describe("Living Systems Road", () => {
     expect(openingStationOpacity).toHaveLength(experienceEntries.length);
     expect(openingStationOpacity[0]).toBeGreaterThanOrEqual(0.95);
     for (const futureStationOpacity of openingStationOpacity.slice(1)) {
-      expect(futureStationOpacity).toBeLessThanOrEqual(0.02);
+      expect(futureStationOpacity).toBeGreaterThan(0.2);
+      expect(futureStationOpacity).toBeLessThan(0.5);
     }
 
     await scrollExperienceTo(page, 0.5);
@@ -842,7 +849,7 @@ test.describe("Living Systems Road", () => {
 
       await expect(experience).toHaveAttribute("data-layout", "natural");
       await expect(experience).toHaveAttribute("data-hydrated", "false");
-      await expect(experience.locator(".experience-road-artifact")).toHaveCSS("opacity", "0");
+      await expect(experience.locator(".experience-road-artifact--draw")).toHaveCSS("opacity", "0");
       await expect(chapters).toHaveCount(experienceEntries.length);
       await expect(experience.locator(".pin-spacer")).toHaveCount(0);
       expect(await chapters.evaluateAll((items) => items.map((item) => item.getAttribute("data-experience-id")))).toEqual(
