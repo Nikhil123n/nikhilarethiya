@@ -202,6 +202,13 @@
   line-height: 1.4;
 }
 
+.experience-concepts-gate a {
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
 .experience-concepts-gate strong {
   color: var(--red-ink);
   font-family: var(--font-sketch-caps);

@@ -325,8 +325,9 @@ export function ExperienceConceptBoards({ experience, education }: ConceptBoards
       ))}
 
       <aside className="experience-concepts-gate">
-        <strong>Paused for your pick.</strong> The bigger change is not started. Choose A, B or C (or none);
-        the polished section above stays the candidate for the current structure.
+        <strong>B approved for the lab.</strong> A working version is at{" "}
+        <a href="/lab/experience/one-system">/lab/experience/one-system</a>. The home page keeps the current
+        story until you sign it off.
       </aside>
     </section>
   );

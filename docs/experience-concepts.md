@@ -139,3 +139,77 @@ meaning; C is the most exact about dates but risks the generic timeline look.
 Implementation of the bigger change is **paused** pending your explicit choice of
 A, B or C (or none). No concept code, dependency or home-page change has been made.
 The polished variant stays on `/lab/experience` until you decide what to promote.
+
+## Concept B implementation (lab only)
+
+Approved by the owner on 2026-11-23 for design in the lab: “go ahead on designing
+for option B but do it within the lab”. Review page: `/lab/experience/one-system`
+(`noindex, nofollow`, linked from `/lab/experience`). The home page is unchanged.
+
+Files: `src/app/lab/experience/one-system/page.tsx` and `one-system.css`,
+`src/components/portfolio/lab/OneSystemStory.tsx` (section, scroll timeline) and
+`OneSystemSchematic.tsx` (the drafting sheet), `tests/e2e/experience-one-system.spec.ts`.
+No new dependency.
+
+### Narrative contract
+
+Signature element: one drafting sheet (ruled border, blue drafting grid, title block
+with a revision table). Each role is one layer of it: ruled strokes plus its label,
+metric annotation and its row in the revision table. The current layer is ink;
+earlier layers recede to pencil (34% opacity, red/green turn graphite).
+
+| Chapter | Real content on the card | Layer drawn on the sheet |
+|---|---|---|
+| 01 Civic systems (NIC, Jan 2023 – Jun 2024) | Software Developer; 708 districts modernized; impact, tags, takeaway | 3 × 3 district grid; “708 districts modernized” |
+| 02 Observable infrastructure (SNDL, Mar – May 2025) | Backend Software Engineer; TB-scale neural data processing | three-stage pipeline ruled out of the grid's right node; “TB-scale” |
+| 03 Trusted data (UN, May – Aug 2025) | Data Research Intern; 100K+ records validated | ledger dropped from the pipeline; rows ticked green, red stamp; “100K+” |
+| 04 Human-centered research (HIVE, May – Dec 2025) | Software Engineer; Real-time research dashboard workflows | dashboard linked to the ledger, red glucose wave; “Real-time” |
+| Synthesis | “Reliable systems. Trusted data. Human outcomes.” and the owner's chain | all layers back to ink; one red-pencil line closes around the drawing; the chain is written in the Notes box |
+
+Focal moment: the synthesis. The four parts return to ink together and a single
+red-pencil line encloses them, so the roles read as one system. Connectors carry no
+labels or claims; the only causal wording is the owner's existing chain. Revision
+dates come from the data, so the UN/HIVE overlap stays visible in the title block.
+
+### Storyboard (pinned, 1440 × 1000)
+
+| Progress | Sheet | Card column |
+|---|---|---|
+| 0% | blank sheet: border, grid, title block, empty revision table | NIC card already complete |
+| 20% | civic grid inked (drawn 3–12%) | NIC |
+| 40% | grid in pencil; pipeline ruled from it (30–39%) | SNDL (swap 25.5–37.5%) |
+| 60% | grid + pipeline in pencil; ledger ticked and stamped | UN |
+| 80% | three layers in pencil; dashboard and wave in ink | HIVE |
+| 100% | everything in ink, enclosure drawn, Notes written | synthesis note |
+
+Same pin query, scroll distance (3400–4600px), card swap times and active-chapter
+thresholds as the home story. One GSAP timeline + ScrollTrigger (`useGSAP`,
+`gsap.matchMedia`, `pinType: "transform"`, `anticipatePin: 0`, scrub 0.32) owns the
+pin, stroke dash offsets and all opacity/transform; CSS only recolours a layer from
+its `data-state`. Strokes use `pathLength="1"` with a `1 2` dash so nothing is
+measured and round caps leave no stray dots. Lenis stays the one scroll driver.
+
+Natural flow (below 1200 × 860, reduced motion, no JavaScript): each card sits beside
+(or, on phones, above) a cropped drawing of the sheet as that chapter leaves it, then
+the synthesis note and the finished sheet. The finished sheet has a figure caption
+with a full text equivalent; the SVGs themselves are `aria-hidden`.
+
+### QA results (2026-11-23, Chromium, dev server :3200)
+
+- `npx tsc --noEmit` passes.
+- `experience-one-system.spec.ts`: 6/6. No console errors, `noindex`; at 1440 × 1000
+  one pin, and at 20/40/60/80% the active card (and its metric, impact, tags and
+  takeaway) is fully in view at opacity > 0.95, its layer is inked (dash offset < 0.02),
+  earlier layers are pencil (< 0.5), later ones undrawn; at 99% every layer is ink and
+  the synthesis is in view. Reduced motion: natural flow, zero `.pin-spacer`, each
+  chapter sheet shows the right state. No JavaScript: all content visible. 390 × 844:
+  no horizontal overflow. Client navigation away/back and resizing across the pin
+  query leave exactly one pin.
+- Home untouched: `experience-polished.spec.ts`, `experience-wheel.spec.ts` and
+  `experience-lab.spec.ts` still pass (8/8).
+- Screenshots: `.playwright-mcp/pass3/one-system/` (1440 × 1000 at 0–100%, 1366 × 768,
+  390 × 844, reduced motion).
+
+Not verified: Firefox/WebKit, trusted wheel input and CLS on this page, a
+performance trace, the 899/900px and 1024 × 768 rows of the QA matrix beyond the
+breakpoint resize check, 200% zoom, and screen-reader hardware.
