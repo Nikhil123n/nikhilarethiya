@@ -45,6 +45,7 @@ export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardPr
     >
       <PushPin color={pinColor} className="project-card__pin project-folio__pin" />
       <TiltCard className="project-folio__paper" surfaceClassName="project-folio__surface" baseRotate={index % 2 === 0 ? "0.3deg" : "-0.25deg"} pinned>
+      <span className="project-folio__sheet" aria-hidden="true" />
       <header className="project-folio__header">
         <p className="project-folio__category">
           <span className="project-folio__number">{String(index + 1).padStart(2, "0")}</span>

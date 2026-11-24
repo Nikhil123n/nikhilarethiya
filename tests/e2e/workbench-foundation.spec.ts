@@ -121,7 +121,7 @@ test.describe("Living workbench fallbacks", () => {
   test("touch navigation leaves no sticky paper response", async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const page = await context.newPage();
-    await page.goto("http://localhost:3100/");
+    await page.goto(new URL("/", test.info().project.use.baseURL).href);
     const action = page.getByRole("link", { name: "View Projects", exact: true });
     const surface = action.locator("[data-button-surface]");
     await expect(surface).toBeVisible();
@@ -136,7 +136,7 @@ test.describe("Living workbench fallbacks", () => {
   test("hero content and native links work without JavaScript", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
-    await page.goto("http://localhost:3100/");
+    await page.goto(new URL("/", test.info().project.use.baseURL).href);
     await expect(page.locator("#hero-title")).toBeVisible();
     await expect(page.locator(".hero-description")).toBeVisible();
     await expect(page.locator(".hero-avatar")).toBeVisible();

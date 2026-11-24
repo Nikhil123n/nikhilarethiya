@@ -95,7 +95,7 @@ test("hero story link remains a working anchor without JavaScript", async ({ bro
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 1000 } });
   try {
     const page = await context.newPage();
-    await page.goto("http://localhost:3100/");
+    await page.goto(new URL("/", test.info().project.use.baseURL).href);
     await page.getByRole("link", { name: /There[’']s a story behind the code/ }).click();
     await expect(page).toHaveURL(/#about$/);
     await expect.poll(() => page.locator("#about").evaluate((section) => section.getBoundingClientRect().top)).toBeLessThan(150);

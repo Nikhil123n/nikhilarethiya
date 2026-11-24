@@ -1,0 +1,211 @@
+/* Hand-drawn materials for every card and control, in the language of the Experience
+   cards: paper is a deckled sheet drawn by a masked layer 2px outside the box (so the
+   uneven edge covers the rectangular shadow), shadows fall from top-left light, and
+   small controls get pencil borders with an uneven hand-drawn radius. */
+
+:root {
+  --sheet: #fcf6ea;
+  --pencil-line: rgb(10 10 10 / 52%);
+  --pencil-line-soft: rgb(10 10 10 / 20%);
+  --hand-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --hand-radius-alt: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  --deckle: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat;
+  --deckle-fine: url("/assets/materials/deckle-mask-fine.svg") 0 0 / 100% 100% no-repeat;
+  --tape: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / 100% 100% no-repeat;
+}
+
+/* About: the five stat notes are loose sheets, slightly askew, two held by tape. */
+.about-section .stats-grid article {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: var(--paper-lift);
+}
+.about-section .stats-grid article::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: var(--paper-grain) center / 440px, var(--sheet);
+  background-blend-mode: multiply;
+  -webkit-mask: var(--deckle);
+  mask: var(--deckle);
+  pointer-events: none;
+}
+.about-section .stats-grid article:nth-child(odd) { rotate: -0.7deg; }
+.about-section .stats-grid article:nth-child(even) { rotate: 0.9deg; }
+.about-section .stats-grid article:nth-child(3) { rotate: -0.2deg; }
+.about-section .stats-grid article:nth-child(2)::before,
+.about-section .stats-grid article:nth-child(4)::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  z-index: 2;
+  width: 64px;
+  height: 20px;
+  background: var(--tape);
+  translate: -50% 0;
+  rotate: -4deg;
+  pointer-events: none;
+}
+.about-section .stats-grid article:nth-child(4)::before { rotate: 3deg; }
+
+/* About: the process note keeps its ruled lines and margin rule on a deckled sheet. */
+.about-process {
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: var(--paper-lift);
+}
+.about-process::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, transparent 30px, #c1665740 30px 31px, transparent 31px),
+    repeating-linear-gradient(0deg, transparent 0 31px, #728fa414 31px 32px),
+    var(--paper-grain) center / auto,
+    #fffaf0;
+  -webkit-mask: var(--deckle);
+  mask: var(--deckle);
+  pointer-events: none;
+}
+
+/* Toolkit: the ledger and the sheet beneath it both have fibre edges. */
+.toolkit-ledger {
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: var(--paper-lift);
+}
+.toolkit-ledger::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: var(--paper-grain) center / 440px, #faf4e8;
+  background-blend-mode: multiply;
+  -webkit-mask: var(--deckle-fine);
+  mask: var(--deckle-fine);
+  pointer-events: none;
+}
+.toolkit-ledger::before {
+  z-index: -2;
+  border: 0;
+  border-radius: 0;
+  -webkit-mask: var(--deckle-fine);
+  mask: var(--deckle-fine);
+}
+.toolkit-evidence[open] summary,
+.toolkit-evidence-note {
+  border: 1.5px solid var(--pencil-line-soft);
+  border-radius: var(--hand-radius);
+}
+
+/* Projects: each folio is a deckled sheet; the page stack and folded corner stay. */
+.project-folio__surface {
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: var(--paper-lift);
+}
+.project-folio__sheet {
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background:
+    linear-gradient(112deg, #fff9ed8c, transparent 35%, #b5997012 95%),
+    var(--paper-grain) center / 420px 420px repeat,
+    #fff9ed;
+  -webkit-mask: var(--deckle-fine);
+  mask: var(--deckle-fine);
+  pointer-events: none;
+}
+.project-folio__surface::before {
+  border: 0;
+  border-radius: 0;
+  background: var(--paper-grain) center / 420px, #f1e6d4;
+  -webkit-mask: var(--deckle-fine);
+  mask: var(--deckle-fine);
+}
+.project-sketch__controls button {
+  border: 1.5px solid var(--pencil-line);
+  border-radius: var(--hand-radius);
+  background: rgb(255 252 244 / 70%);
+}
+.project-sketch__controls button:nth-of-type(even) { border-radius: var(--hand-radius-alt); }
+
+/* Education: study records are loose deckled sheets with a pencilled inner frame. */
+.education-record {
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: var(--paper-lift);
+  --record-sheet: #fcf7ed;
+}
+.education-records > :nth-child(2) .education-record { background: none; --record-sheet: #f7efdf; }
+.education-records > :nth-child(odd) .education-record { rotate: -0.35deg; }
+.education-records > :nth-child(even) .education-record { rotate: 0.45deg; }
+.education-record::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: var(--paper-grain) center / 480px, var(--record-sheet);
+  background-blend-mode: multiply;
+  -webkit-mask: var(--deckle-fine);
+  mask: var(--deckle-fine);
+  pointer-events: none;
+}
+.education-record::before {
+  border: 1.5px solid rgb(83 109 128 / 16%);
+  border-radius: var(--hand-radius);
+}
+.education-record-copy .education-gpa {
+  border: 1.5px solid rgb(55 101 86 / 45%);
+  border-radius: var(--hand-radius);
+  rotate: -1deg;
+}
+
+/* Buttons and small controls: pencil outlines, never a ruler-straight box. */
+.sketch-button__surface { border-radius: var(--hand-radius); }
+.btn-ghost .sketch-button__surface { border-radius: var(--hand-radius-alt); }
+.contact-copy-email,
+.motion-toggle {
+  border: 1.5px solid var(--pencil-line-soft);
+  border-radius: var(--hand-radius);
+}
+.contact-copy-email:hover,
+.motion-toggle:hover { border-color: var(--pencil-line); }
+
+/* Small controls get a real pencil-drawn frame: a nine-slice of a hand-drawn box with
+   overshooting corners, so it stays crisp at any size. */
+.project-sketch__controls button,
+.education-record-copy .education-gpa,
+.contact-copy-email,
+.motion-toggle,
+.toolkit-evidence[open] summary,
+.btn-ghost .sketch-button__surface {
+  border: 1.5px solid transparent;
+  border-image: url("/assets/materials/pencil-box.svg") 20 / 20px / 5px stretch;
+  border-radius: 2px;
+}
+.project-sketch__controls button:hover,
+.contact-copy-email:hover,
+.motion-toggle:hover { border-color: transparent; filter: drop-shadow(1px 1px 0 rgb(53 101 164 / 22%)); }
+
+/* The red primary action is a torn label of red paper. */
+.btn-primary .sketch-button__surface {
+  -webkit-mask: var(--deckle);
+  mask: var(--deckle);
+  border-radius: 0;
+}
