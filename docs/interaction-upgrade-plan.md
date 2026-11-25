@@ -463,7 +463,7 @@ Passes 2–4 built on the pass-1 implementation above; details are in
 | Site-wide motion preference (pause/stop/hide) | Done in pass 2 (top-bar switch, remembered between visits). |
 | Viewports 1440 / 1366 / 390 / 320, reduced motion, keyboard, no-JS | Done. Pass 4 added a frame-by-frame visual sweep with real wheel input. |
 | Production performance | Checked in pass 2 (CLS 0, LCP 0.19–0.37 s, both local); not re-measured after passes 3–4. |
-| Cross-engine | Chromium 89/89. Firefox and WebKit, key specs: 78/82. The 4 remaining failures are anchor-scroll frame sampling in headless WebKit and Firefox, where WebKit starts drawing about 1.5 s late in this Windows environment. Real Safari is untested. |
+| Cross-engine | Chromium 89/89. Firefox and WebKit, key specs: 78/82. The 4 remaining failures are three WebKit anchor-scroll trajectory checks (headless WebKit starts drawing about 1.5 s late in this Windows environment, so the test sees too few frames) and one Firefox case where clicking during wheel inertia leaves the URL without `#about` (unresolved). Real Safari is untested. |
 | Companion / character | Partly done: torn-sheet scene changes and living hero eyes. The walking character stays a later experiment; Rive is the recommended runtime. |
 
 Not done: physical devices, screen-reader hardware, real Safari, and an independent code
