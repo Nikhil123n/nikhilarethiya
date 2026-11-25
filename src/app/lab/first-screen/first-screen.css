@@ -25,36 +25,3 @@
   .lab-first-screen .certifications-card--toolkit .certification-item { padding-block: 5px; }
   .lab-first-screen .certifications-card--toolkit .certification-copy { font-size: 16px; }
 }
-
-/* Proposal 5 — Contact fits a laptop's screen. On desktop widths the chapter lands at
-   the top and is one screen tall; the links sit in two columns and the letter's
-   spacing scales with screen height. The letter's design and all copy are unchanged. */
-@media (min-width: 901px) {
-  .lab-first-screen #contact { scroll-margin-top: 0; }
-  .lab-first-screen .scene.contact-premium {
-    min-height: 100svh;
-    align-items: center;
-    padding-top: clamp(80px, 12svh, 124px);
-    padding-bottom: clamp(20px, 4svh, 124px);
-  }
-  .lab-first-screen .scene.contact-premium .contact-copy h2 { margin-top: clamp(8px, 1.8svh, 20px); font-size: clamp(36px, min(4.6vw, 7.2svh), 70px); }
-  .lab-first-screen .scene.contact-premium .contact-copy > p:not(.folio-kicker) { font-size: clamp(17px, min(1.6vw, 2.9svh), 22px); line-height: 1.45; }
-  .lab-first-screen .scene.contact-premium .contact-copy > .contact-invitation { margin-top: clamp(6px, 1.4svh, 16px); font-size: clamp(17px, 2.8svh, 21px); }
-  .lab-first-screen .scene.contact-premium .contact-links {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start;
-    gap: 0 28px;
-    margin-top: clamp(10px, 2.4svh, 24px);
-  }
-  .lab-first-screen .scene.contact-premium .contact-links a { min-height: 40px; font-size: clamp(17px, 2.9svh, 21px); }
-  .lab-first-screen .contact-copy-control { margin-top: clamp(4px, 1svh, 12px); }
-  .lab-first-screen .contact-copy-status { min-height: 1.3em; margin-top: 4px; }
-
-  .lab-first-screen .contact-stationery { padding: clamp(20px, 3.6svh, 52px) clamp(24px, 3.6vw, 52px); }
-  .lab-first-screen .correspondence-topline { margin-bottom: clamp(10px, 2.6svh, 32px); }
-  .lab-first-screen .scene.contact-premium .correspondence-to { margin-bottom: clamp(10px, 2svh, 20px); padding-bottom: 8px; }
-  .lab-first-screen .correspondence-card h3 { margin-bottom: clamp(10px, 2svh, 20px); font-size: clamp(28px, min(3.3vw, 5.4svh), 48px); }
-  .lab-first-screen .scene.contact-premium .correspondence-card > p:not(.correspondence-to, .correspondence-address, .correspondence-signature) { margin-bottom: clamp(12px, 2.4svh, 24px); font-size: clamp(17px, 2.9svh, 22px); }
-  .lab-first-screen .scene.contact-premium .correspondence-signature { margin-top: clamp(14px, 3svh, 34px); }
-}

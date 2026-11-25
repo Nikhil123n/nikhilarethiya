@@ -3071,7 +3071,8 @@ textarea:focus-visible {
   padding-top: 0;
   padding-bottom: 0;
   letter-spacing: 0.05em;
-  scroll-margin-top: 166px;
+  /* Land at the top; the chapter's own top padding clears the top bar. */
+  scroll-margin-top: 0;
 }
 
 .scene.contact-section .contact-copy p {

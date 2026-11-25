@@ -137,7 +137,9 @@
 
 .scene.contact-premium {
   gap: clamp(32px, 6vw, 96px);
-  padding-block: clamp(80px, 8vw, 124px);
+  /* Just enough top space to clear the top bar, and a short run before the footer. */
+  padding-top: clamp(80px, 11svh, 96px);
+  padding-bottom: clamp(28px, 4svh, 48px);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   min-height: auto;
   letter-spacing: 0;

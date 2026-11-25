@@ -463,6 +463,7 @@ Passes 2–4 built on the pass-1 implementation above; details are in
 | Site-wide motion preference (pause/stop/hide) | Done in pass 2 (top-bar switch, remembered between visits). |
 | Viewports 1440 / 1366 / 390 / 320, reduced motion, keyboard, no-JS | Done. Pass 4 added a frame-by-frame visual sweep with real wheel input. |
 | First-screen fit: hero, About, Toolkit, Education (pass 5) | Shipped 2026-11-24 from the lab. On desktop widths each chapter is one screen tall at 14–16" laptop sizes and lands at the top when its tab is used. The hero shows its buttons, illustration and pinned desk notes; Toolkit shows five tools per row; Education's study cards tighten with screen height. `tests/e2e/first-screen.spec.ts`. |
+| Contact spacing (pass 5) | Owner declined the lab's one-screen Contact and kept the original design. Shipped instead: Contact lands at the top (it landed 166 px down) with just enough top padding to clear the top bar, and the bottom padding before the footer drops from 109–124 px to 28–48 px. |
 | Production performance | Checked in pass 2 (CLS 0, LCP 0.19–0.37 s, both local); not re-measured after passes 3–4. |
 | Cross-engine | Chromium 89/89. Firefox and WebKit, key specs: 78/82. The 4 remaining failures are three WebKit anchor-scroll trajectory checks (headless WebKit starts drawing about 1.5 s late in this Windows environment, so the test sees too few frames) and one Firefox case where clicking during wheel inertia leaves the URL without `#about` (unresolved). Real Safari is untested. |
 | Companion / character | Partly done: torn-sheet scene changes and living hero eyes. The walking character stays a later experiment; Rive is the recommended runtime. |
@@ -481,7 +482,6 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
 
 | Item | Before (home) | Lab result |
 |---|---|---|
-| Contact fits a laptop's screen | Landed 166 px down; content ran about 714 px, and the letter card alone about 658 px. | One screen tall on desktop widths, landing at the top. The four links sit in two columns and the letter's spacing and heading scale with screen height; its design and all copy are unchanged. Fits 1366×657 (letter ends at 617), 1440×789, 1536×750, 1512×860 and 1920×1000. |
 | Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
 
 ### Unfinished from this plan
