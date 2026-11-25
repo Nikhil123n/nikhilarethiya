@@ -455,8 +455,8 @@ Passes 2–4 built on the pass-1 implementation above; details are in
 | Navigation | Done. Pass 2 added a seven-column phone layout so every chapter fits without sideways scrolling. |
 | Hero | Done. Pass 2 added living eyes that follow the pointer, glance with scroll and blink, built from the original art. |
 | Buttons and links | Done. Pass 3 gave every control a hand-drawn pencil frame; the primary action is a torn red-paper label. |
-| About, Toolkit, Projects, Education, Contact | Done as proposed. Toolkit gained project counts; the cards became deckled paper in pass 3. |
-| Experience | Done. The polished story (pencil underdrawing, dated stops) replaced the original in pass 3. Concept B, "One System, Redrawn", is built at `/lab/experience/one-system` and waits for approval. |
+| About, Toolkit, Projects, Education, Contact | Done as proposed. Toolkit gained project counts; the cards became deckled paper in pass 3; project cards size to their own content (pass 5). |
+| Experience | Done. The polished story (pencil underdrawing, dated stops) replaced the original in pass 3, and its title now uses the shared pencil stroke (pass 5). Concept B, "One System, Redrawn", is built at `/lab/experience/one-system` and waits for approval. |
 | Card interaction contract | Done in pass 1; pass 3 aligned the card materials. |
 | Material contract | Done: one light direction, deckled sheets, torn tape, wire binding, grain that scrolls with the page. |
 | Motion ownership | Kept: CSS for transitions and the new scroll-drawn underlines and dividers; Motion for gestures; GSAP for Experience; Lenis as the single scroll driver. |
@@ -468,3 +468,24 @@ Passes 2–4 built on the pass-1 implementation above; details are in
 
 Not done: physical devices, screen-reader hardware, real Safari, and an independent code
 review (attempted, but interrupted by a usage limit).
+
+## Next milestone backlog (kept current)
+
+Updated 2026-11-24. Move an item to the status table above when it ships.
+
+### Proposed, awaiting the owner's go-ahead
+
+| Item | Evidence | Proposal |
+|---|---|---|
+| Hero fits a laptop's first screen | At the inner sizes of 14–16" laptops (1280×690, 1366×657, 1440×789, 1536×750) the hero is about 1,000–1,040 px tall whatever the screen height. The buttons start at y≈780–807 and the desk notes at y≈710–740, both below the fold. Only a 14" MacBook (860 px) shows the buttons. | Size the hero to the screen height: scale the name and portrait with screen height as well as width, and pin the two desk notes onto the empty paper around the portrait instead of stacking them below it. Optionally fold the mantra into the description. Target: name, role, description and buttons visible at 1366×657. |
+| Toolkit on phones | 2,239 px at 390×664 (3.4 screens): the tool grid is 1,348 px and the certifications note 497 px. | Phones get a compact ledger: four tools per row with smaller logos and labels, plus a shorter certifications note. Optionally each tool family becomes a native disclosure, Languages open first. Target: no more than 1.5 screens, keeping every tool, the project counts and keyboard access. |
+
+### Unfinished from this plan
+
+- **Concept B ("One System, Redrawn")** is built at `/lab/experience/one-system`. The owner is keeping it there for now; a swap into the home page needs approval.
+- **Walking character:** recommended path is one rigged Rive puppet loaded after the page is idle, with ScrollTrigger driving progress and jump/land triggers, a static pose under reduced motion, and the existing site-wide motion switch as its pause control.
+- **Cross-engine:**
+  - three WebKit anchor-scroll trajectory tests are environment-limited in headless WebKit on Windows;
+  - one Firefox click-during-wheel-inertia case leaves the URL without `#about`, unresolved.
+- **Not yet verified:** real Safari, physical phones, screen readers, a production performance trace after passes 3–5, and an independent code review.
+- **On hold by the owner:** About stats replacement (proposal in [workbench-pass-2-goal.md](workbench-pass-2-goal.md)).
