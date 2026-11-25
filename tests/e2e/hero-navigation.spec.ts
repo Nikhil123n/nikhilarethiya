@@ -51,7 +51,7 @@ for (const input of ["click", "click during wheel", "Enter"] as const) {
     } else await link.click();
 
     await expect(page).toHaveURL(/#about$/);
-    await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, 0);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, -0.5); // ±1.6px: engines round sub-pixel scroll differently
     await page.waitForTimeout(1450);
     const samples = await page.evaluate(() => (window as ProbeWindow).heroScrollSamples ?? []);
     await testInfo.attach("hero-scroll-trajectory", { body: JSON.stringify(samples), contentType: "application/json" });
@@ -70,7 +70,7 @@ test("hero story link preserves reduced-motion navigation and focus", async ({ p
   await recordClick(page);
   await page.getByRole("link", { name: /There[’']s a story behind the code/ }).click();
   await expect(page).toHaveURL(/#about$/);
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, 0);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, -0.5); // ±1.6px: engines round sub-pixel scroll differently
   await expect(page.locator("#about")).toBeFocused();
   await page.waitForTimeout(300);
   const samples = await page.evaluate(() => (window as ProbeWindow).heroScrollSamples ?? []);
@@ -111,7 +111,7 @@ test("shared anchor scrolling lands on the Experience tab without a hash-correct
   await page.locator('.tab-nav a[href="#experience"]').click();
   await expect(page).toHaveURL(/#experience$/);
   await expect(experience).toBeFocused();
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, 0);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, -0.5); // ±1.6px: engines round sub-pixel scroll differently
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => scrollY)).toBe(destination);
   await expect(experience.locator(".pin-spacer")).toHaveCount(1);
@@ -121,12 +121,12 @@ test("reusing the hero story hash does not add duplicate history entries", async
   const destination = await prepareHero(page);
   const link = page.getByRole("link", { name: /There[’']s a story behind the code/ });
   await link.click();
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, 0);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, -0.5); // ±1.6px: engines round sub-pixel scroll differently
   const historyLength = await page.evaluate(() => history.length);
   await page.mouse.wheel(0, -2000);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await link.click();
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, 0);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(destination, -0.5); // ±1.6px: engines round sub-pixel scroll differently
   expect(await page.evaluate(() => history.length)).toBe(historyLength);
 });
 

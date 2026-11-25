@@ -444,3 +444,27 @@ product and are not a website animation pipeline.
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp), [trace viewer](https://playwright.dev/docs/trace-viewer), [videos](https://playwright.dev/docs/videos), [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp): interaction evidence and browser tooling.
 - [Rendering animation efficiently](https://web.dev/articles/animations-guide), [video instead of GIF](https://web.dev/articles/replace-gifs-with-videos): asset and rendering choices to evaluate.
 - [Native dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog), [WCAG hover/focus content](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html), [pause/stop/hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [animation from interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions): interaction alternatives and user control.
+
+## Status against this plan (2026-11-24)
+
+Passes 2–4 built on the pass-1 implementation above; details are in
+[workbench-pass-2-goal.md](workbench-pass-2-goal.md) and `CHANGELOG.md`.
+
+| Plan item | Status |
+|---|---|
+| Navigation | Done. Pass 2 added a seven-column phone layout so every chapter fits without sideways scrolling. |
+| Hero | Done. Pass 2 added living eyes that follow the pointer, glance with scroll and blink, built from the original art. |
+| Buttons and links | Done. Pass 3 gave every control a hand-drawn pencil frame; the primary action is a torn red-paper label. |
+| About, Toolkit, Projects, Education, Contact | Done as proposed. Toolkit gained project counts; the cards became deckled paper in pass 3. |
+| Experience | Done. The polished story (pencil underdrawing, dated stops) replaced the original in pass 3. Concept B, "One System, Redrawn", is built at `/lab/experience/one-system` and waits for approval. |
+| Card interaction contract | Done in pass 1; pass 3 aligned the card materials. |
+| Material contract | Done: one light direction, deckled sheets, torn tape, wire binding, grain that scrolls with the page. |
+| Motion ownership | Kept: CSS for transitions and the new scroll-drawn underlines and dividers; Motion for gestures; GSAP for Experience; Lenis as the single scroll driver. |
+| Site-wide motion preference (pause/stop/hide) | Done in pass 2 (top-bar switch, remembered between visits). |
+| Viewports 1440 / 1366 / 390 / 320, reduced motion, keyboard, no-JS | Done. Pass 4 added a frame-by-frame visual sweep with real wheel input. |
+| Production performance | Checked in pass 2 (CLS 0, LCP 0.19–0.37 s, both local); not re-measured after passes 3–4. |
+| Cross-engine | Chromium 89/89. Firefox and WebKit, key specs: 78/82. The 4 remaining failures are anchor-scroll frame sampling in headless WebKit and Firefox, where WebKit starts drawing about 1.5 s late in this Windows environment. Real Safari is untested. |
+| Companion / character | Partly done: torn-sheet scene changes and living hero eyes. The walking character stays a later experiment; Rive is the recommended runtime. |
+
+Not done: physical devices, screen-reader hardware, real Safari, and an independent code
+review (attempted, but interrupted by a usage limit).
