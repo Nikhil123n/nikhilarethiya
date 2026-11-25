@@ -47,3 +47,22 @@ test("the About tab lands the chapter at the top with full motion", async ({ pag
   expect(await page.evaluate(() => document.querySelector(".stats-grid")!.getBoundingClientRect().bottom)).toBeLessThanOrEqual(657);
 });
 
+const chapters = [
+  { id: "toolkit", parts: [".toolkit-ledger", ".certifications-showcase"], count: ".toolkit-tool", expected: 19 },
+  { id: "education", parts: [".education-records", ".education-margin"], count: ".education-record", expected: 2 },
+];
+
+for (const viewport of laptops) {
+  for (const chapter of chapters) {
+    test(`${chapter.id} fits one ${viewport.width}x${viewport.height} screen when its tab is used`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+      await page.locator(`.tab-nav a[href="#${chapter.id}"]`).click();
+      await expect.poll(() => page.evaluate((id) => Math.round(document.getElementById(id)!.getBoundingClientRect().top), chapter.id)).toBeLessThanOrEqual(2);
+      const bottoms = await page.evaluate((parts) => parts.map((s) => document.querySelector(s)!.getBoundingClientRect().bottom), chapter.parts);
+      for (const bottom of bottoms) expect(bottom).toBeLessThanOrEqual(viewport.height + 1);
+      await expect(page.locator(`#${chapter.id} ${chapter.count}`)).toHaveCount(chapter.expected);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    });
+  }
+}

@@ -1,5 +1,5 @@
 /* First-screen fit for laptops (approved from /lab/first-screen, 2026-11-24): on desktop
-   widths the hero and About are each one screen tall, scaling with screen height as
+   widths the hero, About, Toolkit and Education are each one screen tall, scaling with screen height as
    well as width, so a 14-16" laptop shows each chapter without scrolling. */
 
 /* The hero fits a laptop's first screen. On desktop widths the hero is
@@ -80,4 +80,54 @@
   .about-section .stats-grid span { font-size: clamp(15px, min(1.65vw, 2.8svh), 23px); }
   /* The counting number is a span inside <strong>; it keeps the number size. */
   .about-section .stats-grid strong span { font-size: inherit; }
+}
+
+/* Toolkit and Education each fit a laptop's screen. On desktop widths
+   each chapter is one screen tall and lands at the top; type and spacing scale with
+   screen height. Every tool, count, record and line of copy is kept. */
+@media (min-width: 901px) {
+  #toolkit,
+  #education { scroll-margin-top: 0; }
+  .scene.toolkit-premium,
+  .scene.education-premium {
+    min-height: 100svh;
+    padding-top: clamp(80px, 12svh, 96px);
+    padding-bottom: clamp(20px, 4svh, 72px);
+  }
+  .toolkit-premium .chapter-heading,
+  .education-premium .chapter-heading { margin-bottom: clamp(12px, 2.6svh, 54px); }
+  #toolkit .folio-title,
+  #education .folio-title { font-size: clamp(34px, min(4.7vw, 7svh), 64px); }
+
+  /* Toolkit: five tools to a row, so each family is a single line. */
+  .toolkit-ledger { padding: clamp(14px, 2.6svh, 38px) clamp(18px, 2.4vw, 38px); }
+  .toolkit-ledger-caption { padding-bottom: clamp(8px, 1.6svh, 20px); font-size: clamp(17px, 2.6svh, 20px); }
+  .toolkit-family { padding-top: clamp(10px, 2svh, 25px); padding-bottom: clamp(8px, 1.6svh, 20px); }
+  .toolkit-family h3 { margin-bottom: clamp(8px, 1.8svh, 20px); font-size: clamp(18px, min(1.6vw, 3.2svh), 27px); }
+  .toolkit-tools { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 4px; }
+  .toolkit-tool svg { width: clamp(30px, 5svh, 46px); height: clamp(30px, 5svh, 46px); }
+  .toolkit-tool-face,
+  .toolkit-tool > span { gap: 4px; font-size: clamp(13px, min(1.1vw, 2.2svh), 17px); }
+  .toolkit-evidence summary { min-height: 0; padding: 4px 2px 6px; }
+  .toolkit-ledger-footer { margin-top: clamp(8px, 1.6svh, 20px); padding-top: clamp(8px, 1.4svh, 17px); font-size: clamp(15px, 2.4svh, 18px); }
+  /* Scoped by the chapter class so these outrank the card's two-class base rules. */
+  .toolkit-premium .certifications-card--toolkit,
+  .toolkit-premium .certifications-card--toolkit .certifications-card__content { min-height: 0; }
+  .toolkit-premium .certifications-card--toolkit { width: min(100%, 315px, 44svh); }
+  .toolkit-premium .certifications-card--toolkit .certifications-title { font-size: clamp(22px, 4svh, 32px); }
+  .toolkit-premium .certifications-card--toolkit .certification-copy { font-size: clamp(15px, 2.6svh, 19px); }
+
+  /* Education: compact study cards beside a books margin sized to the screen. */
+  .education-records { gap: clamp(10px, 1.8svh, 26px); }
+  .education-record { padding: clamp(10px, 1.8svh, 24px) clamp(20px, 2.5vw, 36px) clamp(12px, 2.2svh, 28px); }
+  .education-record-topline { margin-bottom: clamp(4px, 1.1svh, 20px); }
+  .education-record-body { grid-template-columns: clamp(48px, 8svh, 72px) minmax(0, 1fr); }
+  .education-record-body > img { width: clamp(48px, 8svh, 72px); height: clamp(48px, 8svh, 72px); }
+  .education-record-copy h3 { font-size: clamp(20px, min(2.1vw, 3.7svh), 32px); }
+  .education-school { margin: clamp(3px, 0.8svh, 9px) 0 clamp(6px, 1.3svh, 15px); font-size: clamp(16px, 2.6svh, 20px); }
+  .education-record-copy .education-coursework { max-width: 70ch; margin-top: clamp(6px, 1.3svh, 16px); font-size: clamp(14px, 2.3svh, 17px); line-height: 1.38; }
+  /* On short screens the Coursework label runs into its list, saving a line. */
+  .education-coursework > span { display: inline; margin-right: 8px; }
+  .education-books { width: min(100%, 290px, 34svh); }
+  .education-margin p { font-size: clamp(18px, min(1.8vw, 3.6svh), 28px); }
 }
