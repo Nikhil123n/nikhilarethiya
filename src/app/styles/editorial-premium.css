@@ -152,6 +152,16 @@ body {
 #education .folio-title { --title-ink: var(--red-pencil); }
 #contact .folio-title { --title-ink: var(--blue-ink); }
 
+/* Experience's title carries the same pencil stroke as every other chapter title. */
+.experience-journey-heading h2.section-kicker::after {
+  width: min(100%, 6.4em);
+  height: 0.24em;
+  background: var(--red-pencil);
+  -webkit-mask: url("/assets/materials/pencil-stroke.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/materials/pencil-stroke.svg") 0 0 / 100% 100% no-repeat;
+  transform: rotate(-1deg);
+}
+
 @keyframes ink-draw {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
@@ -159,7 +169,8 @@ body {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    html:not([data-motion="reduce"]) .folio-title::after {
+    html:not([data-motion="reduce"]) .folio-title::after,
+    html:not([data-motion="reduce"]) .experience-journey-heading h2.section-kicker::after {
       animation: ink-draw linear both;
       animation-timeline: --chapter;
       animation-range: entry 35% entry 85%;
