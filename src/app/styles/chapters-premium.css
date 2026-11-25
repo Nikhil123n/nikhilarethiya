@@ -45,7 +45,6 @@
   font-size: 20px;
 }
 
-.toolkit-ledger-caption > span:last-child { font-size: 30px; line-height: 1; }
 .toolkit-ledger-grid { display: grid; grid-template-columns: 1fr 1fr; }
 .toolkit-family { min-width: 0; padding: 25px 18px 20px 0; }
 .toolkit-family:nth-child(even) { padding-inline: 22px 0; border-inline-start: 1px solid rgb(65 91 119 / 15%); }

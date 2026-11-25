@@ -1,0 +1,63 @@
+/* Review page /lab/first-screen only: every rule is scoped to .lab-first-screen, so it
+   cannot restyle the home page even after client navigation keeps this sheet loaded. */
+
+/* Proposal 1 — the hero fits a laptop's first screen. On desktop widths the hero is
+   one screen tall; type, spacing and the illustration scale with screen height as well
+   as width, and the two desk notes are pinned onto the paper around the illustration
+   instead of stacking below it. The mantra and the copy are unchanged. */
+@media (min-width: 901px) {
+  .lab-first-screen .hero {
+    min-height: 100svh;
+    align-items: center;
+    padding-top: clamp(84px, 12svh, 132px);
+    padding-bottom: clamp(24px, 5svh, 72px);
+  }
+  .lab-first-screen .hero-edition { margin-bottom: clamp(10px, 2.4svh, 24px); }
+  .lab-first-screen .hero-kicker { margin-bottom: clamp(4px, 1.2svh, 12px); }
+  .lab-first-screen .hero-name { font-size: clamp(50px, min(6.8vw, 10svh), 98px); }
+  .lab-first-screen .hero-role { margin-top: clamp(12px, 2.6svh, 24px); }
+  .lab-first-screen .hero-description { margin-top: clamp(10px, 2.2svh, 20px); }
+  .lab-first-screen .hero-mantra { margin-top: clamp(10px, 2.4svh, 22px); }
+  .lab-first-screen .hero-actions { margin-top: clamp(14px, 3svh, 28px); }
+
+  .lab-first-screen .hero-stage { width: min(100%, 560px, calc(78svh - 40px)); }
+  .lab-first-screen .hero-stage-card { position: relative; }
+  .lab-first-screen .hero-desk-notes {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    pointer-events: none;
+  }
+  .lab-first-screen .hero-desk-notes > * { position: absolute; pointer-events: auto; }
+  /* Code note on the paper left of the figure, plan note pinned up by the thought doodle. */
+  .lab-first-screen .hero-desk-notes > .hero-settle--code { left: -22%; top: 47%; width: 33%; }
+  .lab-first-screen .hero-desk-notes > .hero-note-anchor { right: -13%; top: 12%; width: 36%; }
+  .lab-first-screen .hero .code-note pre { font-size: clamp(10px, min(0.9vw, 1.6svh), 13px); }
+  .lab-first-screen .hero .plan-note .certification-copy { font-size: clamp(14px, min(1.28vw, 2.3svh), 19px); }
+  .lab-first-screen .hero .certifications-card.plan-note { padding: 40px 14px 16px; }
+}
+
+/* Proposal 2 — a compact toolkit on phones: four tools to a row, smaller marks,
+   tighter families and a shorter certifications note. Every tool and count stays. */
+@media (max-width: 600px) {
+  .lab-first-screen .toolkit-ledger { padding: 16px 12px 14px; }
+  .lab-first-screen .toolkit-ledger-caption { font-size: 17px; margin-bottom: 6px; padding-bottom: 8px; }
+  .lab-first-screen .toolkit-ledger-grid { gap: 0; }
+  .lab-first-screen .toolkit-family { padding-block: 10px; }
+  .lab-first-screen .toolkit-family h3 { margin-bottom: 8px; font-size: 21px; }
+  .lab-first-screen .toolkit-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 4px; }
+  .lab-first-screen .toolkit-tool svg { width: 32px; height: 32px; }
+  .lab-first-screen .toolkit-tool-face { gap: 4px; }
+  .lab-first-screen .toolkit-tool-face > span,
+  .lab-first-screen .toolkit-tool > span { font-size: 14px; }
+  .lab-first-screen .toolkit-evidence summary { min-height: 0; padding: 4px 2px 6px; }
+  .lab-first-screen .toolkit-tool-cue { top: -3px; right: -1px; width: 18px; height: 18px; font-size: 12px; }
+  .lab-first-screen .toolkit-ledger-footer { margin-top: 6px; font-size: 15px; }
+  .lab-first-screen .toolkit-premium .certifications-showcase { max-width: 270px; margin-top: 4px; }
+  .lab-first-screen .certifications-card--toolkit { width: min(100%, 260px); min-height: 0; margin-top: 22px; }
+  .lab-first-screen .certifications-card--toolkit .certifications-card__content { min-height: 0; padding: 19% 9% 8% 11%; }
+  .lab-first-screen .certifications-card--toolkit .certifications-title { margin-bottom: 10px; font-size: 23px; }
+  .lab-first-screen .certifications-card--toolkit .certification-item { padding-block: 5px; }
+  .lab-first-screen .certifications-card--toolkit .certification-copy { font-size: 16px; }
+}

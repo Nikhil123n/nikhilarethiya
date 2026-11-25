@@ -473,12 +473,15 @@ review (attempted, but interrupted by a usage limit).
 
 Updated 2026-11-24. Move an item to the status table above when it ships.
 
-### Proposed, awaiting the owner's go-ahead
+### Built in the lab, awaiting the owner's approval
 
-| Item | Evidence | Proposal |
+Both run on `/lab/first-screen`: the full home page with only these two changes,
+scoped to that page. `tests/e2e/lab-first-screen.spec.ts` pins the targets.
+
+| Item | Before (home) | Lab result |
 |---|---|---|
-| Hero fits a laptop's first screen | At the inner sizes of 14–16" laptops (1280×690, 1366×657, 1440×789, 1536×750) the hero is about 1,000–1,040 px tall whatever the screen height. The buttons start at y≈780–807 and the desk notes at y≈710–740, both below the fold. Only a 14" MacBook (860 px) shows the buttons. | Size the hero to the screen height: scale the name and portrait with screen height as well as width, and pin the two desk notes onto the empty paper around the portrait instead of stacking them below it. Optionally fold the mantra into the description. Target: name, role, description and buttons visible at 1366×657. |
-| Toolkit on phones | 2,239 px at 390×664 (3.4 screens): the tool grid is 1,348 px and the certifications note 497 px. | Phones get a compact ledger: four tools per row with smaller logos and labels, plus a shorter certifications note. Optionally each tool family becomes a native disclosure, Languages open first. Target: no more than 1.5 screens, keeping every tool, the project counts and keyboard access. |
+| Hero fits a laptop's first screen | About 1,000–1,040 px tall at every laptop size; at 14–16" the buttons start at y≈780–807 and the desk notes at y≈710–740, below the fold. | The hero is one screen tall. Name, spacing and illustration scale with screen height, and the desk notes are pinned on the paper beside the illustration. Buttons, both notes and the illustration are on the first screen at 1366×657, 1440×789, 1536×750 and 1512×860; 1920×1000 checked. The mantra is untouched. Still 36 px short at a 13" 1280×690. |
+| Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
 
 ### Unfinished from this plan
 
