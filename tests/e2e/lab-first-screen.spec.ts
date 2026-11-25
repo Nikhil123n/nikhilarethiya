@@ -25,6 +25,28 @@ for (const viewport of laptops) {
   });
 }
 
+for (const viewport of laptops) {
+  test(`About fits one ${viewport.width}x${viewport.height} screen when reached`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
+    await page.locator('.tab-nav a[href="#about"]').click();
+    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById("about")!.getBoundingClientRect().top))).toBeLessThanOrEqual(2);
+    const bottoms = await page.evaluate(() =>
+      [".about-narrative", ".about-process", ".stats-grid"].map((s) => document.querySelector(s)!.getBoundingClientRect().bottom),
+    );
+    for (const bottom of bottoms) expect(bottom).toBeLessThanOrEqual(viewport.height);
+    expect(await page.locator(".stats-grid strong").first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(28);
+  });
+}
+
+test("the About tab lands the chapter at the top with full motion", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 657 });
+  await page.goto("/lab/first-screen?motion=full", { waitUntil: "networkidle" });
+  await page.locator('.tab-nav a[href="#about"]').click();
+  await expect.poll(() => page.evaluate(() => Math.round(document.getElementById("about")!.getBoundingClientRect().top)), { timeout: 4000 }).toBeLessThanOrEqual(2);
+  expect(await page.evaluate(() => document.querySelector(".stats-grid")!.getBoundingClientRect().bottom)).toBeLessThanOrEqual(657);
+});
+
 test("phone toolkit keeps every tool and count in at most about 2.3 screens", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 });
   await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });

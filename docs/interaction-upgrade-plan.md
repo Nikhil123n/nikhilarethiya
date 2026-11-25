@@ -481,6 +481,7 @@ scoped to that page. `tests/e2e/lab-first-screen.spec.ts` pins the targets.
 | Item | Before (home) | Lab result |
 |---|---|---|
 | Hero fits a laptop's first screen | About 1,000–1,040 px tall at every laptop size; at 14–16" the buttons start at y≈780–807 and the desk notes at y≈710–740, below the fold. | The hero is one screen tall. Name, spacing and illustration scale with screen height, and the desk notes are pinned on the paper beside the illustration. Buttons, both notes and the illustration are on the first screen at 1366×657, 1440×789, 1536×750 and 1512×860; 1920×1000 checked. The mantra is untouched. Still 36 px short at a 13" 1280×690. |
+| About fits a laptop's screen | About 1,010 px tall at every laptop size; its content alone runs about 846 px, and the About tab landed the chapter 120 px down, counting the top bar's height twice. | One screen tall on desktop widths: type, spacing, the process note and the stat notes scale with screen height, the copy is unchanged, and the tab lands the chapter at the top. Everything is visible at 1366×657 (stats end at 655), 1440×789 (771), 1536×750 (738), 1512×860 (798) and 1920×1000. |
 | Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
 
 ### Unfinished from this plan
