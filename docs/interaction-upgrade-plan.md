@@ -462,6 +462,7 @@ Passes 2–4 built on the pass-1 implementation above; details are in
 | Motion ownership | Kept: CSS for transitions and the new scroll-drawn underlines and dividers; Motion for gestures; GSAP for Experience; Lenis as the single scroll driver. |
 | Site-wide motion preference (pause/stop/hide) | Done in pass 2 (top-bar switch, remembered between visits). |
 | Viewports 1440 / 1366 / 390 / 320, reduced motion, keyboard, no-JS | Done. Pass 4 added a frame-by-frame visual sweep with real wheel input. |
+| First-screen fit: hero and About (pass 5) | Shipped 2026-11-24 from the lab. On desktop widths the hero and About are each one screen tall at 14–16" laptop sizes. The hero shows its buttons, illustration and pinned desk notes; the About tab lands the whole chapter on one screen. `tests/e2e/first-screen.spec.ts`. |
 | Production performance | Checked in pass 2 (CLS 0, LCP 0.19–0.37 s, both local); not re-measured after passes 3–4. |
 | Cross-engine | Chromium 89/89. Firefox and WebKit, key specs: 78/82. The 4 remaining failures are three WebKit anchor-scroll trajectory checks (headless WebKit starts drawing about 1.5 s late in this Windows environment, so the test sees too few frames) and one Firefox case where clicking during wheel inertia leaves the URL without `#about` (unresolved). Real Safari is untested. |
 | Companion / character | Partly done: torn-sheet scene changes and living hero eyes. The walking character stays a later experiment; Rive is the recommended runtime. |
@@ -475,13 +476,13 @@ Updated 2026-11-24. Move an item to the status table above when it ships.
 
 ### Built in the lab, awaiting the owner's approval
 
-Both run on `/lab/first-screen`: the full home page with only these two changes,
-scoped to that page. `tests/e2e/lab-first-screen.spec.ts` pins the targets.
+These run on `/lab/first-screen`, the home page plus the proposals scoped to that page.
+`tests/e2e/lab-first-screen.spec.ts` pins the targets.
 
 | Item | Before (home) | Lab result |
 |---|---|---|
-| Hero fits a laptop's first screen | About 1,000–1,040 px tall at every laptop size; at 14–16" the buttons start at y≈780–807 and the desk notes at y≈710–740, below the fold. | The hero is one screen tall. Name, spacing and illustration scale with screen height, and the desk notes are pinned on the paper beside the illustration. Buttons, both notes and the illustration are on the first screen at 1366×657, 1440×789, 1536×750 and 1512×860; 1920×1000 checked. The mantra is untouched. Still 36 px short at a 13" 1280×690. |
-| About fits a laptop's screen | About 1,010 px tall at every laptop size; its content alone runs about 846 px, and the About tab landed the chapter 120 px down, counting the top bar's height twice. | One screen tall on desktop widths: type, spacing, the process note and the stat notes scale with screen height, the copy is unchanged, and the tab lands the chapter at the top. Everything is visible at 1366×657 (stats end at 655), 1440×789 (771), 1536×750 (738), 1512×860 (798) and 1920×1000. |
+| Toolkit fits a laptop's screen | Content runs about 950 px (the tool panel alone is 738 px, each family wrapping to two rows), and the tab landed the chapter 86 px down. | One screen tall on desktop widths: five tools per row, so each family is one line; the certifications note scales with screen height; the tab lands the chapter at the top. Fits 1366×657 (ends at 657), 1440×789, 1536×750, 1512×860 and 1920×1000, with all 19 tools and counts kept. |
+| Education fits a laptop's screen | Content runs about 780 px (two stacked study cards plus the books illustration). | One screen tall: compact study cards with type that scales with screen height, the Coursework label inline with its list, and the books sized to the screen. Fits 1366×657 (records end at 637), 1440×789, 1536×750, 1512×860 and 1920×1000. |
 | Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
 
 ### Unfinished from this plan
