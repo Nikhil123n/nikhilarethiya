@@ -57,7 +57,8 @@
 .about-narrative .folio-title { margin: 16px 0 22px; font-family: var(--font-sketch-caps); font-size: clamp(42px, 4.5vw, 66px); line-height: 0.96; font-weight: 400; }
 .about-narrative .folio-title span { color: var(--blue-ink); }
 .about-narrative > p:not(.folio-kicker) { max-width: 41ch; color: var(--ink-soft); font: 21px/1.45 var(--font-hand); }
-.about-narrative > .about-lead { font-size: 25px !important; color: var(--ink) !important; }
+.about-narrative > .about-lead { font-size: 25px !important; color: var(--ink) !important; text-wrap: balance; }
+.about-narrative > p:not(.folio-kicker) { margin: 0 0 0.7em; text-wrap: pretty; }
 .about-narrative > .about-margin-note { margin: 24px 0 0; color: #28704f !important; transform: rotate(-1.2deg); }
 .about-process { position: relative; padding: 28px 26px 24px; background: linear-gradient(90deg, transparent 28px, #c1665740 28px 29px, transparent 29px), repeating-linear-gradient(0deg, transparent 0 31px, #728fa414 31px 32px), var(--paper-grain, url('/assets/artifacts/08-textures-background/svg/paper-texture.svg')) center / auto, #fffaf0; border: 1px solid #baad956b; border-radius: 3px 1px 4px 2px; box-shadow: 1px 2px 2px #59452720, 8px 13px 25px -12px #59452742; transform: rotate(1.2deg); }
 .about-process::before { content: ''; position: absolute; top: -15px; left: 34%; width: 94px; height: 30px; background: url('/assets/artifacts/08-textures-background/svg/tape-strip.svg') center / 100% 100% no-repeat; transform: rotate(-6deg); }

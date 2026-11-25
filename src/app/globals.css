@@ -271,7 +271,14 @@ textarea:focus-visible {
   justify-content: center;
   height: 72px;
   padding: 0 42px;
-  background: linear-gradient(to bottom, rgba(248, 239, 227, 0.95), rgba(248, 239, 227, 0.65), transparent);
+  /* A strip of the same paper backs the controls, so passing content never shows
+     through them; it fades out below the icons. */
+  background:
+    linear-gradient(rgb(248 239 227 / 58%), rgb(248 239 227 / 58%)),
+    var(--paper-grain) center / 640px,
+    #f8efe3;
+  -webkit-mask: linear-gradient(to bottom, #000 0 62%, rgb(0 0 0 / 78%) 78%, transparent);
+  mask: linear-gradient(to bottom, #000 0 62%, rgb(0 0 0 / 78%) 78%, transparent);
 }
 
 .top-socials {

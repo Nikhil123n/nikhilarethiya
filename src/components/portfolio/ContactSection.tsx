@@ -53,7 +53,7 @@ export function ContactSection({ site }: ContactSectionProps) {
     <section id="contact" className="scene section contact-section contact-premium" aria-labelledby="contact-title">
       <MotionReveal className="contact-copy" rotate={false}>
         <p className="folio-kicker">06 / The next page</p>
-        <h2 id="contact-title" className="folio-title">Let’s build<br />something real.</h2>
+        <h2 id="contact-title" className="folio-title">Let<span className="title-apostrophe">’</span>s build<br />something real.</h2>
         <p>I’m open to data engineering, backend, AI infrastructure, and software engineering roles, and to systems work with real impact.</p>
         <p className="contact-invitation">A good conversation is a good place to start.</p>
         <div className="contact-links">

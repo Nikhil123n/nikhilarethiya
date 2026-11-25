@@ -22,7 +22,7 @@ export function ToolkitSection({ skills, certifications, projects }: ToolkitSect
       </MotionReveal>
       <div className="toolkit-spread">
         <MotionReveal className="toolkit-ledger" rotate={false}>
-          <div className="toolkit-ledger-caption"><span>From an idea to a working system</span><span aria-hidden="true">↗</span></div>
+          <div className="toolkit-ledger-caption"><span>From an idea to a working system</span></div>
           <div className="toolkit-ledger-grid">
             {skills.map((group, index) => (
               <div className="toolkit-family" key={group.title}>

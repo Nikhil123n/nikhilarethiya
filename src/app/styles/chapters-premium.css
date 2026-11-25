@@ -289,6 +289,7 @@
 
 /* Pencil-tinted tools; the real colour returns when a tool is hovered, focused or opened. */
 .toolkit-tool-face svg { filter: grayscale(1) sepia(0.3) contrast(1.06) brightness(0.9); opacity: 0.9; transition: filter 220ms ease, opacity 220ms ease; }
-.toolkit-tool:hover .toolkit-tool-face svg,
 .toolkit-evidence summary:focus-visible .toolkit-tool-face svg,
 .toolkit-evidence[open] .toolkit-tool-face svg { filter: none; opacity: 1; }
+/* Touch screens keep :hover after a tap, so colour on hover is for real pointers only. */
+@media (hover: hover) { .toolkit-tool:hover .toolkit-tool-face svg { filter: none; opacity: 1; } }

@@ -209,3 +209,6 @@
   mask: var(--deckle);
   border-radius: 0;
 }
+
+/* In small-caps titles the apostrophe sits at capital height; seat it on the letters. */
+.title-apostrophe { display: inline-block; translate: 0 0.17em; }

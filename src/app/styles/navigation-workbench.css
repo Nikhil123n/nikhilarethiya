@@ -122,3 +122,8 @@
   .notebook-rail .tab-nav { gap: 3px; padding-inline: 4px; }
   .notebook-rail .tab { padding-inline: 0; letter-spacing: -0.035em; }
 }
+
+/* The fixed chapter bar must never cover the footer on phones. */
+@media (max-width: 900px) {
+  .site-footer { padding-bottom: calc(22px + 64px + env(safe-area-inset-bottom)); }
+}
