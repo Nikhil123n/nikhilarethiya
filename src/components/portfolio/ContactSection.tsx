@@ -17,7 +17,8 @@ function hasWebFormEndpoint(endpoint: string) {
   }
 }
 
-function CopyEmail({ email }: { email: string }) {
+/** The email link with a copy icon beside it; the status line reports the real result. */
+function EmailRow({ email, children }: { email: string; children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [state, setState] = useState<"idle" | "copying" | "copied" | "error">("idle");
   useEffect(() => setReady(true), []);
@@ -33,14 +34,14 @@ function CopyEmail({ email }: { email: string }) {
     }
   };
 
-  return <div className="contact-copy-control" data-copy-state={state}>
-    {ready ? <button className="contact-copy-email" type="button" onClick={copy} aria-disabled={state === "copying"}>
+  return <div className="contact-email-row" data-copy-state={state}>
+    {children}
+    {ready ? <button className="contact-copy-email" type="button" onClick={copy} aria-label="Copy email address" title="Copy email address" aria-disabled={state === "copying"}>
       <span className="contact-copy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 7V4h11v14h-3M4 8h11v13H4z" /></svg></span>
-      <span>Copy email</span>
       <span className="contact-copy-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m3 10 4 4 10-10" /></svg></span>
     </button> : null}
     <p className="contact-copy-status" role="status" aria-atomic="true">
-      {state === "copied" ? "Email copied. Ready to paste into your message." : state === "error" ? "Copy is unavailable here. Select the email address above, or open your email app." : state === "copying" ? "Copying email…" : ""}
+      {state === "copied" ? "Copied." : state === "error" ? "Couldn’t copy here. Select the address instead." : state === "copying" ? "Copying…" : ""}
     </p>
   </div>;
 }
@@ -57,12 +58,11 @@ export function ContactSection({ site }: ContactSectionProps) {
         <p>I’m open to data engineering, backend, AI infrastructure, and software engineering roles, and to systems work with real impact.</p>
         <p className="contact-invitation">A good conversation is a good place to start.</p>
         <div className="contact-links">
-          {site.contactEmail ? <a className="contact-link" href={emailHref}><Image src={assets.doodles.mail} alt="" width={34} height={34} aria-hidden="true" /><span>{site.contactEmail}</span></a> : null}
+          {site.contactEmail ? <EmailRow email={site.contactEmail}><a className="contact-link" href={emailHref}><Image src={assets.doodles.mail} alt="" width={34} height={34} aria-hidden="true" /><span>{site.contactEmail}</span></a></EmailRow> : null}
           {site.contactPhone ? <a className="contact-link" href={phoneHref}><Image src={assets.doodles.phone} alt="" width={34} height={34} aria-hidden="true" /><span>{site.contactPhone}</span></a> : null}
           {site.githubUrl ? <a className="contact-link" href={site.githubUrl} target="_blank" rel="noreferrer"><Image src={assets.doodles.github} alt="" width={34} height={34} aria-hidden="true" /><span>GitHub <span aria-hidden="true">↗</span></span></a> : null}
           {site.linkedinUrl ? <a className="contact-link" href={site.linkedinUrl} target="_blank" rel="noreferrer"><Image src={assets.doodles.linkedin} alt="" width={34} height={34} aria-hidden="true" /><span>LinkedIn <span aria-hidden="true">↗</span></span></a> : null}
         </div>
-        {site.contactEmail ? <CopyEmail email={site.contactEmail} /> : null}
       </MotionReveal>
       <MotionReveal className="contact-form-wrap" delay={0.08} rotate={false}>
         {hasWebFormEndpoint(site.contactFormEndpoint) ? (

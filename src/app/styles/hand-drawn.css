@@ -179,19 +179,16 @@
 /* Buttons and small controls: pencil outlines, never a ruler-straight box. */
 .sketch-button__surface { border-radius: var(--hand-radius); }
 .btn-ghost .sketch-button__surface { border-radius: var(--hand-radius-alt); }
-.contact-copy-email,
 .motion-toggle {
   border: 1.5px solid var(--pencil-line-soft);
   border-radius: var(--hand-radius);
 }
-.contact-copy-email:hover,
 .motion-toggle:hover { border-color: var(--pencil-line); }
 
 /* Small controls get a real pencil-drawn frame: a nine-slice of a hand-drawn box with
    overshooting corners, so it stays crisp at any size. */
 .project-sketch__controls button,
 .education-record-copy .education-gpa,
-.contact-copy-email,
 .motion-toggle,
 .toolkit-evidence[open] summary,
 .btn-ghost .sketch-button__surface {
@@ -200,7 +197,6 @@
   border-radius: 2px;
 }
 .project-sketch__controls button:hover,
-.contact-copy-email:hover,
 .motion-toggle:hover { border-color: transparent; filter: drop-shadow(1px 1px 0 rgb(53 101 164 / 22%)); }
 
 /* The red primary action is a torn label of red paper. */

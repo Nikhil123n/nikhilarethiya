@@ -6,7 +6,7 @@ const statValues = (page: Page) => page.locator("#about .stat-card strong").allT
 async function configuredEmailLink(page: Page) {
   const link = page.locator('#contact .contact-link[href^="mailto:"]');
   if (await link.count() === 0) {
-    await expect(page.getByRole("button", { name: "Copy email", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Copy email address", exact: true })).toHaveCount(0);
     test.skip(true, "Copy email is only available when PUBLIC_CONTACT_EMAIL is configured.");
   }
   return link;
@@ -93,7 +93,7 @@ test("tool evidence and final statistics work without JavaScript", async ({ brow
   const disclosure = page.locator('.toolkit-tool details[data-tool="Python"]');
   await disclosure.locator("summary").click();
   await expect(disclosure.getByRole("link", { name: "Link-Shrink", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Copy email", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Copy email address", exact: true })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await context.close();
 });
@@ -108,10 +108,10 @@ test("copy email confirms the actual clipboard write without claiming delivery",
   await page.goto("/");
   const emailLink = await configuredEmailLink(page);
   const email = (await emailLink.getAttribute("href"))!.slice("mailto:".length);
-  const copy = page.getByRole("button", { name: "Copy email", exact: true });
+  const copy = page.getByRole("button", { name: "Copy email address", exact: true });
   await copy.click();
   await expect(page.locator("html")).toHaveAttribute("data-copied-email", email);
-  await expect(page.locator("#contact [role=status]")).toHaveText("Email copied. Ready to paste into your message.");
+  await expect(page.locator("#contact [role=status]")).toHaveText("Copied.");
   await expect(emailLink).toHaveAttribute("href", `mailto:${email}`);
   await expect(page.locator("#contact [role=status]")).not.toContainText(/sent/i);
 });
@@ -125,8 +125,8 @@ test("clipboard refusal offers a visible manual fallback", async ({ page }) => {
   });
   await page.goto("/");
   const emailLink = await configuredEmailLink(page);
-  await page.getByRole("button", { name: "Copy email", exact: true }).click();
-  await expect(page.locator("#contact [role=status]")).toHaveText("Copy is unavailable here. Select the email address above, or open your email app.");
+  await page.getByRole("button", { name: "Copy email address", exact: true }).click();
+  await expect(page.locator("#contact [role=status]")).toHaveText("Couldn’t copy here. Select the address instead.");
   await expect(emailLink).toBeVisible();
-  await expect(page.getByRole("button", { name: "Copy email", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Copy email address", exact: true })).toBeEnabled();
 });

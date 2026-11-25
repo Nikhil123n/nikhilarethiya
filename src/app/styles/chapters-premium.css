@@ -151,15 +151,20 @@
 .scene.contact-premium .contact-links { gap: 10px; margin-top: 24px; }
 .scene.contact-premium .contact-links a { min-height: 44px; padding: 5px 0; font-family: var(--font-hand); font-size: 21px; font-weight: 400; line-height: 1.25; letter-spacing: 0; }
 .scene.contact-premium .contact-links a > span { overflow-wrap: anywhere; letter-spacing: 0; }
-.contact-copy-control { margin-top: 12px; }
-.contact-copy-email { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 7px 12px; border: 1px solid rgb(65 91 119 / 32%); border-radius: 4px 2px 5px 3px; background: rgb(255 250 239 / 70%); color: var(--blue-ink); font: 18px/1.2 var(--font-hand); cursor: pointer; }
+.contact-email-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 2px; }
+.contact-email-row > .contact-link { min-width: 0; }
+/* An icon button beside the address: 44px to tap, quiet until hovered or focused. */
+.contact-copy-email { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-muted); cursor: pointer; }
+.contact-copy-email:hover { color: var(--blue-ink); background: rgb(53 101 164 / 8%); }
 .contact-copy-email:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .contact-copy-email[aria-disabled="true"] { cursor: progress; }
-.contact-copy-icon, .contact-copy-check { display: inline-flex; width: 21px; height: 21px; flex: 0 0 auto; }
+.contact-copy-icon, .contact-copy-check { grid-area: 1 / 1; display: inline-flex; width: 19px; height: 19px; transition: opacity 160ms ease, scale 160ms ease; }
 .contact-copy-icon svg, .contact-copy-check svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.contact-copy-check { opacity: 0; }
-[data-copy-state="copied"] .contact-copy-check { opacity: 1; }
-.contact-copy-status { min-height: 2.6em; max-width: 42ch; margin: 8px 0 0; color: var(--ink-soft); font: 16px/1.3 var(--font-hand); }
+.contact-copy-check { opacity: 0; scale: 0.6; color: #1f7a52; }
+[data-copy-state="copied"] .contact-copy-icon { opacity: 0; scale: 0.6; }
+[data-copy-state="copied"] .contact-copy-check { opacity: 1; scale: 1; }
+/* A short note on the same line as the icon, so the links below never move. */
+.contact-copy-status { flex: 0 1 auto; margin: 0 0 0 2px; color: #1f7a52; font: 16px/1.3 var(--font-hand); }
 [data-copy-state="error"] .contact-copy-status { color: #8c392d; }
 .contact-form-wrap { min-width: 0; }
 .contact-stationery {
