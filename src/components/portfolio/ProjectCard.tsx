@@ -57,7 +57,7 @@ export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardPr
       <ProjectDiagram sketch={project.sketch} title={project.title} />
 
       <div className="project-folio__body">
-        <p className="project-folio__description">{project.description}</p>
+        <p className="project-folio__description">{highlightPhrases(project.description, project.descriptionHighlights)}</p>
         <div className="project-folio__evidence">
           <strong>{project.evidence.value}</strong>
           <span>{project.evidence.label}</span>
@@ -91,4 +91,14 @@ export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardPr
       </TiltCard>
     </article>
   );
+}
+
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Wrap each phrase in a pencil-underline mark; longest first, so a phrase inside another never splits it.
+// split() with one capture group puts the matches at the odd indexes.
+function highlightPhrases(text: string, phrases: readonly string[] = []) {
+  if (phrases.length === 0) return text;
+  const pattern = new RegExp(`(${[...phrases].sort((a, b) => b.length - a.length).map(escapeRegExp).join("|")})`);
+  return text.split(pattern).map((part, index) => (index % 2 === 1 ? <span className="project-description-mark" key={index}>{part}</span> : part));
 }

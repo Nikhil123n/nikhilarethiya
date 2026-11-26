@@ -22,7 +22,7 @@ const laptops = [
 ];
 
 for (const viewport of laptops) {
-  test(`Projects tab lands on its heading and cards 2-5 each fit a ${viewport.width}x${viewport.height} screen`, async ({ page }) => {
+  test(`Projects tab lands on its heading, with cards 2-5 side by side, at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
     await page.locator('.tab-nav a[href="#projects"]').click();
@@ -34,19 +34,17 @@ for (const viewport of laptops) {
     expect(gap).toBeGreaterThanOrEqual(0);
     expect(gap).toBeLessThanOrEqual(30);
 
-    const cards = page.locator(".project-folio");
-    for (let index = 1; index < 5; index++) {
-      const id = await cards.nth(index).getAttribute("id");
-      await page.locator(`.project-index a[href="#${id}"]`).click();
-      await expect.poll(() => cards.nth(index).evaluate((card) => Math.round(card.getBoundingClientRect().top))).toBe(100);
-      const bottom = await cards.nth(index).evaluate((card) => card.getBoundingClientRect().bottom);
-      expect(bottom).toBeLessThanOrEqual(viewport.height);
-    }
+    // Link-Shrink spans the row; every later card shares a row with its neighbour.
+    const boxes = await page.locator(".project-folio-wrap").evaluateAll((wraps) => wraps.map((wrap) => wrap.getBoundingClientRect().toJSON()));
+    expect(boxes[1].top).toBe(boxes[2].top);
+    expect(boxes[3].top).toBe(boxes[4].top);
+    expect(boxes[2].left).toBeGreaterThan(boxes[1].right);
+    expect(boxes[0].width).toBeGreaterThan(boxes[1].width * 1.8);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });
 }
 
-test("Run sketch changes only the step line beside its button", async ({ page }) => {
+test("Run sketch changes only the numbered step line beside its button", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 657 });
   await page.goto("/lab/first-screen?motion=full", { waitUntil: "networkidle" });
   const project = page.locator("#project-dail-living-case-graph");
@@ -55,9 +53,37 @@ test("Run sketch changes only the step line beside its button", async ({ page })
   const height = await project.evaluate((card) => card.getBoundingClientRect().height);
   await project.getByRole("button", { name: /Run sketch/ }).click({ timeout: 5_000 });
   await expect(project.getByRole("button", { name: /Stop sketch/ })).toBeVisible();
-  await expect(project.locator(".project-sketch__status")).not.toHaveText("Follow the idea through the system.");
+  const status = project.locator(".project-sketch__status");
+  await expect(status).toHaveAttribute("data-step", "1");
+  await expect(status).toHaveText("Source rows become connected records.");
+  expect(await status.evaluate((line) => getComputedStyle(line, "::before").content)).toBe('"1."');
+  await expect(status).toHaveAttribute("data-step", "2", { timeout: 3_000 });
   await expect(project.locator(".project-sketch__steps")).toBeHidden();
   expect(await project.evaluate((card) => card.getBoundingClientRect().height)).toBe(height);
+});
+
+test("each card's proof point sits in its description, underlined", async ({ page }) => {
+  await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
+  const marks = page.locator("#project-dail-living-case-graph .project-description-mark");
+  await expect(marks).toHaveText(["litigation spreadsheets", "3,732 relationships", "Neo4j knowledge graph"]);
+  await expect(page.locator(".project-folio__evidence").first()).toBeHidden();
+  for (const card of await page.locator(".project-folio").all()) {
+    await expect(card.locator(".project-description-mark")).toHaveCount(3);
+  }
+});
+
+test("technology chips use the deployed Patrick Hand tag frame", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 657 });
+  await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
+  const chip = page.locator("#project-dail-living-case-graph .project-folio__technologies li").first();
+  const style = await chip.evaluate((item) => ({
+    size: getComputedStyle(item).fontSize,
+    family: getComputedStyle(item).fontFamily,
+    frame: getComputedStyle(item, "::before").backgroundImage,
+  }));
+  expect(style.size).toBe("17px");
+  expect(style.family).toMatch(/Patrick/i);
+  expect(style.frame).toContain("sketch-tech-tag-frame.png");
 });
 
 test("with reduced motion, Show steps still opens the step list", async ({ page }) => {
@@ -69,18 +95,14 @@ test("with reduced motion, Show steps still opens the step list", async ({ page 
   await expect(project.locator(".project-sketch__steps li")).toHaveCount(4);
 });
 
-test("technologies are separate pencil-framed chips, with no sideways scroll on a phone", async ({ page }) => {
+test("technologies are separate chips, with no sideways scroll on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
   const chips = page.locator("#project-dail-living-case-graph .project-folio__technologies li");
   await expect(chips).toHaveCount(6);
-  const styles = await chips.evaluateAll((items) =>
-    items.map((item) => ({ frame: getComputedStyle(item).borderImageSource, slash: getComputedStyle(item, "::after").content })),
-  );
-  for (const style of styles) {
-    expect(style.frame).toContain("pencil-box.svg");
-    expect(style.slash).toBe("none");
-  }
+  const slashes = await chips.evaluateAll((items) => items.map((item) => getComputedStyle(item, "::after").content));
+  for (const slash of slashes) expect(slash).toBe("none");
+  expect(await chips.first().evaluate((item) => getComputedStyle(item).fontSize)).toBe("15px");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
 });
 

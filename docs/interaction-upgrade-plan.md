@@ -483,7 +483,7 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
 | Item | Before (home) | Lab result |
 |---|---|---|
 | Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
-| Projects (brief below) | The tab landed "03 / Selected work" 195–206 px down; cards 2–5 were 954–1,010 px tall. | Lands at 80–96 px, like About, Toolkit and Education. No sketch captions; Run sketch changes only its step line (reduced motion keeps Show steps); technologies are pencil-framed chips. Cards 2–5 take Link-Shrink's text-beside-sketch layout, one per row: 467–545 px, each fits 1366×657 through 1920×1000. |
+| Projects (brief below) | The tab landed "03 / Selected work" 195–206 px down; cards 2–5 were 954–1,010 px tall. | Lands at 80–96 px, like About, Toolkit and Education. No sketch captions; Run sketch changes only its numbered step line ("2. …"; reduced motion keeps Show steps). Technology chips as deployed (Patrick Hand 17 px, hand-drawn tag frame). Each proof point is folded into its description with blue-pencil underlines, replacing the separate note. Cards 2+ stay two per row (owner's choice): 727–801 px at 1366×657 and 835–878 px at 1920×1000, so they fit one screen only at 1920×1000. |
 
 ### Unfinished from this plan
 

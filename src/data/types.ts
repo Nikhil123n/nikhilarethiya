@@ -18,6 +18,8 @@ export type Project = {
   title: string;
   category: string;
   description: string;
+  /** Phrases of `description` drawn with a coloured pencil underline. */
+  descriptionHighlights?: string[];
   evidence: { value: string; label: string };
   tags: string[];
   sketch: "observability" | "case-graph" | "medical" | "recommendation" | "pipeline";
