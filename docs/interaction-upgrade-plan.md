@@ -482,7 +482,6 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
 
 | Item | Before (home) | Lab result |
 |---|---|---|
-| Projects, one at a time | About 3,200 px (nearly 5 screens at 14"); paired cards 955–1,010 px each. | Desktop widths: every card takes the wide layout (text beside the sketch, source links under it), sized to the screen. The five cards sit in a horizontal strip that snaps card to card; the 01–05 index slides the strip, and smooth scrolling now handles targets inside a horizontal strip. Every card fits fully at 1366×657 (tallest ends at 649), 1440×789, 1536×750, 1512×860 and 1920×1000. The "More from my GitHub" footer sits just below the fold at 1366×657 and 1536×750. |
 | Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
 
 ### Unfinished from this plan
