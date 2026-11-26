@@ -44,32 +44,57 @@ for (const viewport of laptops) {
   });
 }
 
-test("Run sketch changes only the numbered step line beside its button", async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 657 });
-  await page.goto("/lab/first-screen?motion=full", { waitUntil: "networkidle" });
-  const project = page.locator("#project-dail-living-case-graph");
-  await project.scrollIntoViewIfNeeded();
-  await expect(project.locator(".project-diagram figcaption")).toBeHidden();
-  const height = await project.evaluate((card) => card.getBoundingClientRect().height);
-  await project.getByRole("button", { name: /Run sketch/ }).click({ timeout: 5_000 });
-  await expect(project.getByRole("button", { name: /Stop sketch/ })).toBeVisible();
-  const status = project.locator(".project-sketch__status");
-  await expect(status).toHaveAttribute("data-step", "1");
-  await expect(status).toHaveText("Source rows become connected records.");
-  expect(await status.evaluate((line) => getComputedStyle(line, "::before").content)).toBe('"1."');
-  await expect(status).toHaveAttribute("data-step", "2", { timeout: 3_000 });
-  await expect(project.locator(".project-sketch__steps")).toBeHidden();
-  expect(await project.evaluate((card) => card.getBoundingClientRect().height)).toBe(height);
-});
+for (const motion of ["full", "reduce"]) {
+  test(`sketches are still drawings with no Run sketch control or step line (motion ${motion})`, async ({ page }) => {
+    await page.goto(`/lab/first-screen?motion=${motion}`, { waitUntil: "networkidle" });
+    await expect(page.locator(".project-diagram > svg")).toHaveCount(5);
+    for (const part of [".project-sketch__controls", ".project-sketch__steps", ".project-diagram figcaption"]) {
+      for (const element of await page.locator(part).all()) await expect(element).toBeHidden();
+    }
+    await expect(page.getByRole("button", { name: /Run sketch|Show steps/ })).toHaveCount(0);
+  });
+}
 
-test("each card's proof point sits in its description, underlined", async ({ page }) => {
+test("each card's proof point sits in its description, ruled and underlined in the card's colour", async ({ page }) => {
   await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
   const marks = page.locator("#project-dail-living-case-graph .project-description-mark");
   await expect(marks).toHaveText(["litigation spreadsheets", "3,732 relationships", "Neo4j knowledge graph"]);
   await expect(page.locator(".project-folio__evidence").first()).toBeHidden();
   for (const card of await page.locator(".project-folio").all()) {
     await expect(card.locator(".project-description-mark")).toHaveCount(3);
+    const { accent, rule, underline } = await card.evaluate((folio) => {
+      const probe = document.createElement("span");
+      probe.style.color = "var(--folio-accent)";
+      folio.append(probe);
+      const accentColor = getComputedStyle(probe).color;
+      probe.remove();
+      return {
+        accent: accentColor,
+        rule: getComputedStyle(folio.querySelector(".project-folio__description")!).borderLeftColor,
+        underline: getComputedStyle(folio.querySelector(".project-description-mark")!).backgroundImage,
+      };
+    });
+    expect(rule).toBe(accent);
+    // The underline is the same colour, mixed toward transparent; Chrome reports it as color(srgb r g b / a).
+    const [r, g, b] = underline.match(/color\(srgb ([\d.]+) ([\d.]+) ([\d.]+) \/ 0\.75\)/)!.slice(1).map((channel) => Math.round(Number(channel) * 255));
+    expect(`rgb(${r}, ${g}, ${b})`).toBe(accent);
   }
+});
+
+test("source links read GITHUB in the deployed blue marker capitals", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 657 });
+  await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
+  const link = page.locator("#project-dail-living-case-graph .project-folio__actions a");
+  await expect(link).toHaveText(/GitHub/);
+  await expect(link).toHaveAttribute("href", "https://github.com/Nikhil123n/dail-knowledge-graph");
+  const style = await link.evaluate((anchor) => ({
+    color: getComputedStyle(anchor).color,
+    transform: getComputedStyle(anchor).textTransform,
+    size: getComputedStyle(anchor).fontSize,
+    arrow: getComputedStyle(anchor.querySelector("span")!, "::before").content,
+  }));
+  expect(style).toEqual({ color: "rgb(31, 111, 209)", transform: "uppercase", size: "20px", arrow: '"→"' });
+  await expect(page.locator("#project-medical-document-ai-rag .project-folio__no-source")).toHaveText("Source not available");
 });
 
 test("technology chips use the deployed Patrick Hand tag frame", async ({ page }) => {
@@ -80,19 +105,13 @@ test("technology chips use the deployed Patrick Hand tag frame", async ({ page }
     size: getComputedStyle(item).fontSize,
     family: getComputedStyle(item).fontFamily,
     frame: getComputedStyle(item, "::before").backgroundImage,
+    blend: getComputedStyle(item, "::before").mixBlendMode,
   }));
   expect(style.size).toBe("17px");
   expect(style.family).toMatch(/Patrick/i);
   expect(style.frame).toContain("sketch-tech-tag-frame.png");
-});
-
-test("with reduced motion, Show steps still opens the step list", async ({ page }) => {
-  await page.setViewportSize({ width: 1366, height: 657 });
-  await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
-  const project = page.locator("#project-medical-document-ai-rag");
-  await project.getByRole("button", { name: /Show steps/ }).click();
-  await expect(project.locator(".project-sketch__steps")).toBeVisible();
-  await expect(project.locator(".project-sketch__steps li")).toHaveCount(4);
+  // The frame's own cream paper multiplies away, so the chip shows the card's paper.
+  expect(style.blend).toBe("multiply");
 });
 
 test("technologies are separate chips, with no sideways scroll on a phone", async ({ page }) => {

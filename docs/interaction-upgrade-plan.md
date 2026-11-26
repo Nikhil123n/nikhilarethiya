@@ -483,7 +483,7 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
 | Item | Before (home) | Lab result |
 |---|---|---|
 | Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
-| Projects (brief below) | The tab landed "03 / Selected work" 195–206 px down; cards 2–5 were 954–1,010 px tall. | Lands at 80–96 px, like About, Toolkit and Education. No sketch captions; Run sketch changes only its numbered step line ("2. …"; reduced motion keeps Show steps). Technology chips as deployed (Patrick Hand 17 px, hand-drawn tag frame). Each proof point is folded into its description with blue-pencil underlines, replacing the separate note. Cards 2+ stay two per row (owner's choice): 727–801 px at 1366×657 and 835–878 px at 1920×1000, so they fit one screen only at 1920×1000. |
+| Projects (brief below) | The tab landed "03 / Selected work" 195–206 px down; cards 2–5 were 954–1,010 px tall. | Lands at 80–96 px, like About, Toolkit and Education. No sketch captions and no Run sketch control: each sketch is a still drawing. Technology chips as deployed (Patrick Hand 17 px, hand-drawn tag frame) on the card's own paper. Each proof point is folded into its description, which carries the card's colour as a rule beside it and as the underline on its key phrases; the separate note is gone. Source links are the deployed blue GITHUB → (no project lists a live demo yet). Cards 2+ stay two per row (owner's choice): 657–732 px at 1366×657, 749–823 px at 1512×860, 760–803 px at 1920×1000. |
 
 ### Unfinished from this plan
 

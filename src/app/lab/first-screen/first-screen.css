@@ -10,28 +10,66 @@
   .lab-first-screen .projects-section.projects-premium { padding-top: clamp(80px, 12svh, 96px); }
 }
 
-/* Less to read on every card: no caption under the sketch, and Run sketch changes only
-   the numbered step line beside its button. With reduced motion there is no animation,
-   so Show steps still opens the list: it is the only way to read the steps there. */
-.lab-first-screen .project-diagram figcaption { display: none; }
-.lab-first-screen .project-diagram:not([data-sketch-static="true"]) .project-sketch__steps { display: none; }
-.lab-first-screen .project-sketch__status[data-step]::before {
-  content: attr(data-step) ".";
-  margin-right: 6px;
-  color: var(--folio-accent);
-}
+/* Less to read on every card: no caption under the sketch and no Run sketch control or
+   step line. Each sketch is a still drawing, described for screen readers by its label. */
+.lab-first-screen .project-diagram figcaption,
+.lab-first-screen .project-sketch__controls,
+.lab-first-screen .project-sketch__steps { display: none; }
 
-/* Each card's proof point lives in its description, with key phrases underlined in blue
-   pencil as on the deployed site, so the separate note goes. */
+/* Each card's proof point lives in its description, so the separate note goes. The card's
+   colour runs down a pencil rule beside the text and underlines its key phrases. */
 .lab-first-screen .project-folio__evidence { display: none; }
-.lab-first-screen .project-folio__description { margin-bottom: 0; }
+.lab-first-screen .project-folio__description { margin-bottom: 0; padding-left: 13px; border-left: 2px solid var(--folio-accent); }
 .lab-first-screen .project-description-mark {
   padding: 0 1px 2px;
   background:
-    linear-gradient(178deg, transparent 0 70%, rgba(43, 127, 251, 0.45) 72% 79%, transparent 80%) 0 100% / 100% 0.9em no-repeat,
-    linear-gradient(181deg, transparent 0 75%, rgba(43, 127, 251, 0.28) 77% 83%, transparent 84%) 0 100% / 92% 0.9em no-repeat;
+    linear-gradient(178deg, transparent 0 70%, color-mix(in srgb, var(--folio-accent) 75%, transparent) 72% 79%, transparent 80%) 0 100% / 100% 0.9em no-repeat,
+    linear-gradient(181deg, transparent 0 75%, color-mix(in srgb, var(--folio-accent) 45%, transparent) 77% 83%, transparent 84%) 0 100% / 92% 0.9em no-repeat;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/* Source and demo links as on the deployed site: blue marker capitals over a double pencil
+   stroke, red on hover, with a straight arrow. */
+.lab-first-screen .project-folio__actions { gap: 8px 16px; }
+.lab-first-screen .project-folio__actions a {
+  position: relative;
+  gap: 7px;
+  min-height: 0;
+  padding-bottom: 9px;
+  color: #1f6fd1;
+  font: 700 20px/1 var(--font-sketch-caps);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-shadow: 0.25px 0 currentColor;
+  text-transform: uppercase;
+  transition: color 0.18s ease;
+}
+.lab-first-screen .project-folio__actions a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background:
+    linear-gradient(176deg, transparent 0 35%, currentColor 36% 52%, transparent 53%),
+    linear-gradient(179deg, transparent 0 58%, currentColor 59% 72%, transparent 73%);
+  background-repeat: no-repeat;
+  opacity: 0.95;
+  rotate: -1deg;
+}
+.lab-first-screen .project-folio__actions a:hover,
+.lab-first-screen .project-folio__actions a:focus-visible { color: var(--red); }
+/* The card's markup carries a diagonal arrow; the deployed links used a straight one. */
+.lab-first-screen .project-folio__actions a > span,
+.lab-first-screen .project-folio__actions a:hover > span { font-size: 0; translate: none; }
+.lab-first-screen .project-folio__actions a > span::before { content: "\2192"; font-size: 20px; }
+@media (max-width: 820px) {
+  .lab-first-screen .project-folio__actions a,
+  .lab-first-screen .project-folio__actions a > span::before { font-size: clamp(20px, 5.8vw, 28px); }
+}
+@media (max-width: 440px) {
+  .lab-first-screen .project-folio__actions a,
+  .lab-first-screen .project-folio__actions a > span::before { font-size: 21px; }
 }
 
 /* Technology chips exactly as on the deployed site: Patrick Hand in a hand-drawn tag frame. */
@@ -45,7 +83,6 @@
   padding: 8px 12px;
   color: var(--ink);
   font: 500 17px/1 var(--font-sketch);
-  isolation: isolate;
 }
 .lab-first-screen .project-folio__technologies li::before {
   content: "";
@@ -54,6 +91,10 @@
   z-index: -1;
   background: url("/assets/artifacts/project-card/sketch-tech-tag-frame.png") center / 100% 100% no-repeat;
   pointer-events: none;
+  /* The frame drawing carries its own cream paper. Whitened and multiplied onto the card,
+     only its pencil lines and shading show, so each chip takes the card's paper colour. */
+  filter: grayscale(1) brightness(1.07);
+  mix-blend-mode: multiply;
 }
 .lab-first-screen .project-folio__technologies li:not(:last-child)::after { content: none; }
 @media (max-width: 820px) {
@@ -76,7 +117,6 @@
     padding-block: clamp(10px, 2.2svh, 20px) clamp(4px, 1svh, 10px);
   }
   .lab-first-screen .project-folio:not(.project-folio--featured) .project-diagram > svg { max-height: clamp(170px, 34svh, 270px); }
-  .lab-first-screen .project-folio:not(.project-folio--featured) .project-sketch__controls { padding-top: clamp(6px, 1.6svh, 16px); }
   .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__description { font-size: clamp(19px, min(4.9cqi, 3.2svh), 23px); line-height: 1.36; }
   .lab-first-screen .project-folio:not(.project-folio--featured) .project-case-note { margin-bottom: clamp(4px, 1.4svh, 20px); }
 }

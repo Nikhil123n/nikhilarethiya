@@ -131,7 +131,7 @@ export function ProjectSketch({ children, sketch, title, caption, steps }: Proje
             </svg>
             {action}
           </button>
-          <p className="project-sketch__status" data-step={step >= 0 ? step + 1 : undefined}>
+          <p className="project-sketch__status">
             {animationFailed ? "The animation couldn't play. The steps are still available." : staticMode ? "Follow the steps at your own pace." : step >= 0 ? steps[step].label : playback === "complete" ? "The whole picture, ready to explore." : "Follow the idea through the system."}
           </p>
         </div>
