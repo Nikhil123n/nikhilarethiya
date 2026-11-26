@@ -1,6 +1,72 @@
 /* Review page /lab/first-screen only: every rule is scoped to .lab-first-screen, so it
    cannot restyle the home page even after client navigation keeps this sheet loaded. */
 
+/* Proposal 3 — Projects (owner brief, 2026-11-26). */
+
+/* The Projects tab lands on "03 / Selected work", like About, Toolkit and Education:
+   the chapter lands at the top and its own padding just clears the top bar. */
+@media (min-width: 901px) {
+  .lab-first-screen #projects { scroll-margin-top: 0; }
+  .lab-first-screen .projects-section.projects-premium { padding-top: clamp(80px, 12svh, 96px); }
+}
+
+/* Less to read on every card: no caption under the sketch, and Run sketch changes only
+   the step line beside its button. With reduced motion there is no animation, so Show
+   steps still opens the list: it is the only way to read the steps there. */
+.lab-first-screen .project-diagram figcaption { display: none; }
+.lab-first-screen .project-diagram:not([data-sketch-static="true"]) .project-sketch__steps { display: none; }
+
+/* Technologies as separate pencil-framed chips. */
+.lab-first-screen .project-folio__technologies { gap: 9px 10px; }
+.lab-first-screen .project-folio__technologies li {
+  padding: 3px 9px 4px;
+  border: 1.5px solid transparent;
+  border-image: url("/assets/materials/pencil-box.svg") 20 / 10px / 2px stretch;
+  border-radius: 2px;
+  color: #4d4439;
+}
+.lab-first-screen .project-folio__technologies li:not(:last-child)::after { content: none; }
+
+/* Cards 2-5 each fit one laptop screen. Side by side, a card needs about 540 px before its
+   sketch, more than a 1366x657 screen leaves, so on desktop widths each card takes one row
+   below Link-Shrink and uses its layout: text beside the sketch, links underneath. Type,
+   spacing and the sketch scale with screen height. Link-Shrink is unchanged. */
+@media (min-width: 901px) {
+  .lab-first-screen .project-folios { grid-template-columns: minmax(0, 1fr); }
+
+  @container (min-width: 690px) {
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__surface {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(28px, 3.2vw, 48px);
+      padding: clamp(20px, 3.6svh, 34px) clamp(26px, 3vw, 40px) clamp(8px, 1.8svh, 20px);
+    }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__header { grid-column: 1; grid-row: 1; }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__category { margin-bottom: clamp(6px, 1.4svh, 12px); }
+    .lab-first-screen .project-folio:not(.project-folio--featured) h3 { font-size: clamp(30px, min(3.4cqi, 5.6svh), 44px); }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-diagram {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      margin-block: 0 clamp(8px, 2svh, 18px);
+      padding-block: clamp(12px, 2.4svh, 20px) clamp(6px, 1.4svh, 12px);
+      rotate: -0.6deg;
+    }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-diagram > svg { max-height: clamp(220px, 40svh, 290px); }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-sketch__controls { padding-top: clamp(6px, 1.6svh, 16px); }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__body { grid-column: 1; grid-row: 2; }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__description {
+      margin: clamp(10px, 2.2svh, 20px) 0 clamp(8px, 2svh, 18px);
+      font-size: clamp(19px, min(2.1cqi, 3.3svh), 23px);
+      line-height: 1.36;
+    }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__evidence { margin-top: 0; }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__technologies { margin-block: clamp(10px, 2.2svh, 22px) clamp(8px, 2svh, 20px); }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-case-note { margin-bottom: clamp(4px, 1.4svh, 20px); }
+    .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__actions { grid-column: 1 / -1; grid-row: 3; }
+  }
+}
+
 
 /* Proposal 2 — a compact toolkit on phones: four tools to a row, smaller marks,
    tighter families and a shorter certifications note. Every tool and count stays. */
