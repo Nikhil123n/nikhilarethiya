@@ -493,3 +493,25 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
   - one Firefox click-during-wheel-inertia case leaves the URL without `#about`, unresolved.
 - **Not yet verified:** real Safari, physical phones, screen readers, a production performance trace after passes 3–5, and an independent code review.
 - **On hold by the owner:** About stats replacement (proposal in [workbench-pass-2-goal.md](workbench-pass-2-goal.md)).
+
+## Next session: Projects (owner brief, 2026-11-26)
+
+The backlog above is on hold until the current work is right. Build these in
+`/lab/first-screen` first and move them to home only on the owner's approval.
+
+1. **Projects tab landing.** It stops with the section divider and a lot of empty paper
+   above the heading; the other tabs land at the text. Do the same as About, Toolkit,
+   Education and Contact: `scroll-margin-top: 0`, with the section's top padding just
+   clearing the top bar.
+2. **Cards 2–5 fit one laptop screen each.** They are about 955–1,010 px tall at
+   1366–1920 px widths (Link-Shrink, in the wide layout, is 581 px). Reduce reading load:
+   - Remove the caption under each sketch (e.g. "From rows of information to
+     relationships worth exploring.").
+   - Run sketch currently reveals a 4-step list. Replace that list with the step text the
+     sketch already shows beside the Stop sketch button (e.g. "Relationships connect the
+     case records.", "The whole picture, ready to explore."), so nothing extra opens.
+   - Show the technology tags as pencil-framed chips (the `pencil-box` frame), like the
+     owner's earlier card design: Python / Flask / Prometheus… as separate boxes.
+3. **Run sketch works.** Verified 2026-11-26: the label changes to Stop sketch and the
+   dot travels along the route on every card, including at 1366×657 with wheel scrolling.
+   The owner confirmed this; only the reveal behaviour in item 2 changes.
