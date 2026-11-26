@@ -40,6 +40,13 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       if (window.location.hash !== link.hash) window.history.pushState(window.history.state, "", link.hash);
       if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
       target.focus({ preventScroll: true });
+      // A target inside a horizontal strip (a pager of cards) is brought into view natively,
+      // which slides the strip and moves the page only as far as needed.
+      if (horizontalScroller(target)) {
+        const top = target.getBoundingClientRect().top;
+        target.scrollIntoView({ behavior: "smooth", block: top >= 0 && top < window.innerHeight / 2 ? "nearest" : "start", inline: "start" });
+        return;
+      }
       lenis.scrollTo(target);
     };
     const onHistoryNavigation = () => {
@@ -57,4 +64,13 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   }, [reduceMotion]);
 
   return <>{children}</>;
+}
+
+/** The nearest ancestor that actually scrolls sideways, if any. */
+function horizontalScroller(element: HTMLElement) {
+  for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
+    const overflowX = getComputedStyle(node).overflowX;
+    if ((overflowX === "auto" || overflowX === "scroll") && node.scrollWidth > node.clientWidth + 1) return node;
+  }
+  return null;
 }
