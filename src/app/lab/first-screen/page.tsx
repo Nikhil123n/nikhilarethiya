@@ -26,8 +26,13 @@ const labCopy: Record<string, Pick<Project, "descriptionHighlights"> & Partial<P
   "airbnb-recommendation-system": { descriptionHighlights: ["New York City Airbnb listings", "filtering", "clearer comparison"] },
   "neural-data-processing-platform": { descriptionHighlights: ["job wizard", "SpikeInterface worker", "job history"] },
 };
-// Source links read "GitHub", as on the deployed site, wherever a repository exists.
-const labProjects = projects.map((project) => ({ ...project, ...labCopy[project.id], ...(project.githubUrl ? { ctaLabel: "GitHub" } : {}) }));
+// Source links read "GitHub", as on the deployed site, wherever a repository exists. Every such
+// card also gets Live demo; without a demo URL it points to the repository (backlog: real demos).
+const labProjects = projects.map((project) => ({
+  ...project,
+  ...labCopy[project.id],
+  ...(project.githubUrl ? { ctaLabel: "GitHub", liveDemoUrl: project.liveDemoUrl || project.demoUrl || project.githubUrl } : {}),
+}));
 
 // The full home page with the proposals under review, scoped by .lab-first-screen.
 export default function FirstScreenLabPage() {
@@ -43,6 +48,7 @@ export default function FirstScreenLabPage() {
           certifications={certifications}
           education={education}
           experience={experience}
+          unifiedNicCard
         />
       </div>
     </SmoothScrollProvider>

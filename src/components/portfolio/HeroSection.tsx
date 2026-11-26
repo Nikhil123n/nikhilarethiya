@@ -5,7 +5,7 @@ import { useAnimate } from "motion/react";
 import Image from "next/image";
 import { assets, type SiteConfig } from "@/data";
 import { MotionReveal } from "./MotionReveal";
-import { PushPin } from "./PushPin";
+import { ChecklistNote } from "./ChecklistNote";
 import { SketchButton } from "./SketchButton";
 import { TiltCard } from "./TiltCard";
 import { focusSectionLink } from "./focusSectionLink";
@@ -148,24 +148,16 @@ export function HeroSection({ site }: HeroSectionProps) {
               <span>// repeat with care</span>
               </TiltCard>
             </div>
-            <div className="hero-note-anchor hero-settle hero-settle--plan">
-              <PushPin color="green" className="plan-note__pin" />
-              <TiltCard className="hero-plan-card" surfaceClassName="certifications-card plan-note" baseRotate="-5deg" pinned>
-              <article className="certifications-card__content plan-note__content" aria-labelledby="today-plan-title">
-                <h2 id="today-plan-title" className="certifications-title plan-note__title">
-                  Worth building.
-                </h2>
-                <ul className="certifications-list plan-note__list" aria-label="Build focus">
-                  {["Clear in purpose", "Careful in detail", "Useful in the real world"].map((item) => (
-                    <li className="certification-item plan-note__item" key={item}>
-                      <span className="certification-check" aria-hidden="true" />
-                      <span className="certification-copy">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-              </TiltCard>
-            </div>
+            <ChecklistNote
+              className="hero-note-anchor hero-settle hero-settle--plan"
+              cardClassName="hero-plan-card"
+              baseRotate="-5deg"
+              pinColor="green"
+              title="Worth building."
+              titleId="today-plan-title"
+              listLabel="Build focus"
+              items={["Clear in purpose", "Careful in detail", "Useful in the real world"]}
+            />
           </div>
           <Image className="doodle doodle-spark" src={assets.doodles.sparkle} alt="" width={82} height={82} aria-hidden="true" />
         </div>

@@ -84,7 +84,7 @@ test("each card's proof point sits in its description, ruled and underlined in t
 test("source links read GITHUB in the deployed blue marker capitals", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 657 });
   await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
-  const link = page.locator("#project-dail-living-case-graph .project-folio__actions a");
+  const link = page.locator("#project-dail-living-case-graph .project-folio__actions a").first();
   await expect(link).toHaveText(/GitHub/);
   await expect(link).toHaveAttribute("href", "https://github.com/Nikhil123n/dail-knowledge-graph");
   const style = await link.evaluate((anchor) => ({
@@ -123,6 +123,42 @@ test("technologies are separate chips, with no sideways scroll on a phone", asyn
   for (const slash of slashes) expect(slash).toBe("none");
   expect(await chips.first().evaluate((item) => getComputedStyle(item).fontSize)).toBe("15px");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+});
+
+test("every project with a repository has a Live demo link, falling back to the repository", async ({ page }) => {
+  await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
+  for (const card of await page.locator(".project-folio").all()) {
+    const links = card.locator(".project-folio__actions a");
+    if ((await links.count()) === 0) {
+      await expect(card.locator(".project-folio__no-source")).toHaveText("Source not available");
+      continue;
+    }
+    await expect(links).toHaveText([/GitHub/, /Live demo/]);
+    expect(await links.nth(1).getAttribute("href")).toBe(await links.nth(0).getAttribute("href"));
+  }
+});
+
+test("National Informatics Centre uses the shared Experience card with the yellow checklist note", async ({ page }) => {
+  await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
+  const nic = page.locator('.experience-story-card[data-experience-id="nic"]');
+  const sndl = page.locator('.experience-story-card[data-experience-id="sndl"]');
+  await expect(nic).not.toHaveClass(/experience-story-card--nic/);
+  await expect(nic.locator("h3")).toHaveText("Software Developer");
+  await expect(nic.locator(".experience-story-metric strong")).toHaveText("708");
+  await expect(nic.locator(".experience-takeaway")).toBeVisible();
+  // Same type as the other chapters.
+  const type = (card: typeof nic) => card.evaluate((article) =>
+    [".experience-stop-eyebrow", "h3", ".experience-company", ".experience-impact", ".experience-tag"].map((selector) => {
+      const style = getComputedStyle(article.querySelector(selector)!);
+      return `${style.fontFamily} ${style.fontSize} ${style.fontWeight}`;
+    }),
+  );
+  expect(await type(nic)).toEqual(await type(sndl));
+  // The hero's note, reused.
+  const note = nic.locator(".experience-key-impact .certifications-card.plan-note");
+  await expect(note.locator(".plan-note__item")).toHaveCount(5);
+  await expect(note.locator(".certification-check")).toHaveCount(5);
+  expect(await note.evaluate((sheet) => getComputedStyle(sheet).getPropertyValue("--sheet").trim())).toBe("#f3dfa0");
 });
 
 test("the review page stays out of search", async ({ page }) => {

@@ -483,9 +483,17 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
 | Item | Before (home) | Lab result |
 |---|---|---|
 | Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
+| Experience: National Informatics Centre card | Its own design: bold company title, date chip, icon tags, 17 px impact, a separate sticky-note asset, no metric or field note. | The shared Experience card (same type, metric, tags and field note as the other three); its five key impacts sit in the hero's yellow checklist note (`ChecklistNote`), which replaces the diagram. 395 px in the pinned story, against 347–389 px for the others. |
 | Projects (brief below) | The tab landed "03 / Selected work" 195–206 px down; cards 2–5 were 954–1,010 px tall. | Lands at 80–96 px, like About, Toolkit and Education. No sketch captions and no Run sketch control: each sketch is a still drawing. Technology chips as deployed (Patrick Hand 17 px, hand-drawn tag frame) on the card's own paper. Each proof point is folded into its description, which carries the card's colour as a rule beside it and as the underline on its key phrases; the separate note is gone. Source links are the deployed blue GITHUB → (no project lists a live demo yet). Cards 2+ stay two per row (owner's choice): 657–732 px at 1366×657, 749–823 px at 1512×860, 760–803 px at 1920×1000. |
 
 ### Unfinished from this plan
+
+- **Live demos (owner, 2026-11-26):** every project with a repository shows a Live demo
+  button, but no project in `src/data/projects.ts` has a demo URL yet, so each Live demo
+  link points to the same GitHub repository as its GitHub link (lab: `labProjects` in
+  `src/app/lab/first-screen/page.tsx`). Add real `liveDemoUrl` values for Link-Shrink, DAIL
+  Living Case Graph, Airbnb Recommendation System and Neural Data Processing Platform.
+  Medical Document AI has neither source nor demo, so it shows neither.
 
 - **Concept B ("One System, Redrawn")** is built at `/lab/experience/one-system`. The owner is keeping it there for now; a swap into the home page needs approval.
 - **Walking character:** recommended path is one rigged Rive puppet loaded after the page is idle, with ScrollTrigger driving progress and jump/land triggers, a static pose under reduced motion, and the existing site-wide motion switch as its pause control.

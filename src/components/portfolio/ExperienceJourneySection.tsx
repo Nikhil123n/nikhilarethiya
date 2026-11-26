@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { ExperienceEntry } from "@/data";
+import { ChecklistNote } from "./ChecklistNote";
 import { ExperienceStoryDiagram } from "./ExperienceStoryDiagram";
 import { NicExperienceCard } from "./NicExperienceCard";
 import { useMotionPreference, usePrefersReducedMotion } from "./usePrefersReducedMotion";
@@ -13,6 +14,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type ExperienceJourneySectionProps = {
   experience: ExperienceEntry[];
+  /** Lab proposal: render National Informatics Centre with the shared card and checklist note. */
+  unifiedNicCard?: boolean;
 };
 
 const WIDE_STORY_QUERY = "(min-width: 1200px) and (min-height: 860px)";
@@ -93,7 +96,7 @@ function observeStoryLayout(section: HTMLElement, stage: HTMLElement) {
   };
 }
 
-export function ExperienceJourneySection({ experience }: ExperienceJourneySectionProps) {
+export function ExperienceJourneySection({ experience, unifiedNicCard = false }: ExperienceJourneySectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const roadRevealRef = useRef<SVGRectElement | null>(null);
@@ -469,7 +472,7 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
                 className={`experience-story-chapter${entry.id === "nic" ? " experience-story-chapter--nic" : ""}`}
                 key={entry.id}
               >
-                {entry.id === "nic" ? (
+                {entry.id === "nic" && !unifiedNicCard ? (
                   <NicExperienceCard entry={entry} index={index} />
                 ) : (
                   <article
@@ -486,7 +489,21 @@ export function ExperienceJourneySection({ experience }: ExperienceJourneySectio
                         <h3>{entry.role}</h3>
                         <p className="experience-company">{entry.company}</p>
                       </div>
-                      <ExperienceStoryDiagram visual={entry.storyVisual} />
+                      {entry.keyImpacts ? (
+                        <ChecklistNote
+                          className="experience-key-impact"
+                          cardClassName="experience-key-impact__card"
+                          baseRotate="3deg"
+                          pinColor="green"
+                          Heading="h4"
+                          title="Key impact"
+                          titleId={`key-impact-${entry.id}`}
+                          listLabel={`Key impact at ${entry.company}`}
+                          items={entry.keyImpacts}
+                        />
+                      ) : (
+                        <ExperienceStoryDiagram visual={entry.storyVisual} />
+                      )}
                     </div>
 
                     <div className="experience-story-metric">

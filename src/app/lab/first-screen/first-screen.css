@@ -122,6 +122,24 @@
 }
 
 
+/* Proposal 4 — Experience: National Informatics Centre uses the same card as the other three
+   chapters (same type, metric, tags and field note). Its key impacts sit in the hero's yellow
+   checklist note, which takes the diagram's place at the right of the card head. */
+.lab-first-screen .experience-story-card-head:has(.experience-key-impact) { grid-template-columns: minmax(0, 1fr) minmax(150px, 44%); }
+.lab-first-screen .experience-key-impact { margin: 8px 6px 0 0; }
+.lab-first-screen .experience-key-impact .certifications-card.plan-note { padding: 30px 12px 13px; }
+.lab-first-screen .experience-key-impact .plan-note .plan-note__title { margin-bottom: 8px; font-size: 20px; }
+.lab-first-screen .experience-key-impact .plan-note .plan-note__list { gap: 5px; }
+.lab-first-screen .experience-key-impact .plan-note .certification-copy { font-size: 15px; }
+.lab-first-screen .experience-key-impact > .plan-note__pin { --pushpin-width: 32px; --pushpin-height: 45px; }
+/* The pinned story shows one card under the heading; a smaller note keeps it as short as the others. */
+.lab-first-screen .experience-journey-section[data-layout="pinned"] .experience-story-card-head:has(.experience-key-impact) { grid-template-columns: minmax(0, 1fr) 182px; gap: 10px; }
+.lab-first-screen .experience-journey-section[data-layout="pinned"] .experience-key-impact { margin: 0 -4px 0 0; }
+.lab-first-screen .experience-journey-section[data-layout="pinned"] .experience-key-impact .certifications-card.plan-note { padding: 22px 9px 9px; }
+.lab-first-screen .experience-journey-section[data-layout="pinned"] .experience-key-impact .plan-note .plan-note__title { margin-bottom: 5px; font-size: 17px; }
+.lab-first-screen .experience-journey-section[data-layout="pinned"] .experience-key-impact .plan-note .plan-note__list { gap: 2px; }
+.lab-first-screen .experience-journey-section[data-layout="pinned"] .experience-key-impact .plan-note .certification-copy { font-size: 13px; white-space: nowrap; }
+
 /* Proposal 2 — a compact toolkit on phones: four tools to a row, smaller marks,
    tighter families and a shorter certifications note. Every tool and count stays. */
 @media (max-width: 600px) {

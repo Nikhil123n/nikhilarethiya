@@ -34,6 +34,8 @@ type PortfolioShellProps = {
   certifications: Certification[];
   education: EducationEntry[];
   experience: ExperienceEntry[];
+  /** Lab proposal: National Informatics Centre uses the shared Experience card. */
+  unifiedNicCard?: boolean;
 };
 
 export function PortfolioShell({
@@ -45,6 +47,7 @@ export function PortfolioShell({
   certifications,
   education,
   experience,
+  unifiedNicCard,
 }: PortfolioShellProps) {
   const reduceMotion = usePrefersReducedMotion();
   const [activeSceneId, setActiveSceneId] = useState(scenes[0]?.id ?? "home");
@@ -125,7 +128,7 @@ export function PortfolioShell({
           <AboutSection />
           <ToolkitSection skills={skills} certifications={certifications} projects={projects} />
           <ProjectsSection projects={projects} site={site} />
-          <ExperienceJourneySection experience={experience} />
+          <ExperienceJourneySection experience={experience} unifiedNicCard={unifiedNicCard} />
           <EducationSection education={education} />
           <ContactSection site={site} />
         </main>
