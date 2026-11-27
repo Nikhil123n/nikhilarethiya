@@ -9,35 +9,36 @@
 .lab-first-screen .note-flip__face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .lab-first-screen .note-flip__back { display: flex; flex-direction: column; gap: 14px; }
 
-/* Full motion: the letter lifts off the page, swings over on its vertical axis and settles. */
+/* Full motion: the letter lifts, turns over on its vertical axis and settles. Only transform and
+   opacity animate, on layers the GPU composites, so the textured paper is never repainted mid-turn. */
+.lab-first-screen .note-flip { position: relative; }
+.lab-first-screen .note-flip[data-motion="full"] :is(.note-flip__inner, .note-flip__face) { will-change: transform; }
 .lab-first-screen .note-flip[data-motion="full"] .note-flip__back { transform: rotateY(180deg); }
 /* The sheet under the letter is offset to one side; mirror it on the back so, once turned, it sits where the front one does. */
 .lab-first-screen .note-flip[data-motion="full"] .note-flip__back::before { inset: 8px 5px -8px -5px; transform: rotate(-1deg); }
 .lab-first-screen .note-flip[data-motion="full"][data-flipped="true"] .note-flip__inner { transform: rotateY(180deg); }
-.lab-first-screen .note-flip[data-motion="full"][data-turn="over"] .note-flip__inner { animation: note-turn-over 0.95s cubic-bezier(0.45, 0.05, 0.2, 1) both; }
-.lab-first-screen .note-flip[data-motion="full"][data-turn="back"] .note-flip__inner { animation: note-turn-back 0.95s cubic-bezier(0.45, 0.05, 0.2, 1) both; }
+.lab-first-screen .note-flip[data-motion="full"][data-turn="over"] .note-flip__inner { animation: note-turn-over 0.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.lab-first-screen .note-flip[data-motion="full"][data-turn="back"] .note-flip__inner { animation: note-turn-back 0.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+/* The shadow on the desk: a soft blurred shape under the card that only fades and moves. */
+.lab-first-screen .note-flip::after { content: ""; position: absolute; inset: 8% 6% -2%; z-index: -1; border-radius: 40%; background: rgb(63 46 25 / 30%); filter: blur(22px); opacity: 0; pointer-events: none; will-change: opacity, transform; }
+.lab-first-screen .note-flip[data-motion="full"][data-turn] .note-flip::after,
+.lab-first-screen .note-flip[data-motion="full"][data-turn]::after { animation: note-shadow 0.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
 /* When the site Motion switch says Full, the OS-level rule that cuts every animation to 0.001ms must not stop the turn. */
 .lab-first-screen .note-flip[data-motion="full"][data-turn] .note-flip__inner,
-.lab-first-screen .note-flip[data-motion="full"][data-turn] .note-flip__face { animation-duration: 0.95s !important; }
-/* A deeper shadow while the card is in the air. */
-.lab-first-screen .note-flip[data-motion="full"][data-turn] .note-flip__face { animation: note-in-the-air 0.95s ease both; }
+.lab-first-screen .note-flip[data-motion="full"][data-turn]::after { animation-duration: 0.8s !important; }
 @keyframes note-turn-over {
-  0% { transform: translateZ(0) rotateY(0deg) rotateZ(0deg); }
-  18% { transform: translateZ(40px) rotateY(-8deg) rotateZ(-1deg); }
-  55% { transform: translateZ(90px) rotateY(110deg) rotateZ(-2deg); }
-  85% { transform: translateZ(20px) rotateY(186deg) rotateZ(0.5deg); }
-  100% { transform: translateZ(0) rotateY(180deg) rotateZ(0deg); }
+  0% { transform: translateZ(0) rotateY(0deg); }
+  50% { transform: translateZ(60px) rotateY(90deg); }
+  100% { transform: translateZ(0) rotateY(180deg); }
 }
 @keyframes note-turn-back {
-  0% { transform: translateZ(0) rotateY(180deg) rotateZ(0deg); }
-  18% { transform: translateZ(40px) rotateY(188deg) rotateZ(1deg); }
-  55% { transform: translateZ(90px) rotateY(70deg) rotateZ(2deg); }
-  85% { transform: translateZ(20px) rotateY(-6deg) rotateZ(-0.5deg); }
-  100% { transform: translateZ(0) rotateY(0deg) rotateZ(0deg); }
+  0% { transform: translateZ(0) rotateY(180deg); }
+  50% { transform: translateZ(60px) rotateY(90deg); }
+  100% { transform: translateZ(0) rotateY(0deg); }
 }
-@keyframes note-in-the-air {
-  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
-  50% { filter: drop-shadow(10px 26px 22px rgb(63 46 25 / 26%)); }
+@keyframes note-shadow {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0.96); }
+  50% { opacity: 1; transform: translateY(18px) scale(1.02); }
 }
 
 /* Reduced motion: no turning; the sides cross-fade in place. */

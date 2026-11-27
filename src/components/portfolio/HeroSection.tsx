@@ -15,6 +15,7 @@ import { shouldReduceMotion } from "./usePrefersReducedMotion";
 
 type HeroSectionProps = {
   site: SiteConfig;
+  lab?: boolean;
 };
 
 function useHeroSettling() {
@@ -75,7 +76,7 @@ function useHeroSettling() {
   return { scope, phase };
 }
 
-export function HeroSection({ site }: HeroSectionProps) {
+export function HeroSection({ site, lab = false }: HeroSectionProps) {
   const settling = useHeroSettling();
 
   return (
@@ -132,7 +133,7 @@ export function HeroSection({ site }: HeroSectionProps) {
                 fetchPriority="high"
                 sizes="(min-width: 1220px) 560px, (min-width: 901px) 46vw, (min-width: 600px) 560px, calc(100vw - 32px)"
               />
-              <HeroEyes />
+              <HeroEyes settleAfterIdle={lab} />
               </TiltCard>
             </div>
             <p className="hero-portrait-caption">Somewhere between a first sketch<br />and something that works.</p>

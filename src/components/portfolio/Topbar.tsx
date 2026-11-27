@@ -4,12 +4,14 @@ import type { SiteConfig } from "@/data";
 
 type TopbarProps = {
   site: SiteConfig;
+  /** Lab proposal: no Motion switch; the site follows the OS reduce-motion setting. */
+  lab?: boolean;
 };
 
-export function Topbar({ site }: TopbarProps) {
+export function Topbar({ site, lab = false }: TopbarProps) {
   return (
     <header className="topbar">
-      <MotionToggle />
+      {lab ? null : <MotionToggle />}
       <div className="top-socials" aria-label="Contact and social links">
         {site.githubUrl ? <a href={site.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub">
           <GitHubMark />

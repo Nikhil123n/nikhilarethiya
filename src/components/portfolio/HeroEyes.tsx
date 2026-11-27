@@ -33,7 +33,11 @@ const gazeSpring = { stiffness: 260, damping: 24, mass: 0.6 };
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 const clamp = (value: number) => Math.max(-1, Math.min(1, value));
 
-export function HeroEyes() {
+// Idle blinking and glancing rest this long after the visitor last moved the pointer or scrolled,
+// so nothing moves on its own for more than 5 seconds (WCAG 2.2.2) without a Motion switch.
+const IDLE_SETTLE_MS = 5000;
+
+export function HeroEyes({ settleAfterIdle = false }: { settleAfterIdle?: boolean } = {}) {
   const id = useId().replace(/:/g, "");
   const svgRef = useRef<SVGSVGElement>(null);
   const reduceMotion = usePrefersReducedMotion();
@@ -57,6 +61,16 @@ export function HeroEyes() {
     let blinkTimer = 0;
     let idleTimer = 0;
     let scrollTimer = 0;
+    let lastActivity = performance.now();
+    let resting = false;
+    const settled = () => settleAfterIdle && performance.now() - lastActivity > IDLE_SETTLE_MS;
+    const rest = () => {
+      window.clearTimeout(blinkTimer);
+      window.clearTimeout(idleTimer);
+      blinkTimer = idleTimer = 0;
+      resting = true;
+      look(0, 0);
+    };
 
     const look = (x: number, y: number) => {
       gazeX.set(clamp(x) * REACH.x);
@@ -64,6 +78,7 @@ export function HeroEyes() {
     };
 
     const blink = () => {
+      if (settled()) return rest();
       const twice = Math.random() < 0.15;
       void animate(lid, twice ? [0, 1, 0, 1, 0] : [0, 1, 0], { duration: twice ? 0.38 : 0.17, ease: "easeInOut" });
       blinkTimer = window.setTimeout(blink, between(2800, 6500));
@@ -71,6 +86,7 @@ export function HeroEyes() {
 
     // Without a pointer to follow he glances around: mostly at you, sometimes at the laptop.
     const wander = () => {
+      if (settled()) return rest();
       if (performance.now() - lastPointer > 3500) {
         const glanceAtLaptop = Math.random() < 0.35;
         look(glanceAtLaptop ? between(0.5, 0.9) : between(-0.35, 0.35), glanceAtLaptop ? between(0.6, 1) : between(-0.3, 0.3));
@@ -78,7 +94,17 @@ export function HeroEyes() {
       idleTimer = window.setTimeout(wander, between(1800, 3600));
     };
 
+    // Any pointer move or scroll wakes the idle blinking and glancing again.
+    const wake = () => {
+      lastActivity = performance.now();
+      if (!resting || !inView || document.hidden) return;
+      resting = false;
+      blinkTimer = window.setTimeout(blink, between(1200, 2600));
+      idleTimer = window.setTimeout(wander, 1600);
+    };
+
     const onPointerMove = (event: PointerEvent) => {
+      wake();
       if (event.pointerType !== "mouse" || !finePointer.matches) return;
       lastPointer = performance.now();
       const rect = svg.getBoundingClientRect();
@@ -89,6 +115,7 @@ export function HeroEyes() {
 
     // Scrolling down pulls his eyes toward the page; the next idle glance releases them.
     const onScroll = () => {
+      wake();
       const direction = Math.sign(window.scrollY - lastScrollY);
       lastScrollY = window.scrollY;
       if (!direction || performance.now() - lastPointer < 1200) return;
@@ -99,6 +126,8 @@ export function HeroEyes() {
 
     const start = () => {
       if (blinkTimer) return;
+      lastActivity = performance.now();
+      resting = false;
       blinkTimer = window.setTimeout(blink, between(1200, 2600));
       idleTimer = window.setTimeout(wander, 1600);
       window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -127,7 +156,7 @@ export function HeroEyes() {
       document.removeEventListener("visibilitychange", sync);
       stop();
     };
-  }, [gazeX, gazeY, lid, reduceMotion]);
+  }, [gazeX, gazeY, lid, reduceMotion, settleAfterIdle]);
 
   return (
     <svg ref={svgRef} className="hero-eyes" viewBox="0 0 1300 1210" aria-hidden="true" focusable="false">

@@ -120,11 +120,11 @@ export function PortfolioShell({
       <div className="portfolio-shell" data-active-scene={activeSceneId}>
         <a className="skip-link" href="#content" tabIndex={0}>Skip to content</a>
         <NotebookRail items={navItems} activeTarget={activeTarget} />
-        <Topbar site={site} />
+        <Topbar site={site} lab={lab} />
         <SceneProgress />
         {activeScene ? <ReactiveAvatar scene={activeScene} /> : null}
         <main id="content" tabIndex={-1}>
-          <HeroSection site={site} />
+          <HeroSection site={site} lab={lab} />
           <AboutSection />
           <ToolkitSection skills={skills} certifications={certifications} projects={projects} />
           <ProjectsSection projects={projects} site={site} />

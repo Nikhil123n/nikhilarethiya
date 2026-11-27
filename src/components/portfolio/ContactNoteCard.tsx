@@ -36,11 +36,14 @@ export function ContactNoteCard({ site }: { site: SiteConfig }) {
 
   useEffect(() => setReady(true), []);
 
+  const focusFacingSide = (toForm: boolean) => (toForm ? nameRef.current : writeRef.current)?.focus({ preventScroll: true });
+
   const turnCard = (toForm: boolean) => {
     setFlipped(toForm);
     setTurn(toForm ? "over" : "back");
-    // Move focus to the side now facing the reader once it has turned.
-    window.setTimeout(() => (toForm ? nameRef.current : writeRef.current)?.focus({ preventScroll: true }), reduceMotion ? 60 : 520);
+    // Focus moves once the card has finished turning: moving it mid-turn forces a layout
+    // while the card animates. With reduced motion there is no turn to wait for.
+    if (reduceMotion) window.setTimeout(() => focusFacingSide(toForm), 60);
   };
 
   const send = async (event: SubmitEvent<HTMLFormElement>) => {
@@ -81,7 +84,7 @@ export function ContactNoteCard({ site }: { site: SiteConfig }) {
 
   return (
     <div className="note-flip" data-flipped={flipped} data-turn={turn} data-motion={reduceMotion ? "reduce" : "full"}>
-      <div className="note-flip__inner">
+      <div className="note-flip__inner" onAnimationEnd={(event) => { if (event.target === event.currentTarget) focusFacingSide(flipped); }}>
         <article className="contact-stationery correspondence-card note-flip__face note-flip__front" inert={flipped || undefined}>
           <div className="correspondence-topline"><span className="correspondence-label">Open correspondence</span><span className="correspondence-stamp" aria-hidden="true">N / A<br /><small>LET’S MAKE IT</small></span></div>
           <p className="correspondence-to">To: {site.displayName}</p>

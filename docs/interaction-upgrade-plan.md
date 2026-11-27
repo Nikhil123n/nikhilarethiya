@@ -486,6 +486,7 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
 | Item | Before (home) | Lab result |
 |---|---|---|
 | Contact form on the letter | Write me a note opens the visitor's email app. | The letter turns over to a short form (name, email, note) on its back; Send emails it to Nikhil through Web3Forms (free, 250 notes a month, public access key in `PUBLIC_WEB3FORMS_ACCESS_KEY`, spam trap). Without a key, or if sending fails, the note opens in the email app instead. Reduced motion swaps the sides without turning; without JavaScript the button stays an email link. |
+| No Motion switch | The top bar has a Motion switch (System / Full / Reduced); it is also the WCAG 2.2.2 stop control for the hero eyes, which blink and glance on a timer. | The switch is gone and the site follows the OS reduce-motion setting. The hero eyes rest 5 s after the last pointer move or scroll and wake on the next one, so nothing moves on its own for more than 5 s. When this ships, also stop reading a stored switch choice (keep `?motion=` for tests). |
 
 ### Unfinished from this plan
 
