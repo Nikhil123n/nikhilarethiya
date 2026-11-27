@@ -34,7 +34,7 @@ const caseNotes: Record<Project["sketch"], { title: string; body: string }> = {
 
 export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardProps) {
   const demoHref = project.liveDemoUrl || project.demoUrl;
-  const note = caseNotes[project.sketch];
+  const note = project.caseNote ?? caseNotes[project.sketch];
 
   return (
     <article

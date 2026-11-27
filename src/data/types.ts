@@ -20,6 +20,8 @@ export type Project = {
   description: string;
   /** Phrases of `description` drawn with a coloured pencil underline. */
   descriptionHighlights?: string[];
+  /** Overrides the card's built-in case note. */
+  caseNote?: { title: string; body: string };
   evidence: { value: string; label: string };
   tags: string[];
   sketch: "observability" | "case-graph" | "medical" | "recommendation" | "pipeline";

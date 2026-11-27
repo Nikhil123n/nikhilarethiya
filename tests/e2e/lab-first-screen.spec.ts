@@ -58,7 +58,7 @@ for (const motion of ["full", "reduce"]) {
 test("each card's proof point sits in its description, ruled and underlined in the card's colour", async ({ page }) => {
   await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
   const marks = page.locator("#project-dail-living-case-graph .project-description-mark");
-  await expect(marks).toHaveText(["litigation spreadsheets", "3,732 relationships", "Neo4j knowledge graph"]);
+  await expect(marks).toHaveText(["litigation spreadsheets", "Neo4j knowledge graph", "3,732 relationships"]);
   await expect(page.locator(".project-folio__evidence").first()).toBeHidden();
   for (const card of await page.locator(".project-folio").all()) {
     await expect(card.locator(".project-description-mark")).toHaveCount(3);
@@ -160,6 +160,17 @@ test("National Informatics Centre uses the shared Experience card with the yello
   await expect(note.locator(".certification-check")).toHaveCount(5);
   expect(await note.evaluate((sheet) => getComputedStyle(sheet).getPropertyValue("--sheet").trim())).toBe("#f3dfa0");
 });
+
+for (const viewport of [...laptops, { width: 1366, height: 900 }, { width: 1280, height: 720 }]) {
+  test(`every project title fits on one line at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
+    const lines = await page.locator(".project-folio h3").evaluateAll((titles) =>
+      titles.map((title) => Math.round(title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight))),
+    );
+    expect(lines).toEqual([1, 1, 1, 1, 1]);
+  });
+}
 
 test("the review page stays out of search", async ({ page }) => {
   await page.goto("/lab/first-screen");

@@ -106,12 +106,16 @@
   .lab-first-screen .project-folio__technologies li { min-width: 0; font-size: 15px; }
 }
 
+/* Titles use the card's full width; the base 24ch cap broke "Neural Data Processing
+   Platform" onto two lines although it fits on one. */
+.lab-first-screen .project-folio h3 { max-width: none; }
+
 /* Cards 2 onward stay side by side, two to a row. On desktop widths their sketch, type and
    spacing scale with screen height, so less of each card falls below a laptop screen. */
 @media (min-width: 901px) {
   .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__surface { padding-top: clamp(20px, 3.6svh, 31px); padding-bottom: clamp(10px, 2svh, 24px); }
   .lab-first-screen .project-folio:not(.project-folio--featured) .project-folio__category { margin-bottom: clamp(6px, 1.4svh, 12px); }
-  .lab-first-screen .project-folio:not(.project-folio--featured) h3 { font-size: clamp(28px, min(7.4cqi, 5.4svh), 40px); }
+  .lab-first-screen .project-folio:not(.project-folio--featured) h3 { font-size: clamp(28px, min(6.6cqi, 5.4svh), 40px); }
   .lab-first-screen .project-folio:not(.project-folio--featured) .project-diagram {
     margin-block: clamp(12px, 2.6svh, 25px) clamp(8px, 2svh, 18px);
     padding-block: clamp(10px, 2.2svh, 20px) clamp(4px, 1svh, 10px);
