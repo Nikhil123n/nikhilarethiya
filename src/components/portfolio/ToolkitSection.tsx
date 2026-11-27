@@ -36,7 +36,7 @@ export function ToolkitSection({ skills, certifications, projects, lab = false }
                       // nothing reflows; outside click and Escape close it; one is open at a time.
                       const popoverId = `tool-${icon.symbol}`;
                       const anchor = `--${popoverId}`;
-                      return <li className="toolkit-tool" key={icon.symbol}>
+                      return <li className="toolkit-tool" data-label={icon.label} key={icon.symbol}>
                         <button type="button" className="toolkit-tool-button" popoverTarget={popoverId} style={{ anchorName: anchor }}>
                           <ToolFace {...icon} /><span className="toolkit-tool-cue" aria-hidden="true">{examples.length}</span><span className="sr-only"> — used in {examples.length} {examples.length === 1 ? "project" : "projects"}</span>
                         </button>
@@ -46,7 +46,7 @@ export function ToolkitSection({ skills, certifications, projects, lab = false }
                         </div>
                       </li>;
                     }
-                    return <li className="toolkit-tool" key={icon.symbol}>
+                    return <li className="toolkit-tool" data-label={icon.label} key={icon.symbol}>
                       {examples.length ? (
                         <details className="toolkit-evidence" data-tool={icon.label}>
                           <summary><ToolFace {...icon} /><span className="toolkit-tool-cue" aria-hidden="true">{examples.length}</span><span className="sr-only"> — used in {examples.length} {examples.length === 1 ? "project" : "projects"}</span></summary>

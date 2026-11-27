@@ -3,7 +3,7 @@
 
 /* Proposal 6 — Projects footer: the deployed site's centred "View all projects" link and its two
    notes, redrawn as deckled paper with tape. The blue note links to Contact. */
-.lab-first-screen .project-notebook__footer--notes { display: grid; justify-items: center; gap: clamp(28px, 4vw, 44px); margin-top: clamp(36px, 5vw, 56px); }
+.lab-first-screen .project-notebook__footer--notes { display: grid; justify-content: stretch; justify-items: center; gap: clamp(28px, 4vw, 44px); margin-top: clamp(36px, 5vw, 56px); }
 .lab-first-screen .project-more-link { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 0; padding-bottom: 9px; color: #1f6fd1; font: 700 20px/1 var(--font-sketch-caps); letter-spacing: 0.05em; text-decoration: none; text-shadow: 0.25px 0 currentColor; text-transform: uppercase; transition: color 0.18s ease; }
 .lab-first-screen .project-more-link::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: linear-gradient(176deg, transparent 0 35%, currentColor 36% 52%, transparent 53%), linear-gradient(179deg, transparent 0 58%, currentColor 59% 72%, transparent 73%); background-repeat: no-repeat; opacity: 0.95; rotate: -1deg; }
 .lab-first-screen .project-more-link:hover, .lab-first-screen .project-more-link:focus-visible { color: var(--red); }
@@ -12,9 +12,13 @@
 /* The paper is a masked layer just outside the box, like the hero's notes, so its fibre edge shows. */
 .lab-first-screen .project-footer-note::before { content: ""; position: absolute; inset: -2px; z-index: -1; background: var(--paper-grain, none) center / 440px, var(--note-paper); background-blend-mode: multiply; -webkit-mask: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat; mask: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat; }
 .lab-first-screen .project-footer-note::after { content: ""; position: absolute; top: -11px; left: 50%; width: 74px; height: 22px; background: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / 100% 100% no-repeat; translate: -50% 0; rotate: -3deg; opacity: 0.85; }
+/* Each note lifts off the page and swings a little on hover, like paper held by one strip of tape. */
+.lab-first-screen .project-footer-note { transition: rotate 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.22s ease; }
+.lab-first-screen .project-footer-note:hover { translate: 0 -5px; filter: drop-shadow(0 2px 2px #5945272e) drop-shadow(5px 14px 12px #59452738); }
 .lab-first-screen .project-footer-note--yellow { --note-paper: #f3dfa0; rotate: -0.6deg; }
-.lab-first-screen .project-footer-note--blue { --note-paper: #a9d4ec; rotate: 0.5deg; transition: rotate 0.18s ease, translate 0.18s ease; }
-.lab-first-screen .project-footer-note--blue:hover { rotate: -0.4deg; translate: 0 -2px; }
+.lab-first-screen .project-footer-note--yellow:hover { rotate: -1.8deg; }
+.lab-first-screen .project-footer-note--blue { --note-paper: #a9d4ec; rotate: 0.5deg; }
+.lab-first-screen .project-footer-note--blue:hover, .lab-first-screen .project-footer-note--blue:focus-visible { rotate: 1.6deg; }
 .lab-first-screen .project-footer-note--blue:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 5px; }
 .lab-first-screen .project-footer-note__icon { flex: 0 0 auto; display: block; background: center / contain no-repeat; opacity: 0.88; }
 .lab-first-screen .project-footer-note__icon--camera { width: 46px; height: 38px; background-image: url("data:image/svg+xml,%3Csvg width='74' height='58' viewBox='0 0 74 58' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23242423' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 18h12l5-7h17l5 7h10c4 0 7 3 7 7v22c0 4-3 7-7 7H13c-4 0-7-3-7-7V25c0-4 3-7 7-7z'/%3E%3Ccircle cx='39' cy='36' r='12'/%3E%3Ccircle cx='39' cy='36' r='6' opacity='.45'/%3E%3Cpath d='M13 18c2-2 5-3 9-3M6 29c2-1 4-2 6-2M61 23c2 1 4 2 5 4' opacity='.35'/%3E%3C/g%3E%3C/svg%3E"); }
@@ -23,7 +27,8 @@
   .lab-first-screen .project-footer-notes { grid-template-columns: minmax(0, 390px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lab-first-screen .project-more-link, .lab-first-screen .project-footer-note--blue { transition: none; }
+  .lab-first-screen .project-more-link, .lab-first-screen .project-footer-note { transition: none; }
+  .lab-first-screen .project-footer-note:hover { translate: none; }
 }
 
 /* Proposal 7 — Toolkit: icons keep their real colours, as on the deployed site, and a tool's
@@ -32,9 +37,14 @@
 .lab-first-screen .toolkit-tool-face svg { filter: none; opacity: 1; }
 /* Sized like the compact disclosure it replaces, so the one-screen and phone fits hold. */
 .lab-first-screen .toolkit-tool-button { position: relative; display: block; width: 100%; min-height: 44px; padding: 4px 2px 6px; border: 0; border-radius: 3px 7px 4px 2px; background: none; color: inherit; font: inherit; cursor: pointer; }
-.lab-first-screen .toolkit-tool-button:hover { background: rgb(255 252 240 / 65%); }
-.lab-first-screen .toolkit-tool-button:hover .toolkit-tool-face { translate: 0 -2px; rotate: -2deg; }
-.lab-first-screen .toolkit-tool-face { transition: translate 0.2s ease, rotate 0.2s ease; }
+/* Hover or focus lifts the icon and pops its name up as a small paper tag, as on the deployed site. */
+.lab-first-screen .toolkit-tool { position: relative; }
+.lab-first-screen .toolkit-tool-face svg { transition: translate 0.18s ease, rotate 0.18s ease, filter 0.18s ease; }
+.lab-first-screen .toolkit-tool:is(:hover, :focus-within) .toolkit-tool-face svg { translate: 0 -3px; rotate: -3deg; filter: drop-shadow(0 6px 0 rgb(36 36 35 / 9%)); }
+.lab-first-screen .toolkit-tool::after { content: attr(data-label); position: absolute; z-index: 6; bottom: calc(100% + 4px); left: 50%; width: max-content; max-width: 160px; padding: 7px 10px 8px; border: 2px solid rgb(36 36 35 / 72%); border-radius: 5px 12px 7px 10px; background: linear-gradient(176deg, transparent 0 68%, rgb(255 255 255 / 58%) 69% 77%, transparent 78%), var(--paper-2, #fdf8ec); box-shadow: 3px 4px 0 rgb(36 36 35 / 14%); color: var(--ink); font: 700 15px/1 var(--font-hand); white-space: nowrap; opacity: 0; pointer-events: none; translate: -50% 10px; rotate: -2deg; scale: 0.92; transition: opacity 0.18s ease, translate 0.18s ease, scale 0.18s ease; }
+.lab-first-screen .toolkit-tool:nth-child(even)::after { rotate: 2deg; }
+.lab-first-screen .toolkit-tool:is(:hover, :focus-within)::after { opacity: 1; translate: -50% 0; scale: 1; z-index: 8; }
+.lab-first-screen .toolkit-tool:is(:hover, :focus-within) { z-index: 8; }
 .lab-first-screen .toolkit-tool-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .lab-first-screen .toolkit-popover {
   /* Hang from the tool's left edge; swap to its right edge, or above it, when there is no room. */
@@ -58,7 +68,7 @@
 .lab-first-screen .toolkit-popover a { display: inline-block; padding-block: 3px; font: 18px/1.25 var(--font-hand); text-decoration: underline; text-decoration-color: rgb(65 91 119 / 40%); text-underline-offset: 4px; }
 .lab-first-screen .toolkit-popover a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  .lab-first-screen .toolkit-tool-face { transition: none; }
+  .lab-first-screen .toolkit-tool-face svg, .lab-first-screen .toolkit-tool::after { transition: none; }
 }
 
 /* Proposal 8 — Hero voice: one handwritten line under the role, in blue pencil like the field notes. */
