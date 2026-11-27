@@ -6,13 +6,14 @@ type ToolkitSectionProps = {
   skills: SkillGroup[];
   certifications: Certification[];
   projects: Project[];
+  lab?: boolean;
 };
 
 function ToolFace({ symbol, label }: { symbol: string; label: string }) {
   return <span className="toolkit-tool-face"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href={`${assets.sprites.toolkit}#${symbol}`} /></svg><span>{label}</span></span>;
 }
 
-export function ToolkitSection({ skills, certifications, projects }: ToolkitSectionProps) {
+export function ToolkitSection({ skills, certifications, projects, lab = false }: ToolkitSectionProps) {
   return (
     <section id="toolkit" className="scene toolkit-strip-section toolkit-premium" aria-labelledby="toolkit-title">
       <MotionReveal className="chapter-heading" rotate={false}>
@@ -30,6 +31,21 @@ export function ToolkitSection({ skills, certifications, projects }: ToolkitSect
                 <ul className="toolkit-tools" aria-label={group.title}>
                   {group.iconIds.map((icon) => {
                     const examples = projects.filter((project) => project.tags.includes(icon.label));
+                    if (lab && examples.length) {
+                      // Lab proposal: a native popover note anchored under the tool. It floats, so
+                      // nothing reflows; outside click and Escape close it; one is open at a time.
+                      const popoverId = `tool-${icon.symbol}`;
+                      const anchor = `--${popoverId}`;
+                      return <li className="toolkit-tool" key={icon.symbol}>
+                        <button type="button" className="toolkit-tool-button" popoverTarget={popoverId} style={{ anchorName: anchor }}>
+                          <ToolFace {...icon} /><span className="toolkit-tool-cue" aria-hidden="true">{examples.length}</span><span className="sr-only"> — used in {examples.length} {examples.length === 1 ? "project" : "projects"}</span>
+                        </button>
+                        <div id={popoverId} popover="auto" className="toolkit-popover" style={{ positionAnchor: anchor }}>
+                          <p>{icon.label} in the work</p>
+                          <ul>{examples.map((project) => <li key={project.id}><a href={`#project-${project.id}`}>{project.title}</a></li>)}</ul>
+                        </div>
+                      </li>;
+                    }
                     return <li className="toolkit-tool" key={icon.symbol}>
                       {examples.length ? (
                         <details className="toolkit-evidence" data-tool={icon.label}>

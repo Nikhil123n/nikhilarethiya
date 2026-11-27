@@ -6,11 +6,12 @@ import type { PushPinColor } from "./PushPin";
 type ProjectsSectionProps = {
   projects: Project[];
   site: SiteConfig;
+  lab?: boolean;
 };
 
 const pinColors: readonly PushPinColor[] = ["blue", "green", "purple"];
 
-export function ProjectsSection({ projects, site }: ProjectsSectionProps) {
+export function ProjectsSection({ projects, site, lab = false }: ProjectsSectionProps) {
   return (
     <section id="projects" className="scene section projects-section projects-premium" aria-labelledby="projects-title">
       <div className="project-notebook">
@@ -41,11 +42,30 @@ export function ProjectsSection({ projects, site }: ProjectsSectionProps) {
           ))}
         </div>
 
-        <div className="project-notebook__footer">
-          <a href={site.githubUrl} target="_blank" rel="noreferrer">
-            More from my GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+        {lab ? (
+          // Lab proposal: the deployed site's centred "View all projects" and its two paper notes.
+          <div className="project-notebook__footer project-notebook__footer--notes">
+            <a className="project-more-link" href={site.githubUrl} target="_blank" rel="noreferrer">
+              View all projects <span aria-hidden="true">→</span>
+            </a>
+            <div className="project-footer-notes">
+              <p className="project-footer-note project-footer-note--yellow">
+                <span>Engineer by profession,<br />creator by passion.</span>
+                <span className="project-footer-note__icon project-footer-note__icon--camera" aria-hidden="true" />
+              </p>
+              <a className="project-footer-note project-footer-note--blue" href="#contact">
+                <span>Let&apos;s build something awesome!</span>
+                <span className="project-footer-note__icon project-footer-note__icon--sparkle" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        ) : (
+          <div className="project-notebook__footer">
+            <a href={site.githubUrl} target="_blank" rel="noreferrer">
+              More from my GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
