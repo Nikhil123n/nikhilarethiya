@@ -485,6 +485,7 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
 |---|---|---|
 | Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
 | Experience: National Informatics Centre card | Its own design: bold company title, date chip, icon tags, 17 px impact, a separate sticky-note asset, no metric or field note. | The shared Experience card (same type, metric, tags and field note as the other three); its five key impacts sit in the hero's yellow checklist note (`ChecklistNote`), which replaces the diagram. 395 px in the pinned story, against 347–389 px for the others. |
+| Experience: route and progress labels | Theme labels everywhere ("Civic systems", "Observable infrastructure"…); the road never named where the work happened. | Road stops name the company and dates; the progress strip names what each chapter taught, shortened from its field note (`lesson` in `experience.ts`); card eyebrows read "Chapter 01". A lesson line on the road itself ran into the road and its badges, so it lives in the strip. |
 
 ### Unfinished from this plan
 

@@ -23,7 +23,7 @@ export default function FirstScreenLabPage() {
           certifications={certifications}
           education={education}
           experience={experience}
-          unifiedNicCard
+          experienceLab
         />
       </div>
     </SmoothScrollProvider>

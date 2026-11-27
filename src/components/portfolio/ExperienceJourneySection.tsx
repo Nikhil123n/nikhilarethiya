@@ -14,8 +14,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type ExperienceJourneySectionProps = {
   experience: ExperienceEntry[];
-  /** Lab proposal: render National Informatics Centre with the shared card and checklist note. */
-  unifiedNicCard?: boolean;
+  /** Lab proposals: National Informatics Centre uses the shared card and checklist note, and
+   *  the route, progress strip and card eyebrows name the company and what each chapter taught. */
+  experienceLab?: boolean;
 };
 
 const WIDE_STORY_QUERY = "(min-width: 1200px) and (min-height: 860px)";
@@ -96,7 +97,7 @@ function observeStoryLayout(section: HTMLElement, stage: HTMLElement) {
   };
 }
 
-export function ExperienceJourneySection({ experience, unifiedNicCard = false }: ExperienceJourneySectionProps) {
+export function ExperienceJourneySection({ experience, experienceLab = false }: ExperienceJourneySectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const roadRevealRef = useRef<SVGRectElement | null>(null);
@@ -335,7 +336,7 @@ export function ExperienceJourneySection({ experience, unifiedNicCard = false }:
             {experience.map((entry, index) => (
               <li className="experience-progress-item" data-experience-id={entry.id} data-active="false" key={entry.id}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
-                {entry.chapter}
+                {experienceLab ? entry.lesson : entry.chapter}
               </li>
             ))}
           </ol>
@@ -455,7 +456,7 @@ export function ExperienceJourneySection({ experience, unifiedNicCard = false }:
                             "--note-dy": polishedStation.note.dy,
                           } as CSSProperties}
                         >
-                          <span>{entry.chapter}</span>
+                          <span>{experienceLab ? entry.company : entry.chapter}</span>
                           {entry.date}
                         </span>
                       )}
@@ -472,7 +473,7 @@ export function ExperienceJourneySection({ experience, unifiedNicCard = false }:
                 className={`experience-story-chapter${entry.id === "nic" ? " experience-story-chapter--nic" : ""}`}
                 key={entry.id}
               >
-                {entry.id === "nic" && !unifiedNicCard ? (
+                {entry.id === "nic" && !experienceLab ? (
                   <NicExperienceCard entry={entry} index={index} />
                 ) : (
                   <article
@@ -483,7 +484,7 @@ export function ExperienceJourneySection({ experience, unifiedNicCard = false }:
                     <div className="experience-story-card-head">
                       <div>
                         <p className="experience-stop-eyebrow">
-                          Chapter {String(index + 1).padStart(2, "0")} · {entry.chapter}
+                          Chapter {String(index + 1).padStart(2, "0")}{experienceLab ? null : ` · ${entry.chapter}`}
                         </p>
                         <span className="experience-date">{entry.date}</span>
                         <h3>{entry.role}</h3>

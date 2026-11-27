@@ -21,6 +21,7 @@ export const experience: ExperienceEntry[] = [
     ],
     tags: ["Java", "JSP", "Oracle", "Spring", "Linux"],
     takeaway: "Legacy systems deserve careful migration notes.",
+    lesson: "Migrate legacy systems carefully",
   },
   {
     id: "sndl",
@@ -34,6 +35,7 @@ export const experience: ExperienceEntry[] = [
       "Automated terabyte-scale neural data processing with Django, Celery, Redis, and containerized node orchestration.",
     tags: ["Django", "Celery", "Redis", "Docker", "Kubernetes"],
     takeaway: "Reliable pipelines start with boring, observable foundations.",
+    lesson: "Start with observable foundations",
   },
   {
     id: "un",
@@ -47,6 +49,7 @@ export const experience: ExperienceEntry[] = [
       "Validated 100K+ records through Python ETL and audits that reduced manual processing overhead.",
     tags: ["Python", "ETL", "Data QA", "Research"],
     takeaway: "Data quality is product quality when decisions depend on it.",
+    lesson: "Treat data quality as product quality",
   },
   {
     id: "hive",
@@ -60,5 +63,6 @@ export const experience: ExperienceEntry[] = [
       "Built Spark ingestion and real-time dashboard workflows for participant-scale glucose prediction research.",
     tags: ["Spark", "Vue.js", "AWS EKS", "pytest", "ML"],
     takeaway: "Research tools still need production-grade ergonomics.",
+    lesson: "Give research tools real ergonomics",
   },
 ];

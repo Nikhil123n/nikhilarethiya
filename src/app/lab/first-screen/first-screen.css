@@ -19,6 +19,12 @@
 .lab-first-screen .experience-journey-section[data-layout="pinned"] .experience-key-impact .plan-note .plan-note__list { gap: 2px; }
 .lab-first-screen .experience-journey-section[data-layout="pinned"] .experience-key-impact .plan-note .certification-copy { font-size: 13px; white-space: nowrap; }
 
+/* Proposal 5 — Experience labels (markup only, behind experienceLab): each road stop names the
+   company and dates; the progress strip names what the chapter taught, shortened from its
+   field note. A third line on the road ran into the road and the station badges. Company
+   names are longer than the old theme labels, so the note widens to keep them on one line. */
+.lab-first-screen #experience .experience-route-station-note { max-width: 230px; }
+
 /* Proposal 2 — a compact toolkit on phones: four tools to a row, smaller marks,
    tighter families and a shorter certifications note. Every tool and count stays. */
 @media (max-width: 600px) {

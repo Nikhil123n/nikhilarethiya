@@ -68,6 +68,8 @@ export type ExperienceEntry = {
   role: string;
   company: string;
   chapter: string;
+  /** What the chapter taught, shortened from its takeaway (lab proposal for the road labels). */
+  lesson: string;
   metric: ExperienceMetric;
   storyVisual: ExperienceStoryVisual;
   impact: string;

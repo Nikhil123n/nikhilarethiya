@@ -36,6 +36,24 @@ test("National Informatics Centre uses the shared Experience card with the yello
   expect(await note.evaluate((sheet) => getComputedStyle(sheet).getPropertyValue("--sheet").trim())).toBe("#f3dfa0");
 });
 
+test("the road names each company and the progress strip what each chapter taught", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 657 });
+  await page.goto("/lab/first-screen?motion=reduce", { waitUntil: "networkidle" });
+  await expect(page.locator(".experience-route-station-note > span")).toHaveText([
+    "National Informatics Centre", "System Neural Development Lab", "United Nations", "HIVE Labs",
+  ]);
+  await expect(page.locator(".experience-progress-item")).toHaveText([
+    /Migrate legacy systems carefully/, /Start with observable foundations/, /Treat data quality as product quality/, /Give research tools real ergonomics/,
+  ]);
+  await expect(page.locator(".experience-stop-eyebrow").first()).toHaveText("Chapter 01");
+  // Each note stays two lines: company, then dates.
+  const heights = await page.locator(".experience-route-station-note").evaluateAll((notes) => notes.map((note) => note.getBoundingClientRect().height));
+  for (const height of heights) expect(height).toBeLessThan(40);
+  // Home keeps the theme labels until this is approved.
+  await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+  await expect(page.locator(".experience-route-station-note > span").first()).toHaveText("Civic systems");
+});
+
 test("the review page stays out of search", async ({ page }) => {
   await page.goto("/lab/first-screen");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
