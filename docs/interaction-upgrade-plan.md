@@ -485,8 +485,13 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
 | Item | Before (home) | Lab result |
 |---|---|---|
 | Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
+| Projects footer | "More from my GitHub" link only. | The deployed site's centred View all projects link and its two notes (Engineer by profession, creator by passion; Let's build something awesome!, now linking to Contact) as deckled, taped paper. |
+| Toolkit popovers | Pencil-grey icons; a tool's projects expand inside the grid and push it down. | Icons in their real colours; a tool's projects open in a native popover note anchored under it (no reflow, Escape and outside click close it, one at a time). One-screen and phone fits unchanged. |
+| Hero voice line | Role line only. | "I build the systems, then explain them clearly." under the role line. It repeats the description's opening, so one of the two needs rewording before it ships. |
 
 ### Unfinished from this plan
+
+- **Releases:** GitHub releases v1.0.0 (2c9482f, first static deploy), v2.0.0 (fe7560f, Next.js migration) and v2.2.0 (c274ddd, live site) exist on `Nikhil123n/nikhilarethiya`. The `codex/living-workbench` work is unreleased until it is pushed and merged.
 
 - **Live demos (owner, 2026-11-26):** every project with a repository shows a Live demo
   button, but no project in `src/data/projects.ts` has a demo URL yet, so each Live demo

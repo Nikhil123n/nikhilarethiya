@@ -124,7 +124,7 @@ export function PortfolioShell({
         <SceneProgress />
         {activeScene ? <ReactiveAvatar scene={activeScene} /> : null}
         <main id="content" tabIndex={-1}>
-          <HeroSection site={site} />
+          <HeroSection site={site} lab={lab} />
           <AboutSection />
           <ToolkitSection skills={skills} certifications={certifications} projects={projects} lab={lab} />
           <ProjectsSection projects={projects} site={site} lab={lab} />

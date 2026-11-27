@@ -61,6 +61,9 @@
   .lab-first-screen .toolkit-tool-face { transition: none; }
 }
 
+/* Proposal 8 — Hero voice: one handwritten line under the role, in blue pencil like the field notes. */
+.lab-first-screen .hero-voice { margin: clamp(4px, 1svh, 10px) 0 0; color: var(--blue-ink); font: 400 clamp(18px, min(1.6vw, 3svh), 23px)/1.3 var(--font-hand); rotate: -0.6deg; }
+
 /* Proposal 2 — a compact toolkit on phones: four tools to a row, smaller marks,
    tighter families and a shorter certifications note. Every tool and count stays. */
 @media (max-width: 600px) {
