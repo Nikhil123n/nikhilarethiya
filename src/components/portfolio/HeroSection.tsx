@@ -15,7 +15,6 @@ import { shouldReduceMotion } from "./usePrefersReducedMotion";
 
 type HeroSectionProps = {
   site: SiteConfig;
-  lab?: boolean;
 };
 
 function useHeroSettling() {
@@ -76,7 +75,7 @@ function useHeroSettling() {
   return { scope, phase };
 }
 
-export function HeroSection({ site, lab = false }: HeroSectionProps) {
+export function HeroSection({ site }: HeroSectionProps) {
   const settling = useHeroSettling();
 
   return (
@@ -94,8 +93,7 @@ export function HeroSection({ site, lab = false }: HeroSectionProps) {
           <br />
           <span className="role-underlined">Data. Backend.</span> <span className="accent">AI infrastructure.</span>
         </p>
-        {/* Lab proposal: the field stays first; a line of voice follows it. */}
-        {lab ? <p className="hero-voice">I build the systems, then explain them clearly.</p> : null}
+        <p className="hero-voice">I build the systems, then explain them clearly.</p>
         <p className="hero-description">I build the systems people rely on without seeing them: data pipelines, backend services, and the infrastructure around AI. A little curiosity. A lot of care.</p>
         <p className="hero-mantra">
           Code is my tool.

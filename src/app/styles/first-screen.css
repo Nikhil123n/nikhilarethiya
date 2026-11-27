@@ -108,7 +108,6 @@
   .toolkit-tool svg { width: clamp(30px, 5svh, 46px); height: clamp(30px, 5svh, 46px); }
   .toolkit-tool-face,
   .toolkit-tool > span { gap: 4px; font-size: clamp(13px, min(1.1vw, 2.2svh), 17px); }
-  .toolkit-evidence summary { min-height: 0; padding: 4px 2px 6px; }
   .toolkit-ledger-footer { margin-top: clamp(8px, 1.6svh, 20px); padding-top: clamp(8px, 1.4svh, 17px); font-size: clamp(15px, 2.4svh, 18px); }
   /* Scoped by the chapter class so these outrank the card's two-class base rules. */
   .toolkit-premium .certifications-card--toolkit,

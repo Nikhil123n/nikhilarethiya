@@ -466,6 +466,7 @@ Passes 2–4 built on the pass-1 implementation above; details are in
 | Contact spacing (pass 5) | Owner declined the lab's one-screen Contact and kept the original design. Shipped instead: Contact lands at the top (it landed 166 px down) with just enough top padding to clear the top bar, and the bottom padding before the footer drops from 109–124 px to 28–48 px. |
 | Projects (owner brief, 2026-11-26) | Shipped from the lab 2026-11-26. The tab lands on "03 / Selected work" (80–96 px, like About, Toolkit and Education). Cards 2+ sit two per row; sketches are still drawings (Run sketch removed); each proof point is folded into its description, ruled and underlined in the card colour; chips and GitHub / Live demo links match the deployed site; titles fit one line; copy edited for AI-writing tells. `tests/e2e/project-interactions.spec.ts`. |
 | Experience: one card, named stops (2026-11-27) | Shipped from the lab. National Informatics Centre uses the same card as the other chapters, with its key impacts in the hero's yellow checklist note (`ChecklistNote`); the old NIC card and its styles are removed. Road stops name the company and dates in larger type and are links: in the pinned story a stop scrolls to its chapter, otherwise to its card. The progress strip names what each chapter taught (`lesson`). `tests/e2e/portfolio.spec.ts`, `experience-polished.spec.ts`. |
+| Footer, Toolkit and hero voice (2026-11-27) | Shipped from the lab. Projects ends with a centred View all projects link and two taped paper notes that reveal on scroll and lift on hover; Toolkit icons are in colour, name themselves in a paper tag on hover, and open their projects in a native popover note; the compact phone Toolkit; the hero voice line. The avatar note now also shows Scene 05 during Experience. `chapter-interactions.spec.ts`, `project-interactions.spec.ts`, `first-screen.spec.ts`. |
 | Production performance | Checked in pass 2 (CLS 0, LCP 0.19–0.37 s, both local); not re-measured after passes 3–4. |
 | Cross-engine | Chromium 89/89. Firefox and WebKit, key specs: 78/82. The 4 remaining failures are three WebKit anchor-scroll trajectory checks (headless WebKit starts drawing about 1.5 s late in this Windows environment, so the test sees too few frames) and one Firefox case where clicking during wheel inertia leaves the URL without `#about` (unresolved). Real Safari is untested. |
 | Companion / character | Partly done: torn-sheet scene changes and living hero eyes. The walking character stays a later experiment; Rive is the recommended runtime. |
@@ -484,10 +485,6 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
 
 | Item | Before (home) | Lab result |
 |---|---|---|
-| Toolkit on phones | 2,239 px at 390×664 (3.4 screens). | 1,476 px (2.2 screens): four tools per row, smaller marks, tighter families, a shorter certifications note. Every tool and project count kept. |
-| Projects footer | "More from my GitHub" link only. | The deployed site's centred View all projects link and its two notes (Engineer by profession, creator by passion; Let's build something awesome!, now linking to Contact) as deckled, taped paper. |
-| Toolkit popovers | Pencil-grey icons; a tool's projects expand inside the grid and push it down. | Icons in their real colours; a tool's projects open in a native popover note anchored under it (no reflow, Escape and outside click close it, one at a time). One-screen and phone fits unchanged. |
-| Hero voice line | Role line only. | "I build the systems, then explain them clearly." under the role line. It repeats the description's opening, so one of the two needs rewording before it ships. |
 
 ### Unfinished from this plan
 

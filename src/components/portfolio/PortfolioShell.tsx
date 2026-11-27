@@ -34,8 +34,6 @@ type PortfolioShellProps = {
   certifications: Certification[];
   education: EducationEntry[];
   experience: ExperienceEntry[];
-  /** Review page only: renders the proposals under review in /lab/first-screen. */
-  lab?: boolean;
 };
 
 export function PortfolioShell({
@@ -47,7 +45,6 @@ export function PortfolioShell({
   certifications,
   education,
   experience,
-  lab = false,
 }: PortfolioShellProps) {
   const reduceMotion = usePrefersReducedMotion();
   const [activeSceneId, setActiveSceneId] = useState(scenes[0]?.id ?? "home");
@@ -124,10 +121,10 @@ export function PortfolioShell({
         <SceneProgress />
         {activeScene ? <ReactiveAvatar scene={activeScene} /> : null}
         <main id="content" tabIndex={-1}>
-          <HeroSection site={site} lab={lab} />
+          <HeroSection site={site} />
           <AboutSection />
-          <ToolkitSection skills={skills} certifications={certifications} projects={projects} lab={lab} />
-          <ProjectsSection projects={projects} site={site} lab={lab} />
+          <ToolkitSection skills={skills} certifications={certifications} projects={projects} />
+          <ProjectsSection projects={projects} site={site} />
           <ExperienceJourneySection experience={experience} />
           <EducationSection education={education} />
           <ContactSection site={site} />

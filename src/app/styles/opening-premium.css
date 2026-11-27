@@ -168,3 +168,6 @@
 }
 :is(.hero, .experience-key-impact) .certifications-card.plan-note { --sheet: #f3dfa0; }
 .hero-portrait-window .hero-eyes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Hero voice: one handwritten line under the role, in blue pencil like the field notes. */
+.hero-voice { margin: clamp(4px, 1svh, 10px) 0 0; color: var(--blue-ink); font: 400 clamp(18px, min(1.6vw, 3svh), 23px)/1.3 var(--font-hand); rotate: -0.6deg; }

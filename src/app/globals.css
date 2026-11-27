@@ -399,12 +399,6 @@ textarea:focus-visible {
   text-align: center;
 }
 
-.portfolio-shell[data-active-scene="experience"] .reactive-avatar {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
 .hero {
   display: grid;
   grid-template-columns: minmax(280px, 360px) minmax(500px, 1fr);

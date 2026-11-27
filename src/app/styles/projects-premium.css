@@ -118,8 +118,6 @@
 .project-case-note__body p { margin: 8px 0 0; font: 400 18px/1.4 var(--font-hand); color: #4d4439; text-wrap: pretty; }
 .project-case-note summary:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 4px; }
 @keyframes case-note-open { from { opacity: 0.6; translate: 0 -3px; } to { opacity: 1; translate: 0 0; } }
-.project-notebook__footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-top: 37px; }
-.project-notebook__footer a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 600 13px/1.35 var(--font-ui); text-decoration: underline; text-underline-offset: 5px; }
 
 @container (min-width: 690px) {
   .project-folio--featured .project-folio__surface { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; padding: 38px 40px 24px; }
@@ -176,4 +174,34 @@
   .project-folio h3 { font-size: 31px; }
   .project-folio__category { font-size: 10px; }
   .project-folio__description { font-size: 21px; }
+}
+
+/* Projects footer: the deployed site's centred "View all projects" link and its two
+   notes, redrawn as deckled paper with tape. The blue note links to Contact. */
+.project-notebook__footer { display: grid; justify-content: stretch; justify-items: center; gap: clamp(28px, 4vw, 44px); margin-top: clamp(36px, 5vw, 56px); }
+.project-more-link { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 0; padding-bottom: 9px; color: #1f6fd1; font: 700 20px/1 var(--font-sketch-caps); letter-spacing: 0.05em; text-decoration: none; text-shadow: 0.25px 0 currentColor; text-transform: uppercase; transition: color 0.18s ease; }
+.project-more-link::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: linear-gradient(176deg, transparent 0 35%, currentColor 36% 52%, transparent 53%), linear-gradient(179deg, transparent 0 58%, currentColor 59% 72%, transparent 73%); background-repeat: no-repeat; opacity: 0.95; rotate: -1deg; }
+.project-more-link:hover, .project-more-link:focus-visible { color: var(--red); }
+.project-footer-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 390px)); justify-content: center; gap: clamp(28px, 6vw, 92px); width: 100%; }
+.project-footer-note { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px; margin: 0; padding: 16px 26px 16px 32px; color: var(--ink); font: 700 clamp(17px, 1.3vw, 21px)/1.15 var(--font-sketch); letter-spacing: 0.04em; text-decoration: none; filter: drop-shadow(0 1px 1px #59452726) drop-shadow(3px 8px 8px #5945272e); }
+/* The paper is a masked layer just outside the box, like the hero's notes, so its fibre edge shows. */
+.project-footer-note::before { content: ""; position: absolute; inset: -2px; z-index: -1; background: var(--paper-grain, none) center / 440px, var(--note-paper); background-blend-mode: multiply; -webkit-mask: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat; mask: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat; }
+.project-footer-note::after { content: ""; position: absolute; top: -11px; left: 50%; width: 74px; height: 22px; background: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / 100% 100% no-repeat; translate: -50% 0; rotate: -3deg; opacity: 0.85; }
+/* Each note lifts off the page and swings a little on hover, like paper held by one strip of tape. */
+.project-footer-note { transition: rotate 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.22s ease; }
+.project-footer-note:hover { translate: 0 -5px; filter: drop-shadow(0 2px 2px #5945272e) drop-shadow(5px 14px 12px #59452738); }
+.project-footer-note--yellow { --note-paper: #f3dfa0; rotate: -0.6deg; }
+.project-footer-note--yellow:hover { rotate: -1.8deg; }
+.project-footer-note--blue { --note-paper: #a9d4ec; rotate: 0.5deg; }
+.project-footer-note--blue:hover, .project-footer-note--blue:focus-visible { rotate: 1.6deg; }
+.project-footer-note--blue:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 5px; }
+.project-footer-note__icon { flex: 0 0 auto; display: block; background: center / contain no-repeat; opacity: 0.88; }
+.project-footer-note__icon--camera { width: 46px; height: 38px; background-image: url("data:image/svg+xml,%3Csvg width='74' height='58' viewBox='0 0 74 58' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23242423' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 18h12l5-7h17l5 7h10c4 0 7 3 7 7v22c0 4-3 7-7 7H13c-4 0-7-3-7-7V25c0-4 3-7 7-7z'/%3E%3Ccircle cx='39' cy='36' r='12'/%3E%3Ccircle cx='39' cy='36' r='6' opacity='.45'/%3E%3Cpath d='M13 18c2-2 5-3 9-3M6 29c2-1 4-2 6-2M61 23c2 1 4 2 5 4' opacity='.35'/%3E%3C/g%3E%3C/svg%3E"); }
+.project-footer-note__icon--sparkle { width: 36px; height: 34px; background-image: url("data:image/svg+xml,%3Csvg width='62' height='58' viewBox='0 0 62 58' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23242423' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 7l4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11z'/%3E%3Cpath d='M18 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z'/%3E%3Cpath d='M18 8v8M14 12h8M51 43v6M48 46h6' opacity='.42'/%3E%3C/g%3E%3C/svg%3E"); }
+@media (max-width: 760px) {
+  .project-footer-notes { grid-template-columns: minmax(0, 390px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-more-link, .project-footer-note { transition: none; }
+  .project-footer-note:hover { translate: none; }
 }

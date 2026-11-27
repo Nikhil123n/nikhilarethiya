@@ -55,7 +55,7 @@ export function ContactSection({ site }: ContactSectionProps) {
       <MotionReveal className="contact-copy" rotate={false}>
         <p className="folio-kicker">06 / The next page</p>
         <h2 id="contact-title" className="folio-title">Let<span className="title-apostrophe">’</span>s build<br />something real.</h2>
-        <p>I’m open to data engineering, backend, AI infrastructure, and software engineering roles, and to systems work with real impact.</p>
+        <p>I’m open to backend, AI infrastructure, and software engineering roles, and to work on the systems people rely on every day.</p>
         <p className="contact-invitation">A good conversation is a good place to start.</p>
         <div className="contact-links">
           {site.contactEmail ? <EmailRow email={site.contactEmail}><a className="contact-link" href={emailHref}><Image src={assets.doodles.mail} alt="" width={34} height={34} aria-hidden="true" /><span>{site.contactEmail}</span></a></EmailRow> : null}

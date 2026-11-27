@@ -69,34 +69,70 @@ test("mobile statistics start their only count when the cards enter view", async
   expect(await statValues(page)).toEqual(finalStats);
 });
 
-test("tool evidence opens with the keyboard and links to an actual project", async ({ page }) => {
+test("tool popovers open with the keyboard and link to an actual project", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const disclosure = page.locator('.toolkit-tool details[data-tool="Python"]');
-  await disclosure.locator("summary").focus();
-  await page.keyboard.press("Space");
-  await expect(disclosure).toHaveAttribute("open", "");
-  const project = disclosure.getByRole("link", { name: "Link-Shrink", exact: true });
-  await expect(project).toBeVisible();
+  const toolkit = page.locator("#toolkit");
+  await toolkit.getByRole("button", { name: /Python/ }).focus();
+  await page.keyboard.press("Enter");
+  const note = page.locator("#tool-icon-python");
+  await expect(note).toBeVisible();
+  const project = note.getByRole("link", { name: "Link-Shrink", exact: true });
   await expect(project).toHaveAttribute("href", "#project-link-shrink");
   await project.click();
   await expect(page).toHaveURL(/#project-link-shrink$/);
   await expect(page.locator("#project-link-shrink")).toBeInViewport();
-  await expect(page.locator('.toolkit-tool details[data-tool="Java"]')).toHaveCount(0);
+  // A tool no project uses has no popover.
+  await expect(toolkit.getByRole("button", { name: /^Java\b/ })).toHaveCount(0);
 });
 
-test("tool evidence and final statistics work without JavaScript", async ({ browser }) => {
+test("tool popovers and final statistics work without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto("/");
   expect(await statValues(page)).toEqual(finalStats);
-  const disclosure = page.locator('.toolkit-tool details[data-tool="Python"]');
-  await disclosure.locator("summary").click();
-  await expect(disclosure.getByRole("link", { name: "Link-Shrink", exact: true })).toBeVisible();
+  await page.locator("#toolkit").getByRole("button", { name: /Python/ }).click();
+  await expect(page.locator("#tool-icon-python").getByRole("link", { name: "Link-Shrink", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Copy email address", exact: true })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await context.close();
 });
+
+test("phone toolkit keeps every tool and count in at most about 2.3 screens", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+  const toolkit = page.locator("#toolkit");
+  await expect(toolkit.locator(".toolkit-tool")).toHaveCount(19);
+  await expect(toolkit.locator(".toolkit-tool-cue")).not.toHaveCount(0);
+  const height = await toolkit.evaluate((section) => section.getBoundingClientRect().height);
+  expect(height / 664).toBeLessThanOrEqual(2.3);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+});
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`toolkit tools are coloured, name themselves on hover, and open projects in a floating note at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+    const toolkit = page.locator("#toolkit");
+    expect(await toolkit.locator(".toolkit-tool-face svg").first().evaluate((icon) => getComputedStyle(icon).filter)).toBe("none");
+    const python = toolkit.locator('.toolkit-tool[data-label="Python"]');
+    await python.hover();
+    await expect.poll(() => python.evaluate((tool) => getComputedStyle(tool, "::after").opacity)).toBe("1");
+    expect(await python.evaluate((tool) => getComputedStyle(tool, "::after").content)).toBe('"Python"');
+    const height = await toolkit.evaluate((section) => section.getBoundingClientRect().height);
+    await toolkit.getByRole("button", { name: /Python/ }).click();
+    const note = page.locator("#tool-icon-python");
+    await expect(note).toBeVisible();
+    await expect(note.getByRole("link")).toHaveText(["Link-Shrink", "DAIL Living Case Graph"]);
+    // The note floats: the chapter keeps its height, and the note stays on screen.
+    expect(await toolkit.evaluate((section) => section.getBoundingClientRect().height)).toBe(height);
+    const box = await note.boundingBox();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width);
+    await page.keyboard.press("Escape");
+    await expect(note).toBeHidden();
+  });
+}
 
 test("copy email confirms the actual clipboard write without claiming delivery", async ({ page }) => {
   await page.addInitScript(() => {

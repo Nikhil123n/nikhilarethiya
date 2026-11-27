@@ -66,3 +66,9 @@ for (const viewport of laptops) {
     });
   }
 }
+
+test("the hero names the field first, then a line of voice", async ({ page }) => {
+  await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+  await expect(page.locator(".hero-role")).toContainText("Data. Backend. AI infrastructure.");
+  await expect(page.locator(".hero-voice")).toHaveText("I build the systems, then explain them clearly.");
+});

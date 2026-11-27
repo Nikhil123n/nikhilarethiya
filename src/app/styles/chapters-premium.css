@@ -56,23 +56,7 @@
 .toolkit-tool svg { display: block; width: 46px; height: 46px; overflow: visible; filter: drop-shadow(1px 3px 1px rgb(44 34 24 / 10%)); }
 .toolkit-tool > span { color: var(--ink); font-family: var(--font-hand); font-size: 17px; line-height: 1.15; }
 .toolkit-tool-face { display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--ink); font-family: var(--font-hand); font-size: 17px; line-height: 1.15; }
-.toolkit-evidence { position: relative; width: 100%; }
-.toolkit-evidence summary { position: relative; min-height: 78px; padding: 7px 7px 10px; border-radius: 3px 7px 4px 2px; cursor: pointer; list-style: none; }
-.toolkit-evidence summary::-webkit-details-marker { display: none; }
-.toolkit-evidence summary::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 1px solid rgb(65 91 119 / 18%); border-radius: inherit; background: rgb(255 252 240 / 65%); opacity: 0; }
-.toolkit-evidence summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .toolkit-tool-cue { position: absolute; top: 0; right: 1px; display: grid; place-items: center; width: 22px; height: 22px; border: 1.4px solid var(--blue-ink); border-radius: 52% 48% 55% 45% / 50% 55% 45% 50%; color: var(--blue-ink); font: 15px/1 var(--font-hand); rotate: -6deg; }
-.toolkit-tool:has(.toolkit-evidence[open]) { grid-column: 1 / -1; }
-.toolkit-evidence[open] summary { display: flex; align-items: center; justify-content: space-between; min-height: 62px; padding: 10px 14px; border: 1px solid rgb(65 91 119 / 22%); background: rgb(255 252 240 / 65%); }
-.toolkit-evidence[open] .toolkit-tool-face { flex-direction: row; gap: 12px; }
-.toolkit-evidence[open] .toolkit-tool-face svg { width: 34px; height: 34px; }
-.toolkit-evidence[open] .toolkit-tool-cue { position: static; font-size: 0; }
-.toolkit-evidence[open] .toolkit-tool-cue::after { content: "×"; font-size: 18px; }
-.toolkit-evidence-note { padding: 14px 16px 17px; border: 1px solid rgb(65 91 119 / 22%); border-top: 0; background: #f4efdf; color: var(--ink); text-align: left; }
-.toolkit-evidence-note p { margin: 0 0 8px; color: var(--blue); font: 18px/1.3 var(--font-hand); }
-.toolkit-evidence-note ul { display: grid; gap: 7px; margin: 0; padding-left: 18px; }
-.toolkit-evidence-note a { display: inline-block; padding-block: 4px; font: 18px/1.25 var(--font-hand); text-decoration: underline; text-decoration-color: rgb(65 91 119 / 40%); text-underline-offset: 4px; }
-.toolkit-evidence-note a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .toolkit-ledger-footer { margin: 20px 0 0; padding-top: 17px; border-top: 1px solid rgb(65 91 119 / 22%); color: var(--ink-soft); font-family: var(--font-hand); font-size: 18px; line-height: 1.35; }
 
 .toolkit-premium .certifications-card {
@@ -266,12 +250,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .toolkit-evidence .toolkit-tool-face { transition: transform 230ms cubic-bezier(0.2, 0.7, 0.2, 1); transform-origin: 50% 8px; }
-  .toolkit-evidence summary::before { transition: opacity 180ms ease; }
-  .toolkit-evidence summary:hover .toolkit-tool-face { transform: rotate(-2deg) translateY(-2px); }
-  .toolkit-evidence summary:hover::before, .toolkit-evidence summary:focus-visible::before { opacity: 1; }
-  .toolkit-evidence summary:active .toolkit-tool-face { transform: scale(0.97); }
-  .toolkit-evidence[open] .toolkit-evidence-note { animation: evidence-note-open 240ms cubic-bezier(0.2, 0.7, 0.2, 1); }
   .correspondence-action-arrow { transition: transform 180ms ease; }
   .correspondence-action:hover .correspondence-action-arrow { transform: translate(2px, -2px); }
   .contact-link img { transition: transform 230ms ease; }
@@ -291,11 +269,66 @@
 .about-process .about-process-return { display: flex; align-items: center; gap: 8px; }
 .about-process-return svg { width: 42px; height: 30px; flex: 0 0 auto; }
 
-@keyframes evidence-note-open { from { opacity: 0.4; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+/* Toolkit: icons keep their real colours, as on the deployed site, and a tool's
+   project list opens as a small paper note anchored under it (native popover), instead of
+   expanding the grid. Without anchor positioning the note opens centred on screen. */
+#toolkit .toolkit-tool-face svg { filter: none; opacity: 1; }
+/* Sized like the compact disclosure it replaces, so the one-screen and phone fits hold. */
+#toolkit .toolkit-tool-button { position: relative; display: block; width: 100%; min-height: 44px; padding: 4px 2px 6px; border: 0; border-radius: 3px 7px 4px 2px; background: none; color: inherit; font: inherit; cursor: pointer; }
+/* Hover or focus lifts the icon and pops its name up as a small paper tag, as on the deployed site. */
+#toolkit .toolkit-tool { position: relative; }
+#toolkit .toolkit-tool-face svg { transition: translate 0.18s ease, rotate 0.18s ease, filter 0.18s ease; }
+#toolkit .toolkit-tool:is(:hover, :focus-within) .toolkit-tool-face svg { translate: 0 -3px; rotate: -3deg; filter: drop-shadow(0 6px 0 rgb(36 36 35 / 9%)); }
+#toolkit .toolkit-tool::after { content: attr(data-label); position: absolute; z-index: 6; bottom: calc(100% + 4px); left: 50%; width: max-content; max-width: 160px; padding: 7px 10px 8px; border: 2px solid rgb(36 36 35 / 72%); border-radius: 5px 12px 7px 10px; background: linear-gradient(176deg, transparent 0 68%, rgb(255 255 255 / 58%) 69% 77%, transparent 78%), var(--paper-2, #fdf8ec); box-shadow: 3px 4px 0 rgb(36 36 35 / 14%); color: var(--ink); font: 700 15px/1 var(--font-hand); white-space: nowrap; opacity: 0; pointer-events: none; translate: -50% 10px; rotate: -2deg; scale: 0.92; transition: opacity 0.18s ease, translate 0.18s ease, scale 0.18s ease; }
+#toolkit .toolkit-tool:nth-child(even)::after { rotate: 2deg; }
+#toolkit .toolkit-tool:is(:hover, :focus-within)::after { opacity: 1; translate: -50% 0; scale: 1; z-index: 8; }
+#toolkit .toolkit-tool:is(:hover, :focus-within) { z-index: 8; }
+#toolkit .toolkit-tool-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+#toolkit .toolkit-popover {
+  /* Hang from the tool's left edge; swap to its right edge, or above it, when there is no room. */
+  position-area: bottom span-right;
+  position-try-fallbacks: bottom span-left, flip-block;
+  margin: 6px 0;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 32px));
+  padding: 14px 18px 16px;
+  border: 1.5px solid transparent;
+  border-image: url("/assets/materials/pencil-box.svg") 20 / 14px / 3px stretch;
+  background: var(--paper-grain, none) center / 420px, #fdf8ec;
+  background-blend-mode: multiply;
+  color: var(--ink);
+  text-align: left;
+  rotate: -1deg;
+  box-shadow: 0 1px 2px #59452726, 4px 10px 16px -6px #59452744;
+}
+#toolkit .toolkit-popover p { margin: 0 0 8px; color: var(--blue); font: 18px/1.3 var(--font-hand); }
+#toolkit .toolkit-popover ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; }
+#toolkit .toolkit-popover a { display: inline-block; padding-block: 3px; font: 18px/1.25 var(--font-hand); text-decoration: underline; text-decoration-color: rgb(65 91 119 / 40%); text-underline-offset: 4px; }
+#toolkit .toolkit-popover a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  #toolkit .toolkit-tool-face svg, #toolkit .toolkit-tool::after { transition: none; }
+}
 
-/* Pencil-tinted tools; the real colour returns when a tool is hovered, focused or opened. */
-.toolkit-tool-face svg { filter: grayscale(1) sepia(0.3) contrast(1.06) brightness(0.9); opacity: 0.9; transition: filter 220ms ease, opacity 220ms ease; }
-.toolkit-evidence summary:focus-visible .toolkit-tool-face svg,
-.toolkit-evidence[open] .toolkit-tool-face svg { filter: none; opacity: 1; }
-/* Touch screens keep :hover after a tap, so colour on hover is for real pointers only. */
-@media (hover: hover) { .toolkit-tool:hover .toolkit-tool-face svg { filter: none; opacity: 1; } }
+/* a compact toolkit on phones: four tools to a row, smaller marks,
+   tighter families and a shorter certifications note. Every tool and count stays. */
+@media (max-width: 600px) {
+  #toolkit .toolkit-ledger { padding: 16px 12px 14px; }
+  #toolkit .toolkit-ledger-caption { font-size: 17px; margin-bottom: 6px; padding-bottom: 8px; }
+  #toolkit .toolkit-ledger-grid { gap: 0; }
+  #toolkit .toolkit-family { padding-block: 10px; }
+  #toolkit .toolkit-family h3 { margin-bottom: 8px; font-size: 21px; }
+  #toolkit .toolkit-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 4px; }
+  #toolkit .toolkit-tool svg { width: 32px; height: 32px; }
+  #toolkit .toolkit-tool-face { gap: 4px; }
+  #toolkit .toolkit-tool-face > span,
+  #toolkit .toolkit-tool > span { font-size: 14px; }
+  #toolkit .toolkit-tool-button { min-height: 0; padding: 4px 2px 6px; }
+  #toolkit .toolkit-tool-cue { top: -3px; right: -1px; width: 18px; height: 18px; font-size: 12px; }
+  #toolkit .toolkit-ledger-footer { margin-top: 6px; font-size: 15px; }
+  #toolkit .certifications-showcase { max-width: 270px; margin-top: 4px; }
+  #toolkit .certifications-card--toolkit { width: min(100%, 260px); min-height: 0; margin-top: 22px; }
+  #toolkit .certifications-card--toolkit .certifications-card__content { min-height: 0; padding: 19% 9% 8% 11%; }
+  #toolkit .certifications-card--toolkit .certifications-title { margin-bottom: 10px; font-size: 23px; }
+  #toolkit .certifications-card--toolkit .certification-item { padding-block: 5px; }
+  #toolkit .certifications-card--toolkit .certification-copy { font-size: 16px; }
+}

@@ -125,6 +125,20 @@ test("technology chips use the deployed Patrick Hand tag frame on the card's pap
   expect(style.blend).toBe("multiply");
 });
 
+test("Projects ends with a centred View all projects link and the two paper notes", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 657 });
+  await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+  const footer = page.locator(".project-notebook__footer");
+  await expect(footer.getByRole("link", { name: /View all projects/ })).toHaveAttribute("href", /github\.com\/Nikhil123n/);
+  await expect(footer.locator(".project-footer-note--yellow")).toHaveText(/Engineer by profession,\s*creator by passion\./);
+  await expect(footer.getByRole("link", { name: "Let's build something awesome!" })).toHaveAttribute("href", "#contact");
+  const centres = await page.evaluate(() => [".project-folios", ".project-more-link", ".project-footer-notes"].map((selector) => {
+    const box = document.querySelector(selector)!.getBoundingClientRect();
+    return Math.round((box.left + box.right) / 2);
+  }));
+  expect(Math.max(...centres) - Math.min(...centres)).toBeLessThanOrEqual(2);
+});
+
 test("opens and closes inline case notes with keyboard controls", async ({ page }) => {
   await page.goto("/");
   for (const id of projectIds) {

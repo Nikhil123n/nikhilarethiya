@@ -104,11 +104,6 @@
   -webkit-mask: var(--deckle-fine);
   mask: var(--deckle-fine);
 }
-.toolkit-evidence[open] summary,
-.toolkit-evidence-note {
-  border: 1.5px solid var(--pencil-line-soft);
-  border-radius: var(--hand-radius);
-}
 
 /* Projects: each folio is a deckled sheet; the page stack and folded corner stay. */
 .project-folio__surface {
@@ -183,7 +178,6 @@
    overshooting corners, so it stays crisp at any size. */
 .education-record-copy .education-gpa,
 .motion-toggle,
-.toolkit-evidence[open] summary,
 .btn-ghost .sketch-button__surface {
   border: 1.5px solid transparent;
   border-image: url("/assets/materials/pencil-box.svg") 20 / 20px / 5px stretch;
