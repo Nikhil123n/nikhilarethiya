@@ -23,7 +23,6 @@ export default function FirstScreenLabPage() {
           certifications={certifications}
           education={education}
           experience={experience}
-          experienceLab
         />
       </div>
     </SmoothScrollProvider>

@@ -246,7 +246,7 @@ test("uses color-coded pushpins on the intended paper surfaces", async ({ page }
 
   const expectedPins = [
     { selector: ".reactive-avatar__pin", color: "red" },
-    { selector: ".plan-note__pin", color: "green" },
+    { selector: ".hero .plan-note__pin", color: "green" },
     { selector: ".certifications-card--toolkit .certifications-card__pin", color: "purple" },
   ];
 
@@ -322,7 +322,8 @@ test("uses color-coded pushpins on the intended paper surfaces", async ({ page }
     }),
   );
 
-  expect(paperPinAnchors).toHaveLength(7);
+  // Hero note, Experience key-impact note, Toolkit certifications and five projects.
+  expect(paperPinAnchors).toHaveLength(8);
   for (const anchor of paperPinAnchors) {
     expect(anchor.centerX).toBeGreaterThan(anchor.paperLeft);
     expect(anchor.centerX).toBeLessThan(anchor.paperRight);
@@ -464,98 +465,73 @@ test.describe("Living Systems Road", () => {
     }
   });
 
-  test("renders the NIC-only reference card without changing the generic chapters", async ({ page }) => {
+  test("renders National Informatics Centre with the shared card and its yellow key-impact note", async ({ page }) => {
     await page.goto("/?motion=reduce#experience");
     const experience = await waitForExperienceHydration(page, "reduce");
-    const nic = experience.locator(
-      'article[data-experience-id="nic"].experience-story-card--nic',
-    );
+    const nic = experience.locator('article[data-experience-id="nic"]');
+    const sndl = experience.locator('article[data-experience-id="sndl"]');
 
     await expect(nic).toHaveCount(1);
-    await expect(nic.locator(".experience-nic-card__main")).toHaveCount(1);
-    await expect(
-      nic.getByRole("heading", { name: "National Informatics Centre", exact: true }),
-    ).toBeVisible();
-    await expect(nic.getByText("Software Developer", { exact: true })).toBeVisible();
-    await expect(nic.locator(".experience-nic-date")).toHaveText("Jan 2023 – Jun 2024");
+    await expect(nic.getByRole("heading", { name: "Software Developer", exact: true })).toBeVisible();
+    await expect(nic.locator(".experience-company")).toHaveText("National Informatics Centre");
+    await expect(nic.locator(".experience-stop-eyebrow")).toHaveText("Chapter 01");
+    await expect(nic.locator(".experience-story-metric strong")).toHaveText("708");
+    await expect(nic.locator(".experience-takeaway")).toBeVisible();
+    await expect(nic.locator(".experience-tags .experience-tag")).toHaveText(["Java", "JSP", "Oracle", "Spring", "Linux"]);
 
-    const description = nic.locator(".experience-impact");
-    await expect(description).toHaveText(
-      "Modernized a 12-year-old Java platform supporting 708 districts and millions of citizens.",
+    // Same type as the other chapters.
+    const type = (card: typeof nic) => card.evaluate((article) =>
+      [".experience-stop-eyebrow", "h3", ".experience-company", ".experience-impact", ".experience-tag"].map((selector) => {
+        const style = getComputedStyle(article.querySelector(selector)!);
+        return `${style.fontFamily} ${style.fontSize} ${style.fontWeight}`;
+      }),
     );
-    const highlightedDistricts = description.locator(".experience-impact-highlight");
-    await expect(highlightedDistricts).toHaveText("708 districts");
-    await expect(highlightedDistricts).toBeVisible();
+    expect(await type(nic)).toEqual(await type(sndl));
 
-    await expect(nic.locator(".experience-tags .experience-tag")).toHaveText([
-      "Java",
-      "JSP",
-      "Oracle",
-      "Spring",
-      "Linux",
-    ]);
-
-    const pin = nic.locator(".experience-nic-card__pin");
-    await expect(pin).toHaveCount(1);
-    await expect(pin).toHaveAttribute("data-pin-color", "red");
-    const pinImage = pin.locator("img");
-    await expect(pinImage).toHaveCount(1);
-    const pinSource = await pinImage.getAttribute("src");
-    expect(decodeURIComponent(pinSource ?? "")).toContain("/assets/pushpin-sketchbook-red.png");
-
-    const keyImpact = nic.locator(".experience-nic-key-impact");
-    await expect(keyImpact).toHaveCount(1);
-    await expect(keyImpact.locator(".experience-nic-key-impact__title")).toHaveText("KEY IMPACT");
-    await expect(keyImpact.locator(".experience-nic-key-impact__list > li")).toHaveText([
+    // The hero's yellow checklist note, reused for the key impacts.
+    const note = nic.locator(".experience-key-impact .certifications-card.plan-note");
+    await expect(note.getByRole("heading", { name: "Key impact" })).toBeVisible();
+    await expect(note.locator(".certification-copy")).toHaveText([
       "708 districts served",
       "~8s → ~4s latency",
       "22 official languages",
       "63% fewer complaints",
       "5 zero-fail releases",
     ]);
+    await expect(note.locator(".certification-check")).toHaveCount(5);
+    expect(await note.evaluate((sheet) => getComputedStyle(sheet).getPropertyValue("--sheet").trim())).toBe("#f3dfa0");
 
-    const colorTokens = await nic.evaluate((card) => {
-      const styles = getComputedStyle(card);
-
-      return {
-        cardPaper: styles.getPropertyValue("--experience-nic-card-paper").trim(),
-        cardInk: styles.getPropertyValue("--experience-nic-card-ink").trim(),
-        cardBorder: styles.getPropertyValue("--experience-nic-card-border").trim(),
-        cardShadow: styles.getPropertyValue("--experience-nic-card-shadow").trim(),
-        accent: styles.getPropertyValue("--experience-nic-accent").trim().toLowerCase(),
-        notePaper: styles.getPropertyValue("--experience-nic-note-paper").trim().toLowerCase(),
-        noteRule: styles.getPropertyValue("--experience-nic-note-rule").trim(),
-        tagPaper: styles.getPropertyValue("--experience-nic-tag-paper").trim(),
-      };
-    });
-
-    for (const value of Object.values(colorTokens)) {
-      expect(value).not.toBe("");
-    }
-    expect(colorTokens.accent).toBe("#e12a1e");
-    expect(colorTokens.notePaper).toBe("#f6d982");
-    await expect(
-      nic.locator(".experience-story-metric, .experience-story-diagram, .experience-takeaway"),
-    ).toHaveCount(0);
-
+    // The other chapters keep their diagrams.
     for (const entry of experienceEntries.slice(1)) {
-      if (!("takeaway" in entry)) throw new Error("Generic experience evidence is missing");
-
-      const chapter = experience.locator(
-        `article[data-experience-id="${entry.id}"]`,
-      );
-
-      await expect(chapter).not.toHaveClass(/(?:^|\s)experience-story-card--nic(?:\s|$)/);
-      await expect(
-        chapter.locator(
-          ".experience-nic-card__main, .experience-nic-card__pin, .experience-nic-date, .experience-impact-highlight, .experience-nic-key-impact, .experience-nic-key-impact__title, .experience-nic-key-impact__list",
-        ),
-      ).toHaveCount(0);
-      await expect(
-        chapter.locator(".experience-story-card-head > .experience-story-diagram"),
-      ).toHaveCount(1);
-      await expect(chapter.locator(".experience-takeaway")).toHaveText(entry.takeaway);
+      const chapter = experience.locator(`article[data-experience-id="${entry.id}"]`);
+      await expect(chapter.locator(".experience-story-card-head > .experience-story-diagram")).toHaveCount(1);
+      await expect(chapter.locator(".experience-key-impact")).toHaveCount(0);
     }
+  });
+
+  test("names each company on the road, each lesson in the progress strip, and links every stop", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 657 });
+    await page.goto("/?motion=reduce#experience");
+    const experience = await waitForExperienceHydration(page, "reduce");
+
+    await expect(experience.locator(".experience-route-station-note > span")).toHaveText([
+      "National Informatics Centre", "System Neural Development Lab", "United Nations", "HIVE Labs",
+    ]);
+    await expect(experience.locator(".experience-progress-item")).toHaveText([
+      /Migrate legacy systems carefully/, /Start with observable foundations/, /Treat data quality as product quality/, /Give research tools real ergonomics/,
+    ]);
+    const sizes = await experience.locator(".experience-route-station-note").first().evaluate((note) => ({
+      company: parseFloat(getComputedStyle(note.querySelector("span")!).fontSize),
+      date: parseFloat(getComputedStyle(note).fontSize),
+    }));
+    expect(sizes.company).toBeGreaterThanOrEqual(17);
+    expect(sizes.date).toBeGreaterThanOrEqual(14);
+
+    const stops = experience.getByRole("link", { name: /^Chapter 0\d: / });
+    await expect(stops).toHaveCount(4);
+    await expect(stops.first()).toHaveAttribute("href", "#chapter-nic");
+    await experience.getByRole("link", { name: /^Chapter 04: HIVE Labs/ }).click();
+    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById("chapter-hive")!.getBoundingClientRect().top))).toBe(88);
   });
 
   test("keeps every full-motion chapter in the semantic tree before scrolling", async ({ page }) => {

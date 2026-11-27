@@ -17,9 +17,7 @@
 .toolkit-family h3 > span,
 .experience-progress-item > span,
 .experience-route-station-number,
-.experience-stop-eyebrow,
-.experience-story-card--nic .experience-stop-eyebrow,
-.experience-impact-highlight {
+.experience-stop-eyebrow {
   color: var(--red-ink);
 }
 
@@ -95,13 +93,13 @@ body {
   transform: translate(-50%, -50%);
 }
 
-.experience-stop-callout.experience-story-card:not(.experience-story-card--nic) {
+.experience-stop-callout.experience-story-card {
   border-radius: 3px 5px 4px 2px;
   background: linear-gradient(#fffdf4c9, #fffdf4c9), var(--paper-grain) center / 500px;
   box-shadow: var(--paper-lift), inset 0 0 0 1px #fff9;
 }
 
-.experience-stop-callout.experience-story-card:not(.experience-story-card--nic)::before {
+.experience-stop-callout.experience-story-card::before {
   background: linear-gradient(#efd8a299, #d7ba73a6), var(--paper-grain) center / 220px;
   clip-path: polygon(1% 6%, 7% 0, 94% 4%, 99% 0, 97% 28%, 100% 49%, 97% 72%, 100% 95%, 66% 100%, 23% 96%, 0 100%, 2% 74%, 0 44%);
   box-shadow: 0 1px 2px #4e361b20;

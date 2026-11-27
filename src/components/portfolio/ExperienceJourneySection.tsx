@@ -7,16 +7,12 @@ import { useGSAP } from "@gsap/react";
 import type { ExperienceEntry } from "@/data";
 import { ChecklistNote } from "./ChecklistNote";
 import { ExperienceStoryDiagram } from "./ExperienceStoryDiagram";
-import { NicExperienceCard } from "./NicExperienceCard";
 import { useMotionPreference, usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type ExperienceJourneySectionProps = {
   experience: ExperienceEntry[];
-  /** Lab proposals: National Informatics Centre uses the shared card and checklist note, and
-   *  the route, progress strip and card eyebrows name the company and what each chapter taught. */
-  experienceLab?: boolean;
 };
 
 const WIDE_STORY_QUERY = "(min-width: 1200px) and (min-height: 860px)";
@@ -99,7 +95,7 @@ function observeStoryLayout(section: HTMLElement, stage: HTMLElement) {
   };
 }
 
-export function ExperienceJourneySection({ experience, experienceLab = false }: ExperienceJourneySectionProps) {
+export function ExperienceJourneySection({ experience }: ExperienceJourneySectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const roadRevealRef = useRef<SVGRectElement | null>(null);
@@ -351,13 +347,13 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
             {experience.map((entry, index) => (
               <li className="experience-progress-item" data-experience-id={entry.id} data-active="false" key={entry.id}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
-                {experienceLab ? entry.lesson : entry.chapter}
+                {entry.lesson}
               </li>
             ))}
           </ol>
 
-          {/* In the lab the stops are links, so only the drawing and its captions stay hidden. */}
-          <div className="experience-road-scene" aria-hidden={experienceLab ? undefined : true}>
+          {/* The stops are links, so only the drawing and its captions are hidden from assistive tech. */}
+          <div className="experience-road-scene">
             <p className="experience-route-caption" aria-hidden="true">A route through real work</p>
             <p className="experience-route-invitation" aria-hidden="true">Follow the ink. Find the story.</p>
             <div className="experience-road-track">
@@ -452,24 +448,18 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
               <div className="experience-route-stations">
                 {experience.map((entry, index) => {
                   const polishedStation = POLISHED_STATIONS[index];
-                  // Lab: each stop is a link to its chapter card (works without JavaScript).
-                  const Station = experienceLab ? "a" : "span";
-                  const stationLink = experienceLab
-                    ? {
-                        href: `#chapter-${entry.id}`,
-                        "aria-label": `Chapter ${String(index + 1).padStart(2, "0")}: ${entry.company}, ${entry.date}`,
-                        onClick: (event: MouseEvent<HTMLElement>) => goToPinnedChapter(event, index),
-                      }
-                    : {};
+                  // Each stop is a link to its chapter card (works without JavaScript).
                   return (
-                    <Station
+                    <a
                       className={`experience-route-station experience-route-station--${entry.id}`}
                       data-experience-id={entry.id}
                       key={entry.id}
+                      href={`#chapter-${entry.id}`}
+                      aria-label={`Chapter ${String(index + 1).padStart(2, "0")}: ${entry.company}, ${entry.date}`}
+                      onClick={(event) => goToPinnedChapter(event, index)}
                       style={polishedStation
                         ? { left: `${polishedStation.x / 10}%`, top: `${polishedStation.y / 16}%` }
                         : undefined}
-                      {...stationLink}
                     >
                       <span className="experience-route-station-mark">{stopIconLabels[entry.id] ?? index + 1}</span>
                       <span className="experience-route-station-number">{String(index + 1).padStart(2, "0")}</span>
@@ -482,11 +472,11 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
                             "--note-dy": polishedStation.note.dy,
                           } as CSSProperties}
                         >
-                          <span>{experienceLab ? entry.company : entry.chapter}</span>
+                          <span>{entry.company}</span>
                           {entry.date}
                         </span>
                       )}
-                    </Station>
+                    </a>
                   );
                 })}
               </div>
@@ -496,13 +486,10 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
           <ol className="experience-story-list">
             {experience.map((entry, index) => (
               <li
-                className={`experience-story-chapter${entry.id === "nic" ? " experience-story-chapter--nic" : ""}`}
-                id={experienceLab ? `chapter-${entry.id}` : undefined}
+                className="experience-story-chapter"
+                id={`chapter-${entry.id}`}
                 key={entry.id}
               >
-                {entry.id === "nic" && !experienceLab ? (
-                  <NicExperienceCard entry={entry} index={index} />
-                ) : (
                   <article
                     className="experience-stop-callout experience-story-card"
                     data-experience-id={entry.id}
@@ -511,7 +498,7 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
                     <div className="experience-story-card-head">
                       <div>
                         <p className="experience-stop-eyebrow">
-                          Chapter {String(index + 1).padStart(2, "0")}{experienceLab ? null : ` · ${entry.chapter}`}
+                          Chapter {String(index + 1).padStart(2, "0")}
                         </p>
                         <span className="experience-date">{entry.date}</span>
                         <h3>{entry.role}</h3>
@@ -524,6 +511,7 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
                           baseRotate="3deg"
                           pinColor="green"
                           Heading="h4"
+                          as="aside"
                           title="Key impact"
                           titleId={`key-impact-${entry.id}`}
                           listLabel={`Key impact at ${entry.company}`}
@@ -548,7 +536,6 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
                     </ul>
                     <p className="experience-takeaway">{entry.takeaway}</p>
                   </article>
-                )}
               </li>
             ))}
           </ol>

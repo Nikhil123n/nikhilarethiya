@@ -36,7 +36,7 @@ test.describe("polished pinned story", () => {
   test.use({ viewport: { width: 1440, height: 1000 } });
 
   const checkpoints = [
-    { id: "nic", progress: 0.05, details: [".experience-impact", ".experience-tags", ".experience-nic-key-impact"] },
+    { id: "nic", progress: 0.05, details: [".experience-impact", ".experience-tags", ".experience-key-impact"] },
     { id: "sndl", progress: 0.4, details: [".experience-story-metric", ".experience-impact", ".experience-takeaway"] },
     { id: "un", progress: 0.6, details: [".experience-story-metric", ".experience-impact", ".experience-takeaway"] },
     { id: "hive", progress: 0.8, details: [".experience-story-metric", ".experience-impact", ".experience-takeaway"] },
@@ -100,3 +100,17 @@ test("has no horizontal overflow on a 390px phone", async ({ page }) => {
   expect(overflow).toBe(0);
 });
 
+
+test("in the pinned story a road stop opens its chapter", async ({ page }) => {
+  await page.setViewportSize({ width: 1512, height: 860 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/?motion=full", { waitUntil: "networkidle" });
+  await page.locator('.tab-nav a[href="#experience"]').click();
+  const section = page.locator("#experience");
+  await expect(section).toHaveAttribute("data-layout", "pinned");
+  await expect(section).toHaveAttribute("data-active-chapter", "nic", { timeout: 5_000 });
+  for (const id of ["un", "sndl", "hive", "nic"]) {
+    await page.locator(`a.experience-route-station--${id}`).click();
+    await expect(section).toHaveAttribute("data-active-chapter", id, { timeout: 5_000 });
+  }
+});

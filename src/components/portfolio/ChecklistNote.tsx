@@ -12,15 +12,17 @@ type ChecklistNoteProps = {
   cardClassName: string;
   baseRotate: string;
   Heading?: "h2" | "h4";
+  /** An aside when the note sits inside another article, such as an Experience card. */
+  as?: "article" | "aside";
 };
 
 // The pinned yellow checklist note: the hero's "Worth building." and Experience's key impact.
-export function ChecklistNote({ title, titleId, items, listLabel, pinColor, className, cardClassName, baseRotate, Heading = "h2" }: ChecklistNoteProps) {
+export function ChecklistNote({ title, titleId, items, listLabel, pinColor, className, cardClassName, baseRotate, Heading = "h2", as: Content = "article" }: ChecklistNoteProps) {
   return (
     <div className={className}>
       <PushPin color={pinColor} className="plan-note__pin" />
       <TiltCard className={cardClassName} surfaceClassName="certifications-card plan-note" baseRotate={baseRotate} pinned>
-      <article className="certifications-card__content plan-note__content" aria-labelledby={titleId}>
+      <Content className="certifications-card__content plan-note__content" aria-labelledby={titleId}>
         <Heading id={titleId} className="certifications-title plan-note__title">
           {title}
         </Heading>
@@ -32,7 +34,7 @@ export function ChecklistNote({ title, titleId, items, listLabel, pinColor, clas
             </li>
           ))}
         </ul>
-      </article>
+      </Content>
       </TiltCard>
     </div>
   );

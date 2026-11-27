@@ -11,7 +11,6 @@ export const experience: ExperienceEntry[] = [
     storyVisual: "civic-grid",
     impact:
       "Modernized a 12-year-old Java platform supporting 708 districts and millions of citizens.",
-    impactHighlight: "708 districts",
     keyImpacts: [
       "708 districts served",
       "~8s → ~4s latency",

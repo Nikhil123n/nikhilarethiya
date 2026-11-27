@@ -218,7 +218,7 @@
     pointer-events: none;
   }
 
-  & .experience-stop-callout.experience-story-card:not(.experience-story-card--nic)::before {
+  & .experience-stop-callout.experience-story-card::before {
     top: -13px;
     left: 30px;
     z-index: 2;
@@ -251,9 +251,7 @@
   }
 
   /* Pencil-outlined tags in hand lettering. */
-  & .experience-tag,
-  & .experience-story-card--nic .experience-tag,
-  & .experience-story-card--nic .experience-nic-date {
+  & .experience-tag {
     min-height: 0;
     padding: 3px 10px 4px;
     border: 1.5px solid var(--polished-pencil);
@@ -276,16 +274,6 @@
     transform: rotate(-0.6deg);
   }
 
-  & .experience-story-card--nic .experience-tags {
-    gap: 4px;
-  }
-
-  & .experience-story-card--nic .experience-tag {
-    gap: 3px;
-    padding: 2px 6px 3px 5px;
-    font-size: 13px;
-  }
-
   /* The takeaway reads as a blue-pencil field note in the margin. */
   & .experience-takeaway {
     padding: 10px 0 0;
@@ -304,17 +292,6 @@
     font-weight: 400;
     letter-spacing: 0.03em;
     text-transform: none;
-  }
-
-  /* NIC keeps its pushpin and sticky note; it moves onto the same deckled paper. */
-  & .experience-stop-callout.experience-story-card.experience-story-card--nic {
-    border: 0;
-    background: none;
-    box-shadow: var(--paper-lift);
-  }
-
-  & .experience-story-card--nic .experience-nic-date {
-    transform: rotate(0.4deg);
   }
 
   /* Synthesis: a taped yellow note on deckled paper. */
@@ -379,3 +356,37 @@
   }
 }
 
+
+/* National Informatics Centre uses the same card as the other chapters; its key impacts sit
+   in the hero's yellow checklist note (ChecklistNote), in the diagram's place in the card head. */
+#experience .experience-story-card-head:has(.experience-key-impact) { grid-template-columns: minmax(0, 1fr) minmax(150px, 44%); }
+#experience .experience-key-impact { margin: 8px 6px 0 0; }
+#experience .experience-key-impact .certifications-card.plan-note { padding: 30px 12px 13px; }
+#experience .experience-key-impact .plan-note .plan-note__title { margin-bottom: 8px; font-size: 20px; }
+#experience .experience-key-impact .plan-note .plan-note__list { gap: 5px; }
+#experience .experience-key-impact .plan-note .certification-copy { font-size: 15px; }
+#experience .experience-key-impact > .plan-note__pin { --pushpin-width: 32px; --pushpin-height: 45px; }
+/* The pinned story shows one card under the heading; a smaller note keeps it as short as the others. */
+#experience[data-layout="pinned"] .experience-story-card-head:has(.experience-key-impact) { grid-template-columns: minmax(0, 1fr) 182px; gap: 10px; }
+#experience[data-layout="pinned"] .experience-key-impact { margin: 0 -4px 0 0; }
+#experience[data-layout="pinned"] .experience-key-impact .certifications-card.plan-note { padding: 22px 9px 9px; }
+#experience[data-layout="pinned"] .experience-key-impact .plan-note .plan-note__title { margin-bottom: 5px; font-size: 17px; }
+#experience[data-layout="pinned"] .experience-key-impact .plan-note .plan-note__list { gap: 2px; }
+#experience[data-layout="pinned"] .experience-key-impact .plan-note .certification-copy { font-size: 13px; white-space: nowrap; }
+
+/* Road stops name the company and dates; the progress strip names what each chapter taught.
+   Company names are long, so the note widens to keep each on one line. */
+#experience .experience-route-station-note { max-width: 270px; font-size: clamp(14px, calc(var(--road-width) * 0.03), 17px); }
+#experience .experience-route-station-note > span { font-size: clamp(17px, calc(var(--road-width) * 0.036), 21px); }
+/* On the wider static road the larger notes grazed the road edge and the 01 badge. */
+#experience[data-layout="natural"] .experience-route-station--sndl .experience-route-station-note { margin-left: 34px; }
+#experience[data-layout="natural"] .experience-route-station--nic .experience-route-station-note { margin-left: 10px; }
+
+/* Each stop is a link to its chapter: a pointer, a red pencil ring on hover, and a focus ring. */
+#experience a.experience-route-station { pointer-events: auto; color: inherit; text-decoration: none; cursor: pointer; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+#experience a.experience-route-station:hover { border-color: var(--red-ink, #b0352b); box-shadow: 0 0 0 3px rgb(176 53 43 / 16%); }
+#experience a.experience-route-station:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 4px; }
+#experience .experience-story-chapter { scroll-margin-top: 88px; }
+@media (prefers-reduced-motion: reduce) {
+  #experience a.experience-route-station { transition: none; }
+}
