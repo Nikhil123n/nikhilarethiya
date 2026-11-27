@@ -3,10 +3,12 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { assets, type SiteConfig } from "@/data";
+import { ContactNoteCard } from "./ContactNoteCard";
 import { MotionReveal } from "./MotionReveal";
 
 type ContactSectionProps = {
   site: SiteConfig;
+  lab?: boolean;
 };
 
 function hasWebFormEndpoint(endpoint: string) {
@@ -46,7 +48,7 @@ function EmailRow({ email, children }: { email: string; children: React.ReactNod
   </div>;
 }
 
-export function ContactSection({ site }: ContactSectionProps) {
+export function ContactSection({ site, lab = false }: ContactSectionProps) {
   const emailHref = `mailto:${site.contactEmail}`;
   const phoneHref = `tel:${site.contactPhone.replace(/[^\d+]/g, "")}`;
 
@@ -65,7 +67,10 @@ export function ContactSection({ site }: ContactSectionProps) {
         </div>
       </MotionReveal>
       <MotionReveal className="contact-form-wrap" delay={0.08} rotate={false}>
-        {hasWebFormEndpoint(site.contactFormEndpoint) ? (
+        {lab && site.contactEmail ? (
+          // Lab proposal: the letter turns over to a short form.
+          <ContactNoteCard site={site} />
+        ) : hasWebFormEndpoint(site.contactFormEndpoint) ? (
           <form className="contact-form contact-stationery" action={site.contactFormEndpoint} method={site.contactFormMethod}>
             <p className="correspondence-label">A note to {site.displayName.split(" ")[0]}</p>
             <p className="contact-form-hint">All fields are required.</p>

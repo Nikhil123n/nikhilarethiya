@@ -1,0 +1,138 @@
+"use client";
+
+import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import type { SiteConfig } from "@/data";
+
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
+type SendState = "idle" | "sending" | "sent" | "error";
+
+function noteMailto(email: string, name: string, from: string, message: string) {
+  const subject = encodeURIComponent(`Portfolio note from ${name || "a visitor"}`);
+  const body = encodeURIComponent(`${message}\n\n${name}${from ? ` <${from}>` : ""}`);
+  return `mailto:${email}?subject=${subject}&body=${body}`;
+}
+
+/**
+ * The open-correspondence letter. "Write me a note" turns it over to a short form; Send emails
+ * the note through Web3Forms (a public access key, no server code). Without a key, or if sending
+ * fails, the note opens in the visitor's email app instead, so it is never lost. Without
+ * JavaScript the button stays a plain email link.
+ */
+export function ContactNoteCard({ site }: { site: SiteConfig }) {
+  const [ready, setReady] = useState(false);
+  const [flipped, setFlipped] = useState(false);
+  const [state, setState] = useState<SendState>("idle");
+  const [fallbackHref, setFallbackHref] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
+  const writeRef = useRef<HTMLAnchorElement>(null);
+  const emailHref = `mailto:${site.contactEmail}`;
+  const firstName = site.displayName.split(" ")[0];
+
+  useEffect(() => setReady(true), []);
+
+  const turn = (toForm: boolean) => {
+    setFlipped(toForm);
+    // Move focus to the side now facing the reader once it has turned.
+    window.setTimeout(() => (toForm ? nameRef.current : writeRef.current)?.focus({ preventScroll: true }), 60);
+  };
+
+  const send = async (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const from = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const mailto = noteMailto(site.contactEmail, name, from, message);
+
+    if (!site.contactFormKey) {
+      window.location.href = mailto;
+      return;
+    }
+    setState("sending");
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: site.contactFormKey,
+          subject: `Portfolio note from ${name}`,
+          from_name: "Portfolio contact form",
+          name,
+          email: from,
+          message,
+          botcheck: data.get("botcheck") === "on",
+        }),
+      });
+      const result = (await response.json()) as { success?: boolean };
+      if (!response.ok || !result.success) throw new Error("Web3Forms did not accept the note");
+      setState("sent");
+      form.reset();
+    } catch {
+      setFallbackHref(mailto);
+      setState("error");
+    }
+  };
+
+  return (
+    <div className="note-flip" data-flipped={flipped}>
+      <div className="note-flip__inner">
+        <article className="contact-stationery correspondence-card note-flip__face note-flip__front" inert={flipped || undefined}>
+          <div className="correspondence-topline"><span className="correspondence-label">Open correspondence</span><span className="correspondence-stamp" aria-hidden="true">N / A<br /><small>LET’S MAKE IT</small></span></div>
+          <p className="correspondence-to">To: {site.displayName}</p>
+          <h3>Got something<br />on your mind?</h3>
+          <p>A role, a problem worth solving, or an idea you can’t leave alone. I’d love to hear it.</p>
+          <a
+            ref={writeRef}
+            className="btn btn-primary correspondence-action"
+            href={emailHref}
+            aria-expanded={ready ? flipped : undefined}
+            onClick={(event) => {
+              if (!ready) return;
+              event.preventDefault();
+              turn(true);
+            }}
+          >
+            <span aria-hidden="true" />Write me a note<span className="correspondence-action-arrow" aria-hidden="true">↗</span>
+          </a>
+          <p className="correspondence-address">{site.contactEmail}</p>
+          <p className="correspondence-signature" aria-hidden="true">See you on the next page,<br /><strong>{firstName}.</strong></p>
+        </article>
+
+        <form className="contact-stationery note-flip__face note-flip__back" onSubmit={send} inert={!flipped || undefined} aria-labelledby="note-form-title">
+          <div className="correspondence-topline">
+            <span className="correspondence-label" id="note-form-title">A note to {firstName}</span>
+            <button type="button" className="note-flip__back-link" onClick={() => turn(false)}>← Back to the letter</button>
+          </div>
+          {state === "sent" ? (
+            <div className="note-form__sent" role="status">
+              <p className="note-form__sent-title">Thank you. Your note is on its way.</p>
+              <p>I read every note and reply from {site.contactEmail}.</p>
+              <button type="button" className="btn btn-primary correspondence-action" onClick={() => { setState("idle"); turn(false); }}>
+                <span aria-hidden="true" />Back to the letter
+              </button>
+            </div>
+          ) : (
+            <>
+              <label>Your name<input ref={nameRef} type="text" name="name" autoComplete="name" minLength={2} maxLength={80} required /></label>
+              <label>Your email<input type="email" name="email" autoComplete="email" maxLength={254} required /></label>
+              <label>Your note<textarea name="message" rows={5} placeholder="A role, a problem, an idea…" minLength={10} maxLength={2000} required /></label>
+              {/* Spam trap: people never see or fill it; bots tick it and Web3Forms drops the note. */}
+              <input className="note-form__trap" type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" />
+              <div className="note-form__actions">
+                <button className="btn btn-primary correspondence-action" type="submit" disabled={state === "sending"}>
+                  <span aria-hidden="true" />{state === "sending" ? "Sending…" : "Send note"}<span className="correspondence-action-arrow" aria-hidden="true">↗</span>
+                </button>
+                <p className="note-form__status" role="status">
+                  {state === "error" ? <>That didn’t go through. <a href={fallbackHref}>Send it from your email app instead</a>.</> : null}
+                </p>
+              </div>
+              <p className="note-form__fineprint">{site.contactFormKey ? "Sent securely through Web3Forms straight to my inbox." : "Opens your email app with the note ready to send."}</p>
+            </>
+          )}
+        </form>
+      </div>
+    </div>
+  );
+}

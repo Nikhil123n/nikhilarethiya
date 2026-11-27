@@ -88,4 +88,6 @@ export type SiteConfig = {
   contactPhone: string;
   contactFormEndpoint: string;
   contactFormMethod: "get" | "post";
+  /** Web3Forms access key (public by design); without it a note opens in the email app. */
+  contactFormKey: string;
 };

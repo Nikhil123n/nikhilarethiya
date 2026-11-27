@@ -34,6 +34,8 @@ type PortfolioShellProps = {
   certifications: Certification[];
   education: EducationEntry[];
   experience: ExperienceEntry[];
+  /** Review page only: renders the proposals under review in /lab/first-screen. */
+  lab?: boolean;
 };
 
 export function PortfolioShell({
@@ -45,6 +47,7 @@ export function PortfolioShell({
   certifications,
   education,
   experience,
+  lab = false,
 }: PortfolioShellProps) {
   const reduceMotion = usePrefersReducedMotion();
   const [activeSceneId, setActiveSceneId] = useState(scenes[0]?.id ?? "home");
@@ -127,7 +130,7 @@ export function PortfolioShell({
           <ProjectsSection projects={projects} site={site} />
           <ExperienceJourneySection experience={experience} />
           <EducationSection education={education} />
-          <ContactSection site={site} />
+          <ContactSection site={site} lab={lab} />
         </main>
         <footer className="site-footer">
           <span className="footer-copy">&copy; {new Date().getFullYear()} {site.displayName}. All rights reserved.</span>

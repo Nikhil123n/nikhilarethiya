@@ -16,4 +16,5 @@ export const siteConfig: SiteConfig = {
   contactPhone: clean(process.env.PUBLIC_CONTACT_PHONE),
   contactFormEndpoint: clean(process.env.PUBLIC_CONTACT_FORM_ENDPOINT),
   contactFormMethod: clean(process.env.PUBLIC_CONTACT_FORM_METHOD).toLowerCase() === "get" ? "get" : "post",
+  contactFormKey: clean(process.env.PUBLIC_WEB3FORMS_ACCESS_KEY),
 };

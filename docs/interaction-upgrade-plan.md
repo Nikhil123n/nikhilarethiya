@@ -485,6 +485,7 @@ These run on `/lab/first-screen`, the home page plus the proposals scoped to tha
 
 | Item | Before (home) | Lab result |
 |---|---|---|
+| Contact form on the letter | Write me a note opens the visitor's email app. | The letter turns over to a short form (name, email, note) on its back; Send emails it to Nikhil through Web3Forms (free, 250 notes a month, public access key in `PUBLIC_WEB3FORMS_ACCESS_KEY`, spam trap). Without a key, or if sending fails, the note opens in the email app instead. Reduced motion swaps the sides without turning; without JavaScript the button stays an email link. |
 
 ### Unfinished from this plan
 
