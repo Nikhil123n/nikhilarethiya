@@ -8,44 +8,121 @@ const projectIds = [
   "neural-data-processing-platform",
 ];
 
-test("runs, stops and replays a project sketch without changing another project", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const project = page.locator("#project-link-shrink");
-  const other = page.locator("#project-dail-living-case-graph");
-  await project.getByRole("button", { name: /Run sketch/ }).click({ timeout: 5_000 });
-  await expect(project.getByRole("button", { name: /Stop sketch/ })).toBeVisible();
-  await expect(other.getByRole("button", { name: /Run sketch/ })).toBeVisible();
-  await project.getByRole("button", { name: /Stop sketch/ }).click();
-  await expect(project.getByRole("button", { name: /Replay sketch/ })).toBeVisible();
-  await project.getByRole("button", { name: /Replay sketch/ }).click();
-  await expect(project.getByRole("button", { name: /Replay sketch/ })).toBeVisible({ timeout: 6_000 });
-  await expect(project.locator(".project-sketch__steps")).toBeVisible();
-  await expect(project.getByRole("img")).toHaveAccessibleName(/request.*Flask.*Postgres/i);
-  await expect(project.getByRole("link", { name: /View source/ })).toBeVisible();
-  await expect(project.locator("[aria-live]")).toHaveCount(0);
+const laptops = [
+  { width: 1366, height: 657 },
+  { width: 1440, height: 789 },
+  { width: 1536, height: 750 },
+  { width: 1512, height: 860 },
+  { width: 1920, height: 1000 },
+];
+
+for (const viewport of laptops) {
+  test(`Projects tab lands on its heading, with cards 2-5 side by side, at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+    await page.locator('.tab-nav a[href="#projects"]').click();
+    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById("projects")!.getBoundingClientRect().top))).toBeLessThanOrEqual(2);
+    // "03 / Selected work" sits just below the top bar, not under a band of empty paper.
+    const gap = await page.evaluate(() =>
+      document.querySelector(".project-heading__kicker")!.getBoundingClientRect().top - document.querySelector(".topbar")!.getBoundingClientRect().bottom,
+    );
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThanOrEqual(30);
+    // Link-Shrink spans the row; every later card shares a row with its neighbour.
+    const boxes = await page.locator(".project-folio-wrap").evaluateAll((wraps) => wraps.map((wrap) => wrap.getBoundingClientRect().toJSON()));
+    expect(boxes[1].top).toBe(boxes[2].top);
+    expect(boxes[3].top).toBe(boxes[4].top);
+    expect(boxes[2].left).toBeGreaterThan(boxes[1].right);
+    expect(boxes[0].width).toBeGreaterThan(boxes[1].width * 1.8);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  });
+}
+
+for (const viewport of [...laptops, { width: 1366, height: 900 }, { width: 1280, height: 720 }]) {
+  test(`every project title fits on one line at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+    const lines = await page.locator(".project-folio h3").evaluateAll((titles) =>
+      titles.map((title) => Math.round(title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight))),
+    );
+    expect(lines).toEqual([1, 1, 1, 1, 1]);
+  });
+}
+
+for (const motion of ["full", "reduce"]) {
+  test(`sketches are still, labelled drawings with no controls (motion ${motion})`, async ({ page }) => {
+    await page.goto(`/?motion=${motion}`, { waitUntil: "networkidle" });
+    for (const id of projectIds) {
+      const project = page.locator(`#project-${id}`);
+      await expect(project.getByRole("img")).toHaveAccessibleName(/^System sketch:/);
+      await expect(project.getByRole("button")).toHaveCount(0);
+      await expect(project.locator("figcaption")).toHaveCount(0);
+    }
+  });
+}
+
+test("each card's proof point sits in its description, ruled and underlined in the card's colour", async ({ page }) => {
+  await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+  const marks = page.locator("#project-dail-living-case-graph .project-description-mark");
+  await expect(marks).toHaveText(["litigation spreadsheets", "Neo4j knowledge graph", "3,732 relationships"]);
+  for (const card of await page.locator(".project-folio").all()) {
+    await expect(card.locator(".project-description-mark")).toHaveCount(3);
+    const { accent, rule, underline } = await card.evaluate((folio) => {
+      const probe = document.createElement("span");
+      probe.style.color = "var(--folio-accent)";
+      folio.append(probe);
+      const accentColor = getComputedStyle(probe).color;
+      probe.remove();
+      return {
+        accent: accentColor,
+        rule: getComputedStyle(folio.querySelector(".project-folio__description")!).borderLeftColor,
+        underline: getComputedStyle(folio.querySelector(".project-description-mark")!).backgroundImage,
+      };
+    });
+    expect(rule).toBe(accent);
+    // The underline is the same colour, mixed toward transparent; Chrome reports it as color(srgb r g b / a).
+    const [r, g, b] = underline.match(/color\(srgb ([\d.]+) ([\d.]+) ([\d.]+) \/ 0\.75\)/)!.slice(1).map((channel) => Math.round(Number(channel) * 255));
+    expect(`rgb(${r}, ${g}, ${b})`).toBe(accent);
+  }
 });
 
-test("visibly draws routes, focus and a travelling token for every project", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  for (const id of projectIds) {
-    const project = page.locator(`#project-${id}`);
-    await project.getByRole("button", { name: /Run sketch/ }).click();
-    await expect.poll(() => project.evaluate((element) => {
-      const token = element.querySelector(".project-sketch__token");
-      const focus = element.querySelector('[data-sketch-focus="0"]');
-      const route = element.querySelector('[data-sketch-route="0"]');
-      if (!token || !focus || !route) return false;
-      const routeStyle = getComputedStyle(route);
-      return Number(getComputedStyle(token).opacity) > 0.2
-        && Number(getComputedStyle(focus).opacity) > 0.1
-        && Number(routeStyle.opacity) > 0.1
-        && parseFloat(routeStyle.strokeDashoffset) < 0.9;
-    }), { timeout: 2_000, intervals: [50, 50, 100] }).toBe(true);
-    await project.getByRole("button", { name: /Stop sketch/ }).click();
-    await expect(project.locator(".project-sketch__token")).toHaveCSS("opacity", "0");
+test("GitHub and Live demo use the deployed blue marker links; Live demo falls back to the repository", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 657 });
+  await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+  for (const card of await page.locator(".project-folio").all()) {
+    const links = card.locator(".project-folio__actions a");
+    if ((await links.count()) === 0) {
+      await expect(card.locator(".project-folio__no-source")).toHaveText("Source not available");
+      continue;
+    }
+    await expect(links).toHaveText([/GitHub/, /Live demo/]);
+    expect(await links.nth(1).getAttribute("href")).toBe(await links.nth(0).getAttribute("href"));
   }
+  const link = page.locator("#project-dail-living-case-graph .project-folio__actions a").first();
+  await expect(link).toHaveAttribute("href", "https://github.com/Nikhil123n/dail-knowledge-graph");
+  const style = await link.evaluate((anchor) => ({
+    color: getComputedStyle(anchor).color,
+    transform: getComputedStyle(anchor).textTransform,
+    size: getComputedStyle(anchor).fontSize,
+    arrow: anchor.querySelector("span")!.textContent,
+  }));
+  expect(style).toEqual({ color: "rgb(31, 111, 209)", transform: "uppercase", size: "20px", arrow: "→" });
+});
+
+test("technology chips use the deployed Patrick Hand tag frame on the card's paper", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 657 });
+  await page.goto("/?motion=reduce", { waitUntil: "networkidle" });
+  const chip = page.locator("#project-dail-living-case-graph .project-folio__technologies li").first();
+  const style = await chip.evaluate((item) => ({
+    size: getComputedStyle(item).fontSize,
+    family: getComputedStyle(item).fontFamily,
+    frame: getComputedStyle(item, "::before").backgroundImage,
+    blend: getComputedStyle(item, "::before").mixBlendMode,
+  }));
+  expect(style.size).toBe("17px");
+  expect(style.family).toMatch(/Patrick/i);
+  expect(style.frame).toContain("sketch-tech-tag-frame.png");
+  expect(style.blend).toBe("multiply");
 });
 
 test("opens and closes inline case notes with keyboard controls", async ({ page }) => {
@@ -65,64 +142,17 @@ test("opens and closes inline case notes with keyboard controls", async ({ page 
   }
 });
 
-test("completes the remaining four distinct diagram sequences", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  for (const id of projectIds.slice(1)) {
-    const project = page.locator(`#project-${id}`);
-    await project.getByRole("button", { name: /Run sketch/ }).click();
-    await expect(project.getByRole("button", { name: /Stop sketch/ })).toBeVisible();
-    await expect(project.getByRole("button", { name: /Replay sketch/ })).toBeVisible({ timeout: 6_000 });
-    await expect(project.locator(".project-sketch__token")).toHaveCSS("opacity", "0");
-    await expect(project.getByRole("img")).toBeVisible();
-  }
-});
-
-test("keeps every sketch useful with reduced motion and a live preference change", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  for (const id of projectIds) {
-    const project = page.locator(`#project-${id}`);
-    await project.getByRole("button", { name: /Show steps/ }).click();
-    await expect(project.getByRole("button", { name: /Hide steps/ })).toBeVisible();
-    await expect(project.locator(".project-sketch__steps")).toBeVisible();
-    expect(await project.locator(".project-sketch__steps li").count()).toBeGreaterThanOrEqual(3);
-    await expect(project.getByRole("img")).toBeVisible();
-    await expect(project.locator(".project-sketch__token")).toHaveCSS("opacity", "0");
-  }
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  const project = page.locator("#project-link-shrink");
-  await project.getByRole("button", { name: /Run sketch/ }).click();
-  await expect(project.getByRole("button", { name: /Stop sketch/ })).toBeVisible();
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(project.getByRole("button", { name: /Hide steps/ })).toBeVisible();
-  await expect(project.locator(".project-sketch__steps")).toBeVisible();
-  await expect(project.locator(".project-sketch__token")).toHaveCSS("opacity", "0");
-});
-
-test("settles a sketch when its section leaves the viewport", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const project = page.locator("#project-link-shrink");
-  await project.getByRole("button", { name: /Run sketch/ }).click();
-  await expect(project.getByRole("button", { name: /Stop sketch/ })).toBeVisible();
-  await page.locator("#home").scrollIntoViewIfNeeded();
-  await expect(project.getByRole("button", { name: /Replay sketch/ })).toBeAttached();
-  await expect(project.locator(".project-sketch__token")).toHaveCSS("opacity", "0");
-});
-
 test.describe("Mobile project interactions", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test("uses explicit tap controls without overflowing the folio", async ({ page }) => {
+  test("opens a case note by tap without overflowing the folio", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     const project = page.locator("#project-link-shrink");
-    await project.getByRole("button", { name: /Show steps/ }).tap();
-    await expect(project.getByRole("button", { name: /Hide steps/ })).toBeVisible();
     const note = project.locator("details.project-case-note");
     await note.locator("summary").tap();
     await expect(note.locator(".project-case-note__body")).toBeVisible();
+    expect(await project.locator(".project-folio__technologies li").first().evaluate((item) => getComputedStyle(item).fontSize)).toBe("15px");
     const width = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, viewport: innerWidth }));
     expect(width.page).toBeLessThanOrEqual(width.viewport);
   });
@@ -142,7 +172,6 @@ test.describe("Project notes without JavaScript", () => {
       const note = project.locator("details.project-case-note");
       await note.locator("summary").click();
       await expect(note.locator(".project-case-note__body")).toBeVisible();
-      await expect(project.getByRole("button", { name: /Run sketch/ })).toHaveCount(0);
     }
   });
 });

@@ -136,12 +136,6 @@
   -webkit-mask: var(--deckle-fine);
   mask: var(--deckle-fine);
 }
-.project-sketch__controls button {
-  border: 1.5px solid var(--pencil-line);
-  border-radius: var(--hand-radius);
-  background: rgb(255 252 244 / 70%);
-}
-.project-sketch__controls button:nth-of-type(even) { border-radius: var(--hand-radius-alt); }
 
 /* Education: study records are loose deckled sheets with a pencilled inner frame. */
 .education-record {
@@ -187,7 +181,6 @@
 
 /* Small controls get a real pencil-drawn frame: a nine-slice of a hand-drawn box with
    overshooting corners, so it stays crisp at any size. */
-.project-sketch__controls button,
 .education-record-copy .education-gpa,
 .motion-toggle,
 .toolkit-evidence[open] summary,
@@ -196,7 +189,6 @@
   border-image: url("/assets/materials/pencil-box.svg") 20 / 20px / 5px stretch;
   border-radius: 2px;
 }
-.project-sketch__controls button:hover,
 .motion-toggle:hover { border-color: transparent; filter: drop-shadow(1px 1px 0 rgb(53 101 164 / 22%)); }
 
 /* The red primary action is a torn label of red paper. */

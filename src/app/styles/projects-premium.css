@@ -4,6 +4,12 @@
   padding-inline: var(--scene-inline-padding);
   padding-block: clamp(76px, 8vw, 120px);
 }
+/* The Projects tab lands on "03 / Selected work", like About, Toolkit and Education: the
+   chapter lands at the top and its own padding just clears the top bar. */
+@media (min-width: 901px) {
+  #projects { scroll-margin-top: 0; }
+  .projects-section.projects-premium { padding-top: clamp(80px, 12svh, 96px); }
+}
 
 .project-notebook { width: min(100%, 1220px); margin-inline: auto; }
 .project-heading { display: grid; grid-template-columns: 1.15fr 1fr; align-items: end; gap: 32px; }
@@ -14,8 +20,8 @@
 .project-index a { display: inline-flex; gap: 8px; align-items: center; min-height: 40px; font: 500 13px/1.35 var(--font-ui); text-underline-offset: 5px; }
 .project-index a:hover { text-decoration: underline; text-decoration-color: var(--red-pencil); }
 .project-index a span { color: #756652; font-size: 10px; font-variant-numeric: tabular-nums; }
-/* Each folio is as long as its own content, like pinned sheets of different lengths;
-   stretching pairs to equal height left an empty band inside the shorter card. */
+/* Link-Shrink spans the row; every later card sits two to a row. Each folio is as long as
+   its own content, like pinned sheets of different lengths. */
 .project-folios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 34px; align-items: start; }
 .project-folio-wrap { min-width: 0; container-type: inline-size; }
 .project-folio-wrap--featured { grid-column: 1 / -1; }
@@ -55,7 +61,9 @@
 .project-folio__header { position: relative; z-index: 1; }
 .project-folio__category { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font: 600 11px/1.35 var(--font-ui); color: #5f574c; letter-spacing: 0.065em; text-transform: uppercase; }
 .project-folio__number { display: inline-grid; place-items: center; width: 29px; height: 29px; flex-shrink: 0; border: 1px solid #80715b63; border-radius: 48% 53% 47% 50%; font: 500 12px/1 var(--font-ui); color: var(--folio-accent); }
-.project-folio h3 { max-width: 24ch; margin: 0; font: 400 clamp(30px, 7.4cqi, 40px)/1.06 var(--font-sketch-caps); letter-spacing: -0.015em; text-wrap: balance; }
+.project-folio h3 { margin: 0; font: 400 clamp(30px, 7.4cqi, 40px)/1.06 var(--font-sketch-caps); letter-spacing: -0.015em; text-wrap: balance; }
+
+/* Each sketch is a still drawing, described for screen readers by its label. */
 .project-diagram { position: relative; margin: 25px -5px 18px; padding: 20px 5px 10px; border-block: 1px solid #95816a35; background: linear-gradient(#5478a70b 1px, transparent 1px), linear-gradient(90deg, #5478a70b 1px, transparent 1px); background-size: 18px 18px; }
 .project-diagram::before { content: ""; position: absolute; top: -9px; left: 53%; width: 59px; height: 18px; background: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / 100% 100% no-repeat; rotate: -4deg; opacity: 0.75; }
 .project-diagram__label { display: block; padding-left: 8px; font: 500 10px/1.3 var(--font-ui); letter-spacing: 0.025em; color: #706455; }
@@ -68,36 +76,35 @@
 .diagram-label { fill: #353d46; font: 17px var(--font-hand); text-anchor: middle; }
 .diagram-note { fill: #a94337; font: 17px var(--font-hand); }
 .diagram-pencil { fill: none; stroke: #bd5345; stroke-width: 1.6; stroke-linecap: round; }
-.project-diagram figcaption { max-width: 36ch; margin: 4px auto 0; font: 400 16px/1.25 var(--font-hand); color: #615b51; text-align: center; text-wrap: balance; }
+
 .project-folio__body { display: flex; flex: 1; flex-direction: column; }
-.project-folio__description { margin: 0 0 18px; color: #423d35; font: 400 clamp(20px, 4.9cqi, 23px)/1.4 var(--font-hand); text-wrap: pretty; }
-.project-folio__evidence { margin-top: 6px; padding-left: 13px; border-left: 2px solid var(--folio-accent); }
-.project-folio__evidence strong { display: block; color: var(--folio-accent); font: 400 24px/1.12 var(--font-sketch-caps); }
-.project-folio__evidence span { display: block; margin-top: 5px; font: 400 12px/1.5 var(--font-ui); color: #5a554d; }
-.project-folio__technologies { display: flex; flex-wrap: wrap; gap: 6px 13px; margin: 22px 0 20px; padding: 0; list-style: none; }
-.project-folio__technologies li { position: relative; font: 500 11px/1.5 var(--font-ui); color: #63594e; }
-.project-folio__technologies li:not(:last-child)::after { content: "/"; position: absolute; right: -9px; color: #b2a089; }
-.project-folio__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding-top: 9px; border-top: 1px dashed #9682695c; }
-.project-folio__actions a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 600 13px/1.3 var(--font-ui); text-underline-offset: 5px; text-decoration: underline; text-decoration-color: #3f352b60; }
-.project-folio__actions a > span { display: inline-block; font-size: 19px; translate: 0 0; transition: translate 160ms ease-out; }
-.project-folio__actions a:hover { text-decoration-color: var(--red-pencil); }
-.project-folio__actions a:hover > span { translate: 2px -2px; }
+/* Each proof point sits in its description: the card's colour rules the text and underlines
+   its key phrases. */
+.project-folio__description { margin: 0; padding-left: 13px; border-left: 2px solid var(--folio-accent); color: #423d35; font: 400 clamp(20px, 4.9cqi, 23px)/1.4 var(--font-hand); text-wrap: pretty; }
+.project-description-mark {
+  padding: 0 1px 2px;
+  background:
+    linear-gradient(178deg, transparent 0 70%, color-mix(in srgb, var(--folio-accent) 75%, transparent) 72% 79%, transparent 80%) 0 100% / 100% 0.9em no-repeat,
+    linear-gradient(181deg, transparent 0 75%, color-mix(in srgb, var(--folio-accent) 45%, transparent) 77% 83%, transparent 84%) 0 100% / 92% 0.9em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Technology chips as on the deployed site: Patrick Hand in a hand-drawn tag frame. The frame
+   drawing carries its own cream paper; whitened and multiplied onto the card, only its pencil
+   lines and shading show, so each chip takes the card's paper colour. */
+.project-folio__technologies { display: flex; flex-wrap: wrap; gap: 13px; margin: 16px 0 20px; padding: 0; list-style: none; }
+.project-folio__technologies li { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 59px; min-height: 30px; padding: 8px 12px; color: var(--ink); font: 500 17px/1 var(--font-sketch); }
+.project-folio__technologies li::before { content: ""; position: absolute; inset: -5px -8px -7px; z-index: -1; background: url("/assets/artifacts/project-card/sketch-tech-tag-frame.png") center / 100% 100% no-repeat; pointer-events: none; filter: grayscale(1) brightness(1.07); mix-blend-mode: multiply; }
+
+/* GitHub and Live demo as on the deployed site: blue marker capitals over a double pencil
+   stroke, red on hover. */
+.project-folio__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 9px; border-top: 1px dashed #9682695c; }
+.project-folio__actions a { position: relative; display: inline-flex; align-items: center; gap: 7px; padding-bottom: 9px; color: #1f6fd1; font: 700 20px/1 var(--font-sketch-caps); letter-spacing: 0.05em; text-decoration: none; text-shadow: 0.25px 0 currentColor; text-transform: uppercase; transition: color 0.18s ease; }
+.project-folio__actions a::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: linear-gradient(176deg, transparent 0 35%, currentColor 36% 52%, transparent 53%), linear-gradient(179deg, transparent 0 58%, currentColor 59% 72%, transparent 73%); background-repeat: no-repeat; opacity: 0.95; rotate: -1deg; }
+.project-folio__actions a > span { white-space: nowrap; }
+.project-folio__actions a:hover, .project-folio__actions a:focus-visible { color: var(--red); }
 .project-folio__no-source { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-muted); font: 600 13px/1.3 var(--font-ui); }
-.project-sketch__focus { fill: var(--folio-accent); }
-.project-sketch__route { fill: none; stroke: var(--folio-accent); stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
-.project-sketch__token { pointer-events: none; }
-.project-sketch__token circle { fill: #fff9ed; stroke: var(--folio-accent); stroke-width: 2; }
-.project-sketch__token .project-sketch__token-center { fill: var(--folio-accent); stroke: none; }
-.project-sketch__controls { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 14px; padding: 16px 4px 0; }
-.project-sketch__controls button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 11px; border: 1px solid #78675070; border-radius: 3px 2px 4px 2px; background: #fff9ed; color: var(--folio-accent); font: 600 11px/1.3 var(--font-ui); cursor: pointer; box-shadow: 0 2px 3px #4c372b16; transition: background-color 140ms ease, color 140ms ease; }
-.project-sketch__controls button:hover { background: var(--folio-tint); }
-.project-sketch__controls button:active { background: #eee2cf; }
-.project-sketch__controls button svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
-.project-sketch__status { margin: 0; min-height: 2.7em; color: #615747; font: 400 14px/1.35 var(--font-hand); }
-.project-sketch__steps { margin: 14px 4px 0; padding-left: 22px; list-style: decimal; color: #4d4439; font: 400 16px/1.4 var(--font-hand); }
-.project-sketch__steps li::marker { color: var(--folio-accent); }
-.project-sketch__steps li + li { margin-top: 6px; }
-.project-diagram[data-sketch-static="true"] .project-sketch__token, .project-diagram[data-sketch-static="true"] .project-sketch__focus, .project-diagram[data-sketch-static="true"] .project-sketch__route { opacity: 0 !important; }
+
 .project-case-note { margin: 0 0 20px; border-top: 1px dashed #9682695c; }
 .project-case-note summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 0; color: var(--folio-accent); font: 600 12px/1.4 var(--font-ui); cursor: pointer; list-style: none; }
 .project-case-note summary::-webkit-details-marker { display: none; }
@@ -109,10 +116,9 @@
 .project-case-note__body { padding: 2px 0 12px; animation: case-note-open 220ms ease-out; }
 .project-case-note__body strong { font: 400 24px/1.15 var(--font-sketch-caps); color: var(--folio-accent); }
 .project-case-note__body p { margin: 8px 0 0; font: 400 18px/1.4 var(--font-hand); color: #4d4439; text-wrap: pretty; }
-.project-sketch__controls button:focus-visible, .project-case-note summary:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 4px; }
+.project-case-note summary:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 4px; }
 @keyframes case-note-open { from { opacity: 0.6; translate: 0 -3px; } to { opacity: 1; translate: 0 0; } }
 .project-notebook__footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-top: 37px; }
-.project-notebook__footer p { margin: 0; font: 400 22px/1.35 var(--font-hand); color: #635b50; }
 .project-notebook__footer a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 600 13px/1.35 var(--font-ui); text-decoration: underline; text-underline-offset: 5px; }
 
 @container (min-width: 690px) {
@@ -123,33 +129,51 @@
   .project-folio--featured .project-diagram > svg { max-height: 330px; }
   .project-folio--featured .project-folio__body { grid-column: 1; grid-row: 2; }
   .project-folio--featured .project-folio__description { margin-top: 20px; font-size: 24px; }
-  .project-folio--featured .project-folio__evidence { margin-top: 0; }
   .project-folio--featured .project-folio__actions { grid-column: 1 / -1; grid-row: 3; }
 }
 
+/* Cards 2 onward: on desktop widths their sketch, type and spacing scale with screen height,
+   and titles size to the card so each stays on one line. */
+@media (min-width: 901px) {
+  .project-folio:not(.project-folio--featured) .project-folio__surface { padding-top: clamp(20px, 3.6svh, 31px); padding-bottom: clamp(10px, 2svh, 24px); }
+  .project-folio:not(.project-folio--featured) .project-folio__category { margin-bottom: clamp(6px, 1.4svh, 12px); }
+  .project-folio:not(.project-folio--featured) h3 { font-size: clamp(28px, min(6.6cqi, 5.4svh), 40px); }
+  .project-folio:not(.project-folio--featured) .project-diagram { margin-block: clamp(12px, 2.6svh, 25px) clamp(8px, 2svh, 18px); padding-block: clamp(10px, 2.2svh, 20px) clamp(4px, 1svh, 10px); }
+  .project-folio:not(.project-folio--featured) .project-diagram > svg { max-height: clamp(170px, 34svh, 270px); }
+  .project-folio:not(.project-folio--featured) .project-folio__description { font-size: clamp(19px, min(4.9cqi, 3.2svh), 23px); line-height: 1.36; }
+  .project-folio:not(.project-folio--featured) .project-case-note { margin-bottom: clamp(4px, 1.4svh, 20px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .project-folio__actions a > span, .project-case-note__mark::after { transition: none; }
+  .project-folio__actions a, .project-case-note__mark::after { transition: none; }
   .project-case-note__body { animation: none; }
-  .project-sketch__token, .project-sketch__focus, .project-sketch__route { opacity: 0 !important; }
 }
 @media (max-width: 1100px) {
   .project-heading { grid-template-columns: 1fr; gap: 18px; }
   .project-heading__intro { max-width: 48ch; }
+}
+@media (max-width: 820px) {
+  .project-folio__technologies { gap: clamp(10px, 3vw, 18px); margin: clamp(16px, 5vw, 24px) 0 clamp(20px, 6vw, 30px); }
+  .project-folio__technologies li { min-width: clamp(68px, 22vw, 96px); min-height: clamp(31px, 8vw, 40px); font-size: clamp(16px, 4.6vw, 22px); }
+  .project-folio__actions a { font-size: clamp(20px, 5.8vw, 28px); }
 }
 @media (max-width: 760px) {
   .project-folios { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .project-index { gap: 4px 19px; margin-block: 22px 40px; }
   .project-index a { font-size: 12px; }
   .project-folio__surface { padding: 28px 25px 20px; }
-  .project-folio h3 { max-width: 24ch; font-size: 36px; }
+  .project-folio h3 { font-size: 36px; }
   .project-diagram { margin-top: 22px; }
   .project-folio__description { font-size: 22px; }
+}
+@media (max-width: 440px) {
+  .project-folio__technologies { gap: 12px; }
+  .project-folio__technologies li { min-width: 0; font-size: 15px; }
+  .project-folio__actions a { font-size: 21px; }
 }
 @media (max-width: 420px) {
   .project-folio__surface { padding-inline: 19px; }
   .project-folio h3 { font-size: 31px; }
   .project-folio__category { font-size: 10px; }
   .project-folio__description { font-size: 21px; }
-  .project-folio__evidence strong { font-size: 22px; }
-  .project-diagram figcaption { font-size: 15px; }
 }

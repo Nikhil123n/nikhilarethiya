@@ -62,6 +62,10 @@ test("labels project destinations honestly", async ({ page }) => {
       const destination = new URL((await link.getAttribute("href"))!);
       if (destination.hostname !== "github.com") continue;
       const path = destination.pathname.split("/").filter(Boolean);
+      // Owner's choice (backlog in docs/interaction-upgrade-plan.md): until a project has a demo,
+      // Live demo points to that project's own repository. Any other mislabel still fails.
+      const repositoryHref = await project.locator(".project-folio__actions a").first().getAttribute("href");
+      if (/^live demo/i.test((await link.textContent())!.trim()) && destination.href === repositoryHref) continue;
       await expect(link).toHaveAccessibleName(path.length === 1 ? /profile/i : /source|repository|github/i);
     }
   }
@@ -71,7 +75,10 @@ test("labels project destinations honestly", async ({ page }) => {
   for (const link of await demoLinks.all()) {
     const href = await link.getAttribute("href");
     expect(href).toMatch(/^https?:\/\//);
-    expect.soft(new URL(href!).hostname, "A Live Demo must not open a source repository").not.toBe("github.com");
+    // Owner's choice until real demos exist (backlog): a Live demo may open only its own
+    // project's repository, never another destination on GitHub.
+    const repositoryHref = await link.locator("xpath=ancestor::article[1]").locator(".project-folio__actions a").first().getAttribute("href");
+    if (new URL(href!).hostname === "github.com") expect(href, "A Live Demo on GitHub must be the project's own repository").toBe(repositoryHref);
   }
 });
 

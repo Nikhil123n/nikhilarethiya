@@ -20,7 +20,7 @@ export function ProjectsSection({ projects, site }: ProjectsSectionProps) {
             <h2 id="projects-title" className="folio-title">Ideas, made useful.</h2>
           </div>
           <p className="folio-intro project-heading__intro">
-            Five explorations in making complex systems clear, reliable, and useful to the people on the other side.
+            Five projects, each about making a complex system easier to understand and depend on.
           </p>
         </MotionReveal>
 
@@ -42,7 +42,6 @@ export function ProjectsSection({ projects, site }: ProjectsSectionProps) {
         </div>
 
         <div className="project-notebook__footer">
-          <p>Different problems. The same care for how things work.</p>
           <a href={site.githubUrl} target="_blank" rel="noreferrer">
             More from my GitHub <span aria-hidden="true">↗</span>
           </a>

@@ -218,12 +218,5 @@ test("updates Experience wheel boundaries after native project expansion and col
   expect(expandedStart - collapsedStart).toBeGreaterThan(20);
   expect(Math.abs(collapsedStart - originalStart)).toBeLessThan(2);
   await verifyWheelEntry("case-closed", collapsedStart);
-
-  await project.getByRole("button", { name: /Run sketch/ }).click();
-  await project.getByRole("button", { name: /Stop sketch/ }).click();
-  await expect(project.locator(".project-sketch__steps")).toBeVisible();
-  const recapStart = await sectionTop();
-  expect(recapStart - collapsedStart, "Run recap must actually change upstream height").toBeGreaterThan(20);
-  await verifyWheelEntry("run-recap", recapStart);
   expect(new URL(page.url()).hash).toBe("");
 });

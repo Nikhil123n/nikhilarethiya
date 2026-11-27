@@ -9,32 +9,10 @@ type ProjectCardProps = {
   pinColor?: PushPinColor;
 };
 
-const caseNotes: Record<Project["sketch"], { title: string; body: string }> = {
-  observability: {
-    title: "Own the operating picture.",
-    body: "Self-hosted Prometheus and Grafana keep telemetry in the same stack. That also leaves the team responsible for metrics storage, alert rules and dashboards. Runbooks connect those signals to an operator's next step.",
-  },
-  "case-graph": {
-    title: "Make relationships explorable.",
-    body: "Cases connect to organizations, AI systems, courts and source documents in Neo4j. A review queue holds lower-confidence extractions for human approval before they become part of the research graph.",
-  },
-  medical: {
-    title: "Keep the source in view.",
-    body: "The project brings hybrid retrieval, entity extraction and confidence scoring into one document workflow. This sketch follows the relationship between the source material, retrieved context and an answer.",
-  },
-  recommendation: {
-    title: "Make a large set easier to compare.",
-    body: "Julia supports the project's data processing, filtering and visualization of New York City Airbnb listings. The sketch follows that progression from the listing data to a smaller set of options to explore.",
-  },
-  pipeline: {
-    title: "Keep the work visible as it moves.",
-    body: "A guided wizard collects the recording and each processing step, from bad channels to sorting and post-processing. A separate SpikeInterface worker, run under Supervisord behind Nginx, does the sorting while the dashboard and job history keep each run visible. The sketch shows that flow without live job data.",
-  },
-};
-
 export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardProps) {
-  const demoHref = project.liveDemoUrl || project.demoUrl;
-  const note = project.caseNote ?? caseNotes[project.sketch];
+  // Without a demo URL, Live demo points to the repository (backlog: real demos).
+  const demoHref = project.liveDemoUrl || project.demoUrl || project.githubUrl;
+  const note = project.caseNote;
 
   return (
     <article
@@ -54,14 +32,10 @@ export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardPr
         <h3 id={`project-title-${project.id}`}>{project.title}</h3>
       </header>
 
-      <ProjectDiagram sketch={project.sketch} title={project.title} />
+      <ProjectDiagram sketch={project.sketch} />
 
       <div className="project-folio__body">
         <p className="project-folio__description">{highlightPhrases(project.description, project.descriptionHighlights)}</p>
-        <div className="project-folio__evidence">
-          <strong>{project.evidence.value}</strong>
-          <span>{project.evidence.label}</span>
-        </div>
         <ul className="project-folio__technologies" aria-label="Technologies">
           {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
         </ul>
@@ -77,14 +51,14 @@ export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardPr
       <footer className="project-folio__actions">
         {project.githubUrl ? (
           <a href={project.githubUrl} target="_blank" rel="noreferrer">
-            {project.ctaLabel} <span aria-hidden="true">↗</span>
+            {project.ctaLabel} <span aria-hidden="true">→</span>
           </a>
         ) : (
           <span className="project-folio__no-source">{project.ctaLabel}</span>
         )}
         {demoHref ? (
           <a href={demoHref} target="_blank" rel="noreferrer">
-            {project.liveDemoLabel || "Live demo"} <span aria-hidden="true">↗</span>
+            {project.liveDemoLabel || "Live demo"} <span aria-hidden="true">→</span>
           </a>
         ) : null}
       </footer>

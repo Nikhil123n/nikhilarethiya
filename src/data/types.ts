@@ -20,9 +20,7 @@ export type Project = {
   description: string;
   /** Phrases of `description` drawn with a coloured pencil underline. */
   descriptionHighlights?: string[];
-  /** Overrides the card's built-in case note. */
-  caseNote?: { title: string; body: string };
-  evidence: { value: string; label: string };
+  caseNote: { title: string; body: string };
   tags: string[];
   sketch: "observability" | "case-graph" | "medical" | "recommendation" | "pipeline";
   /** Omit when no public repository exists; the card then shows `ctaLabel` as plain text. */
