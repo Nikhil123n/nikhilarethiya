@@ -47,11 +47,21 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       lenis.stop();
       lenis.start();
     };
+    // A page part that needs a scroll position rather than an element (a chapter inside a
+    // pinned story) asks here, so Lenis stays the one scroll owner. Cancelling tells it Lenis took it.
+    const onScrollRequest = (event: Event) => {
+      const top = (event as CustomEvent<number>).detail;
+      if (!Number.isFinite(top)) return;
+      event.preventDefault();
+      lenis.scrollTo(top);
+    };
     window.addEventListener("click", onAnchorClick);
     window.addEventListener("popstate", onHistoryNavigation);
+    window.addEventListener("portfolio:scroll-to", onScrollRequest);
     return () => {
       window.removeEventListener("click", onAnchorClick);
       window.removeEventListener("popstate", onHistoryNavigation);
+      window.removeEventListener("portfolio:scroll-to", onScrollRequest);
       lenis.destroy();
     };
   }, [reduceMotion]);

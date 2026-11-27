@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -30,6 +30,8 @@ const stopIconLabels: Record<string, string> = {
 };
 
 const chapterStarts = [0.1, 0.29, 0.5, 0.7];
+// A chapter's card finishes arriving 0.085 after its start; a stop link lands just after that.
+const CHAPTER_SETTLED = 0.09;
 
 // Stations sit on the road's centreline, in the road's
 // 1000 x 1600 viewBox units. Each margin note goes to measured empty paper: `side` is
@@ -110,6 +112,19 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
   const reduceMotion = hasHydrated && prefersReducedMotion;
 
   useEffect(() => setHasHydrated(true), []);
+
+  // In the pinned story every card sits in the same frame, so a stop's link cannot scroll to
+  // its card; scroll to just after that chapter's start on the road instead. Otherwise the
+  // link's own anchor scroll brings the card into view.
+  const goToPinnedChapter = (event: MouseEvent<HTMLElement>, index: number) => {
+    if (sectionRef.current?.dataset.layout !== "pinned") return;
+    const trigger = ScrollTrigger.getById("experience-living-systems-road");
+    if (!trigger) return;
+    event.preventDefault();
+    const top = trigger.start + (trigger.end - trigger.start) * ((chapterStarts[index] ?? 0) + CHAPTER_SETTLED);
+    const handled = !window.dispatchEvent(new CustomEvent("portfolio:scroll-to", { detail: top, cancelable: true }));
+    if (!handled) window.scrollTo({ top, behavior: "auto" });
+  };
 
   useEffect(() => {
     let correctionTimer: number | undefined;
@@ -341,11 +356,12 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
             ))}
           </ol>
 
-          <div className="experience-road-scene" aria-hidden="true">
-            <p className="experience-route-caption">A route through real work</p>
-            <p className="experience-route-invitation">Follow the ink. Find the story.</p>
+          {/* In the lab the stops are links, so only the drawing and its captions stay hidden. */}
+          <div className="experience-road-scene" aria-hidden={experienceLab ? undefined : true}>
+            <p className="experience-route-caption" aria-hidden="true">A route through real work</p>
+            <p className="experience-route-invitation" aria-hidden="true">Follow the ink. Find the story.</p>
             <div className="experience-road-track">
-              <svg className="experience-road" viewBox="0 0 1000 1600" focusable="false">
+              <svg className="experience-road" viewBox="0 0 1000 1600" focusable="false" aria-hidden="true">
                 <defs>
                   <linearGradient id="experience-road-edge" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stopColor="white" />
@@ -436,14 +452,24 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
               <div className="experience-route-stations">
                 {experience.map((entry, index) => {
                   const polishedStation = POLISHED_STATIONS[index];
+                  // Lab: each stop is a link to its chapter card (works without JavaScript).
+                  const Station = experienceLab ? "a" : "span";
+                  const stationLink = experienceLab
+                    ? {
+                        href: `#chapter-${entry.id}`,
+                        "aria-label": `Chapter ${String(index + 1).padStart(2, "0")}: ${entry.company}, ${entry.date}`,
+                        onClick: (event: MouseEvent<HTMLElement>) => goToPinnedChapter(event, index),
+                      }
+                    : {};
                   return (
-                    <span
+                    <Station
                       className={`experience-route-station experience-route-station--${entry.id}`}
                       data-experience-id={entry.id}
                       key={entry.id}
                       style={polishedStation
                         ? { left: `${polishedStation.x / 10}%`, top: `${polishedStation.y / 16}%` }
                         : undefined}
+                      {...stationLink}
                     >
                       <span className="experience-route-station-mark">{stopIconLabels[entry.id] ?? index + 1}</span>
                       <span className="experience-route-station-number">{String(index + 1).padStart(2, "0")}</span>
@@ -460,7 +486,7 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
                           {entry.date}
                         </span>
                       )}
-                    </span>
+                    </Station>
                   );
                 })}
               </div>
@@ -471,6 +497,7 @@ export function ExperienceJourneySection({ experience, experienceLab = false }: 
             {experience.map((entry, index) => (
               <li
                 className={`experience-story-chapter${entry.id === "nic" ? " experience-story-chapter--nic" : ""}`}
+                id={experienceLab ? `chapter-${entry.id}` : undefined}
                 key={entry.id}
               >
                 {entry.id === "nic" && !experienceLab ? (

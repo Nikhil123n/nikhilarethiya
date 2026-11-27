@@ -23,7 +23,20 @@
    company and dates; the progress strip names what the chapter taught, shortened from its
    field note. A third line on the road ran into the road and the station badges. Company
    names are longer than the old theme labels, so the note widens to keep them on one line. */
-.lab-first-screen #experience .experience-route-station-note { max-width: 230px; }
+.lab-first-screen #experience .experience-route-station-note { max-width: 270px; font-size: clamp(14px, calc(var(--road-width) * 0.03), 17px); }
+.lab-first-screen #experience .experience-route-station-note > span { font-size: clamp(17px, calc(var(--road-width) * 0.036), 21px); }
+/* On the wider static road the larger notes grazed the road edge and the 01 badge. */
+.lab-first-screen #experience[data-layout="natural"] .experience-route-station--sndl .experience-route-station-note { margin-left: 34px; }
+.lab-first-screen #experience[data-layout="natural"] .experience-route-station--nic .experience-route-station-note { margin-left: 10px; }
+
+/* Each stop is a link to its chapter: a pointer, a red pencil ring on hover, and a focus ring. */
+.lab-first-screen #experience a.experience-route-station { pointer-events: auto; color: inherit; text-decoration: none; cursor: pointer; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+.lab-first-screen #experience a.experience-route-station:hover { border-color: var(--red-ink, #b0352b); box-shadow: 0 0 0 3px rgb(176 53 43 / 16%); }
+.lab-first-screen #experience a.experience-route-station:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 4px; }
+.lab-first-screen .experience-story-chapter { scroll-margin-top: 88px; }
+@media (prefers-reduced-motion: reduce) {
+  .lab-first-screen #experience a.experience-route-station { transition: none; }
+}
 
 /* Proposal 2 — a compact toolkit on phones: four tools to a row, smaller marks,
    tighter families and a shorter certifications note. Every tool and count stays. */
