@@ -2,15 +2,50 @@
    cannot restyle the home page even after client navigation keeps this sheet loaded. */
 
 /* Proposal 9 — Contact: "Write me a note" turns the letter over to a short form on its back.
-   Both faces share one grid cell, so the card is as tall as the taller face. */
-.lab-first-screen .note-flip { perspective: 1800px; }
-.lab-first-screen .note-flip__inner { display: grid; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
-.lab-first-screen .note-flip[data-flipped="true"] .note-flip__inner { transform: rotateY(180deg); }
+   Both faces share one grid cell, so the card is as tall as the taller face. The motion follows
+   the site Motion switch (data-motion), not only the OS setting. */
+.lab-first-screen .note-flip { perspective: 2000px; }
+.lab-first-screen .note-flip__inner { position: relative; display: grid; transform-style: preserve-3d; }
 .lab-first-screen .note-flip__face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.lab-first-screen .note-flip__back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: 14px; }
+.lab-first-screen .note-flip__back { display: flex; flex-direction: column; gap: 14px; }
+
+/* Full motion: the letter lifts off the page, swings over on its vertical axis and settles. */
+.lab-first-screen .note-flip[data-motion="full"] .note-flip__back { transform: rotateY(180deg); }
 /* The sheet under the letter is offset to one side; mirror it on the back so, once turned, it sits where the front one does. */
-.lab-first-screen .note-flip__back::before { inset: 8px 5px -8px -5px; transform: rotate(-1deg); }
-@media (prefers-reduced-motion: reduce) { .lab-first-screen .note-flip__back::before { inset: 8px -5px -8px 5px; transform: rotate(1deg); } }
+.lab-first-screen .note-flip[data-motion="full"] .note-flip__back::before { inset: 8px 5px -8px -5px; transform: rotate(-1deg); }
+.lab-first-screen .note-flip[data-motion="full"][data-flipped="true"] .note-flip__inner { transform: rotateY(180deg); }
+.lab-first-screen .note-flip[data-motion="full"][data-turn="over"] .note-flip__inner { animation: note-turn-over 0.95s cubic-bezier(0.45, 0.05, 0.2, 1) both; }
+.lab-first-screen .note-flip[data-motion="full"][data-turn="back"] .note-flip__inner { animation: note-turn-back 0.95s cubic-bezier(0.45, 0.05, 0.2, 1) both; }
+/* When the site Motion switch says Full, the OS-level rule that cuts every animation to 0.001ms must not stop the turn. */
+.lab-first-screen .note-flip[data-motion="full"][data-turn] .note-flip__inner,
+.lab-first-screen .note-flip[data-motion="full"][data-turn] .note-flip__face { animation-duration: 0.95s !important; }
+/* A deeper shadow while the card is in the air. */
+.lab-first-screen .note-flip[data-motion="full"][data-turn] .note-flip__face { animation: note-in-the-air 0.95s ease both; }
+@keyframes note-turn-over {
+  0% { transform: translateZ(0) rotateY(0deg) rotateZ(0deg); }
+  18% { transform: translateZ(40px) rotateY(-8deg) rotateZ(-1deg); }
+  55% { transform: translateZ(90px) rotateY(110deg) rotateZ(-2deg); }
+  85% { transform: translateZ(20px) rotateY(186deg) rotateZ(0.5deg); }
+  100% { transform: translateZ(0) rotateY(180deg) rotateZ(0deg); }
+}
+@keyframes note-turn-back {
+  0% { transform: translateZ(0) rotateY(180deg) rotateZ(0deg); }
+  18% { transform: translateZ(40px) rotateY(188deg) rotateZ(1deg); }
+  55% { transform: translateZ(90px) rotateY(70deg) rotateZ(2deg); }
+  85% { transform: translateZ(20px) rotateY(-6deg) rotateZ(-0.5deg); }
+  100% { transform: translateZ(0) rotateY(0deg) rotateZ(0deg); }
+}
+@keyframes note-in-the-air {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(10px 26px 22px rgb(63 46 25 / 26%)); }
+}
+
+/* Reduced motion: no turning; the sides cross-fade in place. */
+/* A short fade is calm enough for reduced motion, so it outlasts the rule that cuts transitions to 0.001ms. */
+.lab-first-screen .note-flip[data-motion="reduce"] .note-flip__face { transition: opacity 0.28s ease, visibility 0.28s; transition-duration: 0.28s !important; }
+.lab-first-screen .note-flip[data-motion="reduce"][data-flipped="false"] .note-flip__back,
+.lab-first-screen .note-flip[data-motion="reduce"][data-flipped="true"] .note-flip__front { opacity: 0; visibility: hidden; }
+
 .lab-first-screen .note-flip__back-link { padding: 6px 2px; border: 0; background: none; color: var(--blue-ink); font: 17px/1.2 var(--font-hand); cursor: pointer; text-decoration: underline; text-decoration-color: rgb(53 101 164 / 40%); text-underline-offset: 4px; }
 .lab-first-screen .note-flip__back-link:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 3px; }
 .lab-first-screen .note-flip__back label { display: grid; gap: 6px; color: var(--ink); font: 19px/1.2 var(--font-hand); }
@@ -27,11 +62,3 @@
 .lab-first-screen .note-form__sent { display: grid; gap: 14px; align-content: center; flex: 1; }
 .lab-first-screen .note-form__sent p { margin: 0; font: 20px/1.4 var(--font-hand); }
 .lab-first-screen .note-form__sent-title { color: var(--blue-ink); font: 400 clamp(28px, 2.6vw, 38px)/1.1 var(--font-sketch-caps) !important; }
-@media (prefers-reduced-motion: reduce) {
-  /* No turning: the sides swap in place. */
-  .lab-first-screen .note-flip__inner { transition: none; transform: none !important; }
-  .lab-first-screen .note-flip__back { transform: none; }
-  .lab-first-screen .note-flip__face { visibility: visible; }
-  .lab-first-screen .note-flip[data-flipped="false"] .note-flip__back,
-  .lab-first-screen .note-flip[data-flipped="true"] .note-flip__front { visibility: hidden; }
-}
