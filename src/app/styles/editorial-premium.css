@@ -110,7 +110,7 @@ body {
   box-shadow: 0 1px 2px #3d2c2140, 2px 4px 5px #3d2c2129;
 }
 
-@media (min-width: 1200px) and (min-height: 860px) {
+@media (min-width: 1200px) and (min-height: 640px) {
   .experience-journey-section[data-layout="pinned"] .experience-journey-stage {
     padding-top: clamp(88px, 9vh, 106px);
   }

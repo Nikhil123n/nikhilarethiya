@@ -15,7 +15,7 @@ type ExperienceJourneySectionProps = {
   experience: ExperienceEntry[];
 };
 
-const WIDE_STORY_QUERY = "(min-width: 1200px) and (min-height: 860px)";
+const WIDE_STORY_QUERY = "(min-width: 1200px) and (min-height: 640px)";
 const ROAD_ARTIFACT_PATH = "/assets/artifacts/experience-road/sketchbook-road-diagonal-selected.webp";
 
 const stopIconLabels: Record<string, string> = {

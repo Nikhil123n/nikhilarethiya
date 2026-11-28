@@ -1863,11 +1863,11 @@ textarea:focus-visible {
   text-transform: uppercase;
 }
 
-@media (min-width: 1200px) and (min-height: 860px) {
+@media (min-width: 1200px) and (min-height: 640px) {
   .experience-journey-section[data-layout="pinned"] .experience-journey-stage {
     display: flex;
     height: 100vh;
-    min-height: 860px;
+    min-height: 640px;
     padding: clamp(64px, 7vh, 84px) var(--scene-inline-padding) clamp(36px, 4vh, 52px);
   }
 

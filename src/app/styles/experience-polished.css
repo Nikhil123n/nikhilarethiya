@@ -63,7 +63,7 @@
     box-shadow: var(--shadow-sm);
   }
 
-  /* Natural flow (laptops under 860px tall, tablets): a taller page so the road reads larger. */
+  /* Natural flow (screens under 640px tall, tablets): a taller page so the road reads larger. */
   &:not([data-layout="pinned"]) .experience-road-scene {
     height: clamp(330px, 56vw, 620px);
   }
@@ -327,7 +327,7 @@
   }
 }
 
-@media (min-width: 1200px) and (min-height: 860px) {
+@media (min-width: 1200px) and (min-height: 640px) {
   .scene.experience-journey-section[data-layout][data-layout="pinned"] {
     & .experience-tag {
       padding: 2px 9px 3px;
@@ -390,4 +390,27 @@
 /* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
 html[data-motion="reduce"] {
   #experience a.experience-route-station { transition: none; }
+}
+
+/* Pinned story on shorter laptop screens (640-859px tall): the layout was drawn for an 860px
+   stage, so it is scaled down in steps to fit one screen instead of falling back to the
+   unpinned page. Scale = (screen height - stage padding) / 736px at each step's shortest height. */
+@media (min-width: 1200px) and (min-height: 640px) and (max-height: 859px) {
+  #experience[data-layout="pinned"] .experience-story-layout {
+    --story-fit: 0.91;
+    flex: none; /* the stage is a flex row: without this the wider box shrinks back */
+    width: calc(min(100%, 1180px) / var(--story-fit));
+    height: calc(100% / var(--story-fit));
+    transform: scale(var(--story-fit));
+    transform-origin: top left;
+  }
+}
+@media (min-width: 1200px) and (min-height: 640px) and (max-height: 799px) {
+  #experience[data-layout="pinned"] .experience-story-layout { --story-fit: 0.83; }
+}
+@media (min-width: 1200px) and (min-height: 640px) and (max-height: 739px) {
+  #experience[data-layout="pinned"] .experience-story-layout { --story-fit: 0.76; }
+}
+@media (min-width: 1200px) and (min-height: 640px) and (max-height: 689px) {
+  #experience[data-layout="pinned"] .experience-story-layout { --story-fit: 0.7; }
 }

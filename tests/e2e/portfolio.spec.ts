@@ -725,7 +725,7 @@ test.describe("Living Systems Road", () => {
   });
 
   for (const viewport of [
-    { width: 1280, height: 800 },
+    { width: 1280, height: 600 },
     { width: 1024, height: 768 },
     { width: 900, height: 800 },
     { width: 899, height: 800 },
