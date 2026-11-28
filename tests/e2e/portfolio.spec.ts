@@ -360,18 +360,15 @@ test("uses color-coded pushpins on the intended paper surfaces", async ({ page }
 });
 
 test.describe("Living Systems Road", () => {
-  test("defaults to the system motion preference when no override is supplied", async ({ page }) => {
+  test("follows the OS motion setting, with no on-page switch", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/#experience");
 
     const experience = await waitForExperienceHydration(page, "system");
-    const toggle = page.locator(".topbar .motion-toggle");
 
+    await expect(page.locator(".motion-toggle")).toHaveCount(0);
     await expect(experience).toHaveAttribute("data-reduced-motion", "true");
-    await expect(toggle).toHaveText(/Motion:\s*Reduced/);
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    await expect(toggle).toHaveAccessibleName(/^Motion:\s*Reduced\./i);
     await expect(experience).toHaveAttribute("data-layout", "natural");
     await expect(experience.locator(".pin-spacer")).toHaveCount(0);
   });
@@ -841,47 +838,22 @@ test.describe("Living Systems Road", () => {
     }
   });
 
-  test("keeps the site-wide motion control keyboard-accessible after hydration", async ({ page }) => {
-    await page.goto("/?motion=full");
-    const experience = await waitForExperienceHydration(page, "full");
-    const toggle = page.locator(".topbar .motion-toggle");
-
-    await expect(toggle).toHaveCount(1);
-    await expect(toggle).toBeVisible();
-    await expect(toggle).toBeEnabled();
-    expect(await toggle.evaluate((button) => (button as HTMLElement).tabIndex)).toBe(0);
-
-    await toggle.focus();
-    await expect(toggle).toBeFocused();
-    await toggle.press("Enter");
-    await expect(experience).toHaveAttribute("data-reduced-motion", "true");
-    await expect(toggle).toBeVisible();
-
-    await toggle.focus();
-    await toggle.press("Space");
+  test("plays full motion by default and ignores an old saved motion choice", async ({ page }) => {
+    await page.addInitScript(() => window.localStorage.setItem("notebook-motion", "reduce"));
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/#experience");
+    const experience = await waitForExperienceHydration(page, "system");
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "system");
     await expect(experience).toHaveAttribute("data-reduced-motion", "false");
-    await expect(toggle).toBeVisible();
-  });
-
-  test("applies the motion choice to the whole page and remembers it", async ({ page }) => {
-    await page.goto("/");
-    const toggle = page.locator(".topbar .motion-toggle");
-    await expect(toggle).toBeVisible();
-    if ((await toggle.getAttribute("aria-pressed")) === "false") await toggle.click();
-
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("html")).toHaveAttribute("data-motion", "reduce");
-    await expect(page.locator("html")).not.toHaveClass(/lenis/);
-
-    await page.reload();
-    await expect(page.locator(".topbar .motion-toggle")).toHaveAttribute("aria-pressed", "true");
   });
 });
 
 test("keeps contact actions usable and announcements intentional", async ({ page }) => {
   await page.goto("/?motion=reduce#contact");
   const contact = page.locator("#contact");
-  const form = contact.locator("form");
+  // Posting forms only; the note card form sends with JavaScript and has its own tests.
+  const form = contact.locator("form:not(.note-flip__back)");
 
   if (await form.count()) {
     await expect(form).toHaveAttribute("action", /^https?:\/\//);
@@ -897,9 +869,10 @@ test("keeps contact actions usable and announcements intentional", async ({ page
     await form.getByLabel("Message").fill("I would like to discuss a project together.");
     expect(await form.evaluate((element) => (element as HTMLFormElement).checkValidity())).toBe(true);
   } else {
-    await expect(contact.locator(".correspondence-action")).toBeVisible();
-    await expect(contact.locator(".correspondence-action")).toHaveAttribute("href", /^(?:mailto:|https:\/\/github\.com\/)/);
-    await expect(contact.locator('button[type="submit"]')).toHaveCount(0);
+    await expect(contact.locator("a.correspondence-action")).toBeVisible();
+    await expect(contact.locator("a.correspondence-action")).toHaveAttribute("href", /^(?:mailto:|https:\/\/github\.com\/)/);
+    // Before the letter is turned over, no Send button shows.
+    await expect(contact.locator('button[type="submit"]:visible')).toHaveCount(0);
   }
 
   await expect(contact.locator('a[href="#contact"]')).toHaveCount(0);

@@ -96,27 +96,6 @@
 
 .top-socials a:nth-child(2):is(:hover, :focus-visible) { color: #0a66c2; }
 
-/* Site-wide motion switch, left of the social icons. */
-.motion-toggle {
-  position: absolute;
-  right: 196px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid rgb(65 91 119 / 26%);
-  border-radius: 4px 2px 5px 3px;
-  background: rgb(255 250 239 / 72%);
-  color: var(--ink-soft);
-  font: 600 12px/1 var(--font-ui);
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-}
-.motion-toggle svg { width: 22px; height: 12px; fill: none; stroke: var(--blue-ink); stroke-width: 1.7; stroke-linecap: round; }
-.motion-toggle[aria-pressed="true"] svg { stroke: var(--ink-muted); }
-.motion-toggle:hover { border-color: rgb(53 101 164 / 60%); }
-@media (max-width: 900px) { .motion-toggle { right: 170px; } }
 
 @media (max-width: 360px) {
   .notebook-rail .tab-nav { gap: 3px; padding-inline: 4px; }

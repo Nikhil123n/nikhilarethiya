@@ -198,12 +198,13 @@ test("offers a usable contact action for the configured destination", async ({ p
   await expect.soft(contact.locator('button[type="submit"]:disabled')).toHaveCount(0);
   await expect.soft(contact.locator('[title*="PUBLIC_"]')).toHaveCount(0);
 
-  const forms = contact.locator("form");
+  // Posting forms only; the note card form sends with JavaScript and has its own tests.
+  const forms = contact.locator("form:not(.note-flip__back)");
   for (const form of await forms.all()) {
     await expect.soft(form).toHaveAttribute("action", /^https?:\/\//);
   }
   if (await forms.count() === 0) {
-    const action = contact.locator(".correspondence-action");
+    const action = contact.locator("a.correspondence-action");
     await expect(action).toBeVisible();
     await expect(action).toHaveAttribute("href", /^(?:mailto:[^@\s]+@[^\s]+|https:\/\/github\.com\/[^/]+\/?$)/);
   }

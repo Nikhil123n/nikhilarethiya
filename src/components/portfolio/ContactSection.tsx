@@ -8,7 +8,6 @@ import { MotionReveal } from "./MotionReveal";
 
 type ContactSectionProps = {
   site: SiteConfig;
-  lab?: boolean;
 };
 
 function hasWebFormEndpoint(endpoint: string) {
@@ -48,7 +47,7 @@ function EmailRow({ email, children }: { email: string; children: React.ReactNod
   </div>;
 }
 
-export function ContactSection({ site, lab = false }: ContactSectionProps) {
+export function ContactSection({ site }: ContactSectionProps) {
   const emailHref = `mailto:${site.contactEmail}`;
   const phoneHref = `tel:${site.contactPhone.replace(/[^\d+]/g, "")}`;
 
@@ -67,8 +66,8 @@ export function ContactSection({ site, lab = false }: ContactSectionProps) {
         </div>
       </MotionReveal>
       <MotionReveal className="contact-form-wrap" delay={0.08} rotate={false}>
-        {lab && site.contactEmail ? (
-          // Lab proposal: the letter turns over to a short form.
+        {site.contactEmail ? (
+          // The letter turns over to a short form that emails the note.
           <ContactNoteCard site={site} />
         ) : hasWebFormEndpoint(site.contactFormEndpoint) ? (
           <form className="contact-form contact-stationery" action={site.contactFormEndpoint} method={site.contactFormMethod}>

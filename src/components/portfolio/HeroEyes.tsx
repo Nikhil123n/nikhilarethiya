@@ -34,10 +34,10 @@ const between = (min: number, max: number) => min + Math.random() * (max - min);
 const clamp = (value: number) => Math.max(-1, Math.min(1, value));
 
 // Idle blinking and glancing rest this long after the visitor last moved the pointer or scrolled,
-// so nothing moves on its own for more than 5 seconds (WCAG 2.2.2) without a Motion switch.
+// so nothing moves on its own for more than 5 seconds (WCAG 2.2.2).
 const IDLE_SETTLE_MS = 5000;
 
-export function HeroEyes({ settleAfterIdle = false }: { settleAfterIdle?: boolean } = {}) {
+export function HeroEyes() {
   const id = useId().replace(/:/g, "");
   const svgRef = useRef<SVGSVGElement>(null);
   const reduceMotion = usePrefersReducedMotion();
@@ -63,7 +63,7 @@ export function HeroEyes({ settleAfterIdle = false }: { settleAfterIdle?: boolea
     let scrollTimer = 0;
     let lastActivity = performance.now();
     let resting = false;
-    const settled = () => settleAfterIdle && performance.now() - lastActivity > IDLE_SETTLE_MS;
+    const settled = () => performance.now() - lastActivity > IDLE_SETTLE_MS;
     const rest = () => {
       window.clearTimeout(blinkTimer);
       window.clearTimeout(idleTimer);
@@ -156,7 +156,7 @@ export function HeroEyes({ settleAfterIdle = false }: { settleAfterIdle?: boolea
       document.removeEventListener("visibilitychange", sync);
       stop();
     };
-  }, [gazeX, gazeY, lid, reduceMotion, settleAfterIdle]);
+  }, [gazeX, gazeY, lid, reduceMotion]);
 
   return (
     <svg ref={svgRef} className="hero-eyes" viewBox="0 0 1300 1210" aria-hidden="true" focusable="false">

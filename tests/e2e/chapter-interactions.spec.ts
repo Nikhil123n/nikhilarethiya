@@ -147,9 +147,9 @@ test("copy email confirms the actual clipboard write without claiming delivery",
   const copy = page.getByRole("button", { name: "Copy email address", exact: true });
   await copy.click();
   await expect(page.locator("html")).toHaveAttribute("data-copied-email", email);
-  await expect(page.locator("#contact [role=status]")).toHaveText("Copied.");
+  await expect(page.locator("#contact .contact-copy-status")).toHaveText("Copied.");
   await expect(emailLink).toHaveAttribute("href", `mailto:${email}`);
-  await expect(page.locator("#contact [role=status]")).not.toContainText(/sent/i);
+  await expect(page.locator("#contact .contact-copy-status")).not.toContainText(/sent/i);
 });
 
 test("clipboard refusal offers a visible manual fallback", async ({ page }) => {
@@ -162,7 +162,36 @@ test("clipboard refusal offers a visible manual fallback", async ({ page }) => {
   await page.goto("/");
   const emailLink = await configuredEmailLink(page);
   await page.getByRole("button", { name: "Copy email address", exact: true }).click();
-  await expect(page.locator("#contact [role=status]")).toHaveText("Couldn’t copy here. Select the address instead.");
+  await expect(page.locator("#contact .contact-copy-status")).toHaveText("Couldn’t copy here. Select the address instead.");
   await expect(emailLink).toBeVisible();
   await expect(page.getByRole("button", { name: "Copy email address", exact: true })).toBeEnabled();
+});
+
+for (const motion of ["no-preference", "reduce"] as const) {
+  test(`Write me a note turns the letter over to a form and back (motion ${motion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const card = page.locator(".note-flip");
+    await card.scrollIntoViewIfNeeded();
+    await page.getByRole("link", { name: /Write me a note/ }).click();
+    await expect(card).toHaveAttribute("data-flipped", "true");
+    await expect(page.locator("input[name=name]")).toBeFocused();
+    // The side facing away cannot be reached.
+    expect(await page.locator(".note-flip__front").evaluate((face) => (face as HTMLElement).inert)).toBe(true);
+    await expect(page.locator("form.note-flip__back input[name=email]")).toHaveAttribute("type", "email");
+    await expect(page.locator("form.note-flip__back textarea[name=message]")).toHaveAttribute("required", "");
+    await expect(page.locator(".note-form__trap")).toHaveAttribute("tabindex", "-1");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    await page.getByRole("button", { name: "← Back to the letter" }).click();
+    await expect(card).toHaveAttribute("data-flipped", "false");
+    await expect(page.getByRole("link", { name: /Write me a note/ })).toBeFocused();
+  });
+}
+
+test("without JavaScript, Write me a note stays an email link", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /Write me a note/ })).toHaveAttribute("href", /^mailto:/);
+  await context.close();
 });

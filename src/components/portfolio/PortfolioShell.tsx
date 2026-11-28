@@ -34,8 +34,6 @@ type PortfolioShellProps = {
   certifications: Certification[];
   education: EducationEntry[];
   experience: ExperienceEntry[];
-  /** Review page only: renders the proposals under review in /lab/first-screen. */
-  lab?: boolean;
 };
 
 export function PortfolioShell({
@@ -47,7 +45,6 @@ export function PortfolioShell({
   certifications,
   education,
   experience,
-  lab = false,
 }: PortfolioShellProps) {
   const reduceMotion = usePrefersReducedMotion();
   const [activeSceneId, setActiveSceneId] = useState(scenes[0]?.id ?? "home");
@@ -120,17 +117,17 @@ export function PortfolioShell({
       <div className="portfolio-shell" data-active-scene={activeSceneId}>
         <a className="skip-link" href="#content" tabIndex={0}>Skip to content</a>
         <NotebookRail items={navItems} activeTarget={activeTarget} />
-        <Topbar site={site} lab={lab} />
+        <Topbar site={site} />
         <SceneProgress />
         {activeScene ? <ReactiveAvatar scene={activeScene} /> : null}
         <main id="content" tabIndex={-1}>
-          <HeroSection site={site} lab={lab} />
+          <HeroSection site={site} />
           <AboutSection />
           <ToolkitSection skills={skills} certifications={certifications} projects={projects} />
           <ProjectsSection projects={projects} site={site} />
           <ExperienceJourneySection experience={experience} />
           <EducationSection education={education} />
-          <ContactSection site={site} lab={lab} />
+          <ContactSection site={site} />
         </main>
         <footer className="site-footer">
           <span className="footer-copy">&copy; {new Date().getFullYear()} {site.displayName}. All rights reserved.</span>
