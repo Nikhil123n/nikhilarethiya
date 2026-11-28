@@ -142,7 +142,8 @@
   .project-folio:not(.project-folio--featured) .project-case-note { margin-bottom: clamp(4px, 1.4svh, 20px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
   .project-folio__actions a, .project-case-note__mark::after { transition: none; }
   .project-case-note__body { animation: none; }
 }
@@ -201,7 +202,8 @@
 @media (max-width: 760px) {
   .project-footer-notes { grid-template-columns: minmax(0, 390px); }
 }
-@media (prefers-reduced-motion: reduce) {
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
   .project-more-link, .project-footer-note { transition: none; }
   .project-footer-note:hover { translate: none; }
 }

@@ -241,7 +241,8 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
   .tab {
     transition: none;
   }

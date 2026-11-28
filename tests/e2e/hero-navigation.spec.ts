@@ -5,9 +5,8 @@ type ProbeWindow = Window & { heroScrollSamples?: ScrollSample[] };
 
 test.use({ viewport: { width: 1440, height: 1000 } });
 
-async function prepareHero(page: Page, reducedMotion: "reduce" | "no-preference" = "no-preference") {
-  await page.emulateMedia({ reducedMotion });
-  await page.goto("/", { waitUntil: "networkidle" });
+async function prepareHero(page: Page, motion: "reduce" | "system" = "system") {
+  await page.goto(`/?motion=${motion}`, { waitUntil: "networkidle" });
   await expect(page.locator("[data-hero-motion]")).toHaveAttribute("data-hero-motion", "settled");
   await page.evaluate(() => document.fonts.ready);
   return page.locator("#about").evaluate((section) => {

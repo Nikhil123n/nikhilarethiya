@@ -2093,7 +2093,8 @@ textarea:focus-visible {
   transform: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
   .experience-journey-section[data-motion-preference="system"] .experience-story-chapter,
   .experience-journey-section[data-motion-preference="system"] .experience-stop-callout,
   .experience-journey-section[data-motion-preference="system"] .experience-story-metric,
@@ -2854,7 +2855,8 @@ textarea:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
   *,
   *::before,
   *::after {

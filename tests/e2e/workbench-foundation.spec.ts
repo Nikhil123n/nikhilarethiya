@@ -64,31 +64,14 @@ test.describe("Living workbench foundation", () => {
     await expect.poll(() => transformOf(paper)).toBe(resting);
   });
 
-  test("settles active pointer motion when reduced motion changes", async ({ page }) => {
+  test("keeps pointer motion when the OS asks for reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await expect(page.locator("[data-hero-motion]")).toHaveAttribute("data-hero-motion", "settled");
     const card = page.locator(".hero-plan-card");
     const paper = card.locator("[data-paper-surface]");
     const resting = await transformOf(paper);
     await card.hover({ position: { x: 15, y: 100 } });
-    await expect.poll(() => transformOf(paper)).not.toBe(resting);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect.poll(() => transformOf(paper)).toBe(resting);
-    await card.hover({ position: { x: 180, y: 80 } });
-    expect(await transformOf(paper)).toBe(resting);
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    const replayed = await page.locator("[data-hero-motion]").evaluate((element) => new Promise<boolean>((resolve) => {
-      let frames = 0;
-      let played = false;
-      const sample = () => {
-        played ||= element.getAttribute("data-hero-motion") === "playing";
-        if (++frames === 24) resolve(played);
-        else requestAnimationFrame(sample);
-      };
-      requestAnimationFrame(sample);
-    }));
-    expect(replayed, "changing a preference must not replay the one-time entrance").toBe(false);
-    await card.hover({ position: { x: 30, y: 100 } });
     await expect.poll(() => transformOf(paper)).not.toBe(resting);
   });
 

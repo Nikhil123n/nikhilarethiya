@@ -249,7 +249,7 @@
   .toolkit-premium .certification-copy { font-size: 20px; }
 }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+@media (hover: hover) {
   .correspondence-action-arrow { transition: transform 180ms ease; }
   .correspondence-action:hover .correspondence-action-arrow { transform: translate(2px, -2px); }
   .contact-link img { transition: transform 230ms ease; }
@@ -305,7 +305,8 @@
 #toolkit .toolkit-popover ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; }
 #toolkit .toolkit-popover a { display: inline-block; padding-block: 3px; font: 18px/1.25 var(--font-hand); text-decoration: underline; text-decoration-color: rgb(65 91 119 / 40%); text-underline-offset: 4px; }
 #toolkit .toolkit-popover a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
   #toolkit .toolkit-tool-face svg, #toolkit .toolkit-tool::after { transition: none; }
 }
 

@@ -121,9 +121,7 @@ body {
   .folio-intro { font-size: 20px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
+html[data-motion="reduce"] { scroll-behavior: auto; }
 
 /* Chapter signature: every chapter title is underlined by a pencil stroke that is drawn
    as the chapter scrolls in, and each chapter's closing divider draws across as the
@@ -166,7 +164,7 @@ body {
 }
 
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media all {
     html:not([data-motion="reduce"]) .folio-title::after,
     html:not([data-motion="reduce"]) .experience-journey-heading h2.section-kicker::after {
       animation: ink-draw linear both;

@@ -83,8 +83,7 @@ test("labels project destinations honestly", async ({ page }) => {
 });
 
 test("makes toolkit names readable without hover or keyboard stops", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/?motion=reduce");
   const toolkit = page.locator("#toolkit");
   const names = [
     "Python", "JavaScript", "TypeScript", "Java", "C++",
@@ -166,7 +165,7 @@ test("moves keyboard focus into the selected section", async ({ page }) => {
   await expect.poll(() => page.locator("#contact").evaluate((section) => section.contains(document.activeElement))).toBe(true);
 });
 
-test("responds to a live system motion preference without losing the story", async ({ page }) => {
+test("keeps full motion when the system motion preference changes", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
@@ -177,14 +176,8 @@ test("responds to a live system motion preference without losing the story", asy
   const chapterHeadings = await headings.allTextContents();
   expect(chapterHeadings).toHaveLength(4);
 
+  // The owner chose full motion for everyone: the OS setting does not switch the story off.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(experience).toHaveAttribute("data-reduced-motion", "true");
-  await expect(experience).toHaveAttribute("data-layout", "natural");
-  await expect(experience.locator(".pin-spacer")).toHaveCount(0);
-  await expect(page.locator("html")).not.toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
-  await expect(headings).toHaveText(chapterHeadings);
-
-  await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(experience).toHaveAttribute("data-reduced-motion", "false");
   await expect(experience).toHaveAttribute("data-layout", "pinned");
   await expect(experience.locator(".pin-spacer")).toHaveCount(1);

@@ -40,7 +40,7 @@
   transform: none;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) {
   .notebook-rail .tab:hover img {
     transform: translateY(-1px) rotate(-6deg);
   }
@@ -81,7 +81,8 @@
   .notebook-rail .tab span { max-width: 100%; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
   .notebook-rail .tab,
   .notebook-rail .tab:is(:hover, .active) {
     transform: none;

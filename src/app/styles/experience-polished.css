@@ -387,6 +387,7 @@
 #experience a.experience-route-station:hover { border-color: var(--red-ink, #b0352b); box-shadow: 0 0 0 3px rgb(176 53 43 / 16%); }
 #experience a.experience-route-station:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 4px; }
 #experience .experience-story-chapter { scroll-margin-top: 88px; }
-@media (prefers-reduced-motion: reduce) {
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
   #experience a.experience-route-station { transition: none; }
 }

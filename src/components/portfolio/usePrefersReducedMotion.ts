@@ -3,22 +3,16 @@
 import { useSyncExternalStore } from "react";
 import { getMotionPreference, subscribeMotionPreference, type MotionPreference } from "./motionPreference";
 
-const query = "(prefers-reduced-motion: reduce)";
-
 function subscribe(onChange: () => void) {
-  const preference = window.matchMedia(query);
-  preference.addEventListener("change", onChange);
-  const unsubscribe = subscribeMotionPreference(onChange);
-  return () => {
-    preference.removeEventListener("change", onChange);
-    unsubscribe();
-  };
+  return subscribeMotionPreference(onChange);
 }
 
-/** True when motion should be reduced: the site toggle wins, otherwise the OS setting. */
+/**
+ * True only when the site is pinned to reduced motion (`?motion=reduce`). The owner chose full
+ * motion for every visitor, so the OS reduce-motion setting is deliberately not consulted.
+ */
 export function shouldReduceMotion() {
-  const choice = getMotionPreference();
-  return choice === "reduce" || (choice === "system" && window.matchMedia(query).matches);
+  return getMotionPreference() === "reduce";
 }
 
 export function usePrefersReducedMotion() {

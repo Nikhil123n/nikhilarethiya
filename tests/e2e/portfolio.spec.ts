@@ -360,7 +360,7 @@ test("uses color-coded pushpins on the intended paper surfaces", async ({ page }
 });
 
 test.describe("Living Systems Road", () => {
-  test("follows the OS motion setting, with no on-page switch", async ({ page }) => {
+  test("plays full motion even when the OS asks for reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/#experience");
@@ -368,9 +368,10 @@ test.describe("Living Systems Road", () => {
     const experience = await waitForExperienceHydration(page, "system");
 
     await expect(page.locator(".motion-toggle")).toHaveCount(0);
-    await expect(experience).toHaveAttribute("data-reduced-motion", "true");
-    await expect(experience).toHaveAttribute("data-layout", "natural");
-    await expect(experience.locator(".pin-spacer")).toHaveCount(0);
+    await expect(experience).toHaveAttribute("data-reduced-motion", "false");
+    await expect(experience).toHaveAttribute("data-layout", "pinned");
+    await expect(experience.locator(".pin-spacer")).toHaveCount(1);
+    await expect(page.locator("html")).toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
   });
 
   test("inherits the shared paper surface without an extra section background", async ({ page }) => {
@@ -788,8 +789,8 @@ test.describe("Living Systems Road", () => {
   test("reduced motion shows the chronological story without pinning", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/?motion=system#experience");
-    const experience = await waitForExperienceHydration(page, "system");
+    await page.goto("/?motion=reduce#experience");
+    const experience = await waitForExperienceHydration(page, "reduce");
 
     await expect(experience).toHaveAttribute("data-reduced-motion", "true");
     await expect(experience).toHaveAttribute("data-layout", "natural");

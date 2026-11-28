@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * Site-wide motion mode. `system` follows the visitor's OS reduce-motion setting; there is no
- * on-page switch. A `?motion=full|reduce` URL value pins a mode for links and tests. The mode is
- * mirrored to `<html data-motion>` for CSS.
+ * Site-wide motion mode: full motion for every visitor (`system`), whatever the OS reduce-motion
+ * setting says; the owner chose this. A `?motion=reduce` URL value pins the calm version for links
+ * and tests. The mode is mirrored to `<html data-motion>` for CSS.
  */
 export type MotionPreference = "system" | "full" | "reduce";
 
