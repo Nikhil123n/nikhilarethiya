@@ -13,8 +13,7 @@ async function configuredEmailLink(page: Page) {
 }
 
 test("reduced motion shows final statistics before entry and after revisiting", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/?motion=reduce");
   await expect.poll(() => statValues(page)).toEqual(finalStats);
   await expect(page.locator("#about")).toHaveAttribute("data-count-state", "complete");
   const accessibleStats = await page.locator("#about .stats-grid").ariaSnapshot();
@@ -70,8 +69,7 @@ test("mobile statistics start their only count when the cards enter view", async
 });
 
 test("tool popovers open with the keyboard and link to an actual project", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/?motion=reduce");
   const toolkit = page.locator("#toolkit");
   await toolkit.getByRole("button", { name: /Python/ }).focus();
   await page.keyboard.press("Enter");
@@ -167,11 +165,11 @@ test("clipboard refusal offers a visible manual fallback", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Copy email address", exact: true })).toBeEnabled();
 });
 
-for (const motion of ["no-preference", "reduce"] as const) {
+for (const motion of ["full", "reduce"] as const) {
   test(`Write me a note turns the letter over to a form and back (motion ${motion})`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: motion });
-    await page.goto("/", { waitUntil: "networkidle" });
+    await page.goto(`/?motion=${motion}`, { waitUntil: "networkidle" });
     const card = page.locator(".note-flip");
+    test.skip(await card.count() === 0, "The note card is only available when PUBLIC_CONTACT_EMAIL is configured.");
     await card.scrollIntoViewIfNeeded();
     await page.getByRole("link", { name: /Write me a note/ }).click();
     await expect(card).toHaveAttribute("data-flipped", "true");
@@ -192,6 +190,8 @@ test("without JavaScript, Write me a note stays an email link", async ({ browser
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.getByRole("link", { name: /Write me a note/ })).toHaveAttribute("href", /^mailto:/);
+  const write = page.getByRole("link", { name: /Write me a note/ });
+  test.skip(await write.count() === 0, "The note card is only available when PUBLIC_CONTACT_EMAIL is configured.");
+  await expect(write).toHaveAttribute("href", /^mailto:/);
   await context.close();
 });
