@@ -88,7 +88,7 @@ Copy `.env.example` to `.env.local` for local overrides, or set the same variabl
 
 - `PUBLIC_SITE_DISPLAY_NAME`, `PUBLIC_SITE_TITLE`, and `PUBLIC_SITE_DESCRIPTION` control identity and metadata.
 - `PUBLIC_GITHUB_URL`, `PUBLIC_LINKEDIN_URL`, `PUBLIC_CONTACT_EMAIL`, and `PUBLIC_CONTACT_PHONE` control public links and contact details.
-- `PUBLIC_CONTACT_FORM_ENDPOINT` enables the contact submit button. When blank, the button remains disabled.
+- `PUBLIC_CONTACT_FORM_ENDPOINT` renders a contact form when it contains an absolute HTTP(S) URL. Without a web endpoint, the correspondence card links to `PUBLIC_CONTACT_EMAIL`, or GitHub when no email is configured.
 - `PUBLIC_CONTACT_FORM_METHOD` accepts `get` or `post`; every other value falls back to `post`.
 
 The contact form submits `name`, `email`, and `message` directly from the browser to the configured endpoint. That endpoint is responsible for server-side validation, spam protection, request handling, and applicable privacy controls. Every `PUBLIC_*` value is browser-visible and must not contain secrets.

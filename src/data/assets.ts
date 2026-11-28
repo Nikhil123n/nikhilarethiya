@@ -38,13 +38,4 @@ export const assets = {
   sprites: {
     toolkit: "/assets/artifacts/09-toolkit-strip-icons/toolkit-icons.svg",
   },
-  cards: {
-    certification: "/assets/artifacts/10-certifications-card/certifications-card-base.svg",
-    projectBlank: "/assets/artifacts/project-card/sketch-card-blank-composite.svg",
-    projectReference: "/assets/artifacts/project-card/reference-project-card.svg",
-    projectTagFrame: "/assets/artifacts/project-card/sketch-tech-tag-frame.png",
-    projectPaperclip: "/assets/artifacts/project-card/sketch-paperclip-pin.png",
-    projectTape: "/assets/artifacts/project-card/sketch-yellow-tape.png",
-    projectTitleRays: "/assets/artifacts/project-card/sketch-title-rays.png",
-  },
 } as const;

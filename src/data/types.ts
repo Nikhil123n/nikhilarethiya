@@ -16,11 +16,15 @@ export type SceneMeta = {
 export type Project = {
   id: string;
   title: string;
+  category: string;
   description: string;
+  /** Phrases of `description` drawn with a coloured pencil underline. */
   descriptionHighlights?: string[];
+  caseNote: { title: string; body: string };
   tags: string[];
-  sketch: "dashboard" | "medical" | "neural";
-  githubUrl: string;
+  sketch: "observability" | "case-graph" | "medical" | "recommendation" | "pipeline";
+  /** Omit when no public repository exists; the card then shows `ctaLabel` as plain text. */
+  githubUrl?: string;
   liveDemoUrl?: string;
   demoUrl?: string;
   ctaLabel: string;
@@ -42,6 +46,7 @@ export type EducationEntry = {
   school: string;
   date: string;
   degree: string;
+  gpa?: string;
   coursework?: string;
   icon: string;
 };
@@ -63,10 +68,11 @@ export type ExperienceEntry = {
   role: string;
   company: string;
   chapter: string;
+  /** What the chapter taught, shortened from its takeaway; shown in the progress strip. */
+  lesson: string;
   metric: ExperienceMetric;
   storyVisual: ExperienceStoryVisual;
   impact: string;
-  impactHighlight?: string;
   keyImpacts?: string[];
   tags: string[];
   takeaway: string;
@@ -82,4 +88,6 @@ export type SiteConfig = {
   contactPhone: string;
   contactFormEndpoint: string;
   contactFormMethod: "get" | "post";
+  /** Web3Forms access key (public by design); without it a note opens in the email app. */
+  contactFormKey: string;
 };

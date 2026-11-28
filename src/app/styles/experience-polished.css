@@ -1,0 +1,416 @@
+/* Professional Experience materials: the pencil underdrawing of the route, dated margin
+   notes, and paper chapter cards. Scoped by [data-layout], which the section always
+   carries, so these rules keep the specificity they were tuned with. */
+
+.scene.experience-journey-section[data-layout] {
+  --polished-sheet: #fcf6ea;
+  --polished-pencil: rgb(10 10 10 / 56%);
+  --polished-pencil-soft: rgb(10 10 10 / 22%);
+  --polished-hand-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --deckle: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat;
+  --tape: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / 100% 100% no-repeat;
+
+  /* Progress row: pencil ruling and hand-lettered steps instead of UI dots. */
+  & .experience-progress-item {
+    padding-top: 15px;
+    border-top: 0;
+    background: linear-gradient(178deg, transparent 0 38%, var(--polished-pencil-soft) 42% 62%, transparent 66%) 0 0 / 100% 4px no-repeat;
+    color: var(--ink-muted);
+    font-family: var(--font-hand);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+
+  & .experience-progress-item::before {
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
+    background: var(--paper-2);
+  }
+
+  & .experience-progress-item > span {
+    font-size: 16px;
+  }
+
+  & .experience-progress-item[data-active="true"] {
+    color: var(--ink);
+    background: linear-gradient(176deg, transparent 0 26%, var(--red-pencil) 32% 58%, transparent 64%) 0 0 / 100% 5px no-repeat;
+  }
+
+  & .experience-progress-item[data-active="true"]::before {
+    border-color: var(--red-pencil);
+    background: var(--red-pencil);
+    box-shadow: none;
+    transform: rotate(-10deg);
+  }
+
+  /* Road page: a deckled, taped sheet sized so the road fills it. */
+  & .experience-road-scene {
+    /* Road artwork width: fills the page height, or the width on narrow pages. */
+    --road-width: min(100cqw, 66.67cqh);
+    /* Stations and notes scale with the road; the pinned page reaches the 46px maximum. */
+    --station-size: clamp(34px, calc(var(--road-width) * 0.08), 46px);
+    container-type: size;
+    isolation: isolate;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Natural flow (screens under 640px tall, tablets): a taller page so the road reads larger. */
+  &:not([data-layout="pinned"]) .experience-road-scene {
+    height: clamp(330px, 56vw, 620px);
+  }
+
+  & .experience-road-scene::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: var(--paper-grain) center / 520px, var(--polished-sheet);
+    background-blend-mode: multiply;
+    -webkit-mask: var(--deckle);
+    mask: var(--deckle);
+    pointer-events: none;
+  }
+
+  & .experience-road-scene::after {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 18%;
+    z-index: 5;
+    width: 104px;
+    height: 28px;
+    background: var(--tape);
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+
+  & .experience-road-track {
+    top: 50%;
+    left: 50%;
+    width: var(--road-width);
+    height: auto;
+    aspect-ratio: 5 / 8;
+    transform: translate(-50%, -50%);
+  }
+
+  & .experience-road-artifact--ghost {
+    opacity: 0.2;
+  }
+
+  & .experience-route-caption {
+    top: 20px;
+    right: 24px;
+    left: auto;
+    color: var(--ink-muted);
+    font-family: var(--font-sketch-caps);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+
+  & .experience-route-invitation {
+    right: auto;
+    bottom: 18px;
+    left: 24px;
+  }
+
+  & .experience-route-station {
+    width: var(--station-size);
+    height: var(--station-size);
+    margin: calc(var(--station-size) / -2) 0 0 calc(var(--station-size) / -2);
+    box-shadow: var(--shadow-sm);
+  }
+
+  & .experience-route-station-number {
+    z-index: 1;
+  }
+
+  & .experience-route-station::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border: 2px solid var(--red-pencil);
+    border-radius: 46% 54% 42% 58% / 55% 44% 56% 45%;
+    opacity: 0;
+    transform: rotate(-14deg);
+    transition: opacity 180ms ease;
+    pointer-events: none;
+  }
+
+  &[data-active-chapter="nic"] .experience-route-station--nic::after,
+  &[data-active-chapter="sndl"] .experience-route-station--sndl::after,
+  &[data-active-chapter="un"] .experience-route-station--un::after,
+  &[data-active-chapter="hive"] .experience-route-station--hive::after {
+    opacity: 1;
+  }
+
+  /* Margin notes: the real chapter name and dates beside each stop. */
+  & .experience-route-station-note {
+    position: absolute;
+    top: calc(50% + var(--note-dy, 0) * var(--road-width));
+    display: grid;
+    gap: 1px;
+    width: max-content;
+    max-width: 150px;
+    color: var(--ink-muted);
+    font-family: var(--font-hand);
+    font-size: clamp(11px, calc(var(--road-width) * 0.025), 14px);
+    line-height: 1.15;
+    text-align: left;
+    transform: translateY(-50%) rotate(-1.5deg);
+    pointer-events: none;
+  }
+
+  & .experience-route-station-note > span {
+    color: var(--ink);
+    font-family: var(--font-sketch-caps);
+    font-size: clamp(13px, calc(var(--road-width) * 0.03), 17px);
+  }
+
+  /* Never closer than the station and its number badge. */
+  & .experience-route-station-note[data-side="right"] {
+    left: max(calc(50% + var(--note-dx, 0) * var(--road-width)), calc(100% + 14px));
+  }
+
+  & .experience-route-station-note[data-side="left"] {
+    right: max(calc(50% + var(--note-dx, 0) * var(--road-width)), calc(100% + 8px));
+    text-align: right;
+  }
+
+  &[data-active-chapter="nic"] .experience-route-station--nic .experience-route-station-note > span,
+  &[data-active-chapter="sndl"] .experience-route-station--sndl .experience-route-station-note > span,
+  &[data-active-chapter="un"] .experience-route-station--un .experience-route-station-note > span,
+  &[data-active-chapter="hive"] .experience-route-station--hive .experience-route-station-note > span {
+    color: var(--red-ink);
+  }
+
+  /* Story cards: deckled paper sheets with tape, not rounded white UI cards. */
+  & .experience-stop-callout.experience-story-card {
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: var(--paper-lift);
+  }
+
+  & .experience-stop-callout.experience-story-card::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: 0;
+    background: var(--paper-grain) center / 480px, var(--polished-sheet);
+    background-blend-mode: multiply;
+    mix-blend-mode: normal;
+    opacity: 1;
+    -webkit-mask: var(--deckle);
+    mask: var(--deckle);
+    pointer-events: none;
+  }
+
+  & .experience-stop-callout.experience-story-card::before {
+    top: -13px;
+    left: 30px;
+    z-index: 2;
+    width: 94px;
+    height: 27px;
+    background: var(--tape);
+    clip-path: none;
+    box-shadow: none;
+    transform: rotate(-3deg);
+  }
+
+  & .experience-story-card .experience-date {
+    font-family: var(--font-hand);
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  & .experience-story-metric {
+    border-top: 1.5px dashed var(--polished-pencil-soft);
+    border-bottom: 1.5px dashed var(--polished-pencil-soft);
+  }
+
+  & .experience-story-metric span {
+    color: var(--ink-soft);
+    font-family: var(--font-hand);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  /* Pencil-outlined tags in hand lettering. */
+  & .experience-tag {
+    min-height: 0;
+    padding: 3px 10px 4px;
+    border: 1.5px solid var(--polished-pencil);
+    border-radius: var(--polished-hand-radius);
+    background: none;
+    box-shadow: none;
+    color: var(--ink);
+    font-family: var(--font-hand);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+
+  & .experience-tag:nth-child(even) {
+    transform: rotate(0.8deg);
+  }
+
+  & .experience-tag:nth-child(odd) {
+    transform: rotate(-0.6deg);
+  }
+
+  /* The takeaway reads as a blue-pencil field note in the margin. */
+  & .experience-takeaway {
+    padding: 10px 0 0;
+    border-top: 1.5px dashed rgb(53 101 164 / 42%);
+    border-left: 0;
+    background: none;
+    color: var(--blue-ink);
+    font-family: var(--font-hand);
+    font-size: 17px;
+  }
+
+  & .experience-takeaway::before {
+    color: var(--blue-ink);
+    font-family: var(--font-sketch-caps);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+
+  /* Synthesis: a taped yellow note on deckled paper. */
+  & .experience-synthesis {
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: var(--shadow);
+  }
+
+  & .experience-synthesis::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: var(--paper-grain) center / 440px, #f3dfa0;
+    background-blend-mode: multiply;
+    -webkit-mask: var(--deckle);
+    mask: var(--deckle);
+    pointer-events: none;
+  }
+
+  & .experience-synthesis::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    right: 22%;
+    width: 98px;
+    height: 28px;
+    background: var(--tape);
+    transform: rotate(4deg);
+  }
+}
+
+@media (min-width: 1200px) and (min-height: 640px) {
+  .scene.experience-journey-section[data-layout][data-layout="pinned"] {
+    & .experience-tag {
+      padding: 2px 9px 3px;
+      font-size: 14px;
+    }
+
+    & .experience-takeaway {
+      padding: 8px 0 0;
+      font-size: 16px;
+    }
+  }
+}
+
+@media (max-width: 719px) {
+  .scene.experience-journey-section[data-layout] {
+
+    & .experience-road-scene {
+      --station-size: 36px;
+    }
+
+    /* The cards below carry the same facts; the narrow page keeps only the route. */
+    & .experience-route-station-note,
+    & .experience-route-caption {
+      display: none;
+    }
+  }
+}
+
+
+/* National Informatics Centre uses the same card as the other chapters; its key impacts sit
+   in the hero's yellow checklist note (ChecklistNote), in the diagram's place in the card head. */
+#experience .experience-story-card-head:has(.experience-key-impact) { grid-template-columns: minmax(0, 1fr) minmax(150px, 44%); }
+#experience .experience-key-impact { margin: 8px 6px 0 0; }
+#experience .experience-key-impact .certifications-card.plan-note { padding: 30px 12px 13px; }
+#experience .experience-key-impact .plan-note .plan-note__title { margin-bottom: 8px; font-size: 20px; }
+#experience .experience-key-impact .plan-note .plan-note__list { gap: 5px; }
+#experience .experience-key-impact .plan-note .certification-copy { font-size: 15px; }
+#experience .experience-key-impact > .plan-note__pin { --pushpin-width: 32px; --pushpin-height: 45px; }
+/* The pinned story shows one card under the heading; a smaller note keeps it as short as the others. */
+#experience[data-layout="pinned"] .experience-story-card-head:has(.experience-key-impact) { grid-template-columns: minmax(0, 1fr) 182px; gap: 10px; }
+#experience[data-layout="pinned"] .experience-key-impact { margin: 0 -4px 0 0; }
+#experience[data-layout="pinned"] .experience-key-impact .certifications-card.plan-note { padding: 22px 9px 9px; }
+#experience[data-layout="pinned"] .experience-key-impact .plan-note .plan-note__title { margin-bottom: 5px; font-size: 17px; }
+#experience[data-layout="pinned"] .experience-key-impact .plan-note .plan-note__list { gap: 2px; }
+#experience[data-layout="pinned"] .experience-key-impact .plan-note .certification-copy { font-size: 13px; white-space: nowrap; }
+
+/* Road stops name the company and dates; the progress strip names what each chapter taught.
+   Company names are long, so the note widens to keep each on one line. */
+#experience .experience-route-station-note { max-width: 270px; font-size: clamp(14px, calc(var(--road-width) * 0.03), 17px); }
+#experience .experience-route-station-note > span { font-size: clamp(17px, calc(var(--road-width) * 0.036), 21px); }
+/* On the wider static road the larger notes grazed the road edge and the 01 badge. */
+#experience[data-layout="natural"] .experience-route-station--sndl .experience-route-station-note { margin-left: 34px; }
+#experience[data-layout="natural"] .experience-route-station--nic .experience-route-station-note { margin-left: 10px; }
+
+/* Each stop is a link to its chapter: a pointer, a red pencil ring on hover, and a focus ring. */
+#experience a.experience-route-station { pointer-events: auto; color: inherit; text-decoration: none; cursor: pointer; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+#experience a.experience-route-station:hover { border-color: var(--red-ink, #b0352b); box-shadow: 0 0 0 3px rgb(176 53 43 / 16%); }
+#experience a.experience-route-station:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 4px; }
+#experience .experience-story-chapter { scroll-margin-top: 88px; }
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
+  #experience a.experience-route-station { transition: none; }
+}
+
+/* Pinned story on shorter laptop screens (640-859px tall): the layout was drawn for an 860px
+   stage, so it is scaled down in steps to fit one screen instead of falling back to the
+   unpinned page. Scale = (screen height - stage padding) / 736px at each step's shortest height. */
+@media (min-width: 1200px) and (min-height: 640px) and (max-height: 859px) {
+  #experience[data-layout="pinned"] .experience-story-layout {
+    --story-fit: 0.91;
+    flex: none; /* the stage is a flex row: without this the wider box shrinks back */
+    width: calc(min(100%, 1180px) / var(--story-fit));
+    height: calc(100% / var(--story-fit));
+    transform: scale(var(--story-fit));
+    transform-origin: top left;
+  }
+}
+@media (min-width: 1200px) and (min-height: 640px) and (max-height: 799px) {
+  #experience[data-layout="pinned"] .experience-story-layout { --story-fit: 0.83; }
+}
+@media (min-width: 1200px) and (min-height: 640px) and (max-height: 739px) {
+  #experience[data-layout="pinned"] .experience-story-layout { --story-fit: 0.76; }
+}
+@media (min-width: 1200px) and (min-height: 640px) and (max-height: 689px) {
+  #experience[data-layout="pinned"] .experience-story-layout { --story-fit: 0.7; }
+}

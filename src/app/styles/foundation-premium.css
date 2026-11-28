@@ -1,0 +1,278 @@
+.skip-link {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 100;
+  padding: 12px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: var(--yellow-note);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 3px 4px 0 rgb(42 32 20 / 20%);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#content {
+  scroll-margin-top: 72px;
+}
+
+#content:focus-visible,
+.scene:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -6px;
+}
+
+.scene-progress { height: 6px; background: none; }
+
+/* Reading progress is a red-pencil line drawn across the top of the page. */
+.scene-progress-fill {
+  width: 100%;
+  background: var(--red-pencil);
+  opacity: 0.82;
+  -webkit-mask: url("/assets/materials/pencil-stroke.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/materials/pencil-stroke.svg") 0 0 / 100% 100% no-repeat;
+}
+
+.paper-card {
+  position: relative;
+  min-width: 0;
+  perspective: 1100px;
+}
+
+.paper-card__surface {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.paper-card__shadow {
+  position: absolute;
+  inset: 8px 9px 3px;
+  z-index: 0;
+  border-radius: 3px;
+  box-shadow: 3px 12px 18px -5px #49351c38, 1px 4px 6px #49351c1a;
+  pointer-events: none;
+}
+
+.sketch-button.btn {
+  isolation: isolate;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  transition: color 140ms ease;
+}
+
+.sketch-button.btn::before {
+  display: none;
+}
+
+.sketch-button > .sketch-button__surface,
+.sketch-button > .sketch-button__content {
+  width: auto;
+  height: auto;
+  border: 0;
+}
+
+.sketch-button > .sketch-button__surface {
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border: 1px solid #79684c85;
+  border-radius: 2px 4px 3px 2px;
+  background: var(--paper-grain) center / 320px, #fff8e9;
+  box-shadow: 0 1px 1px #49351c30, 2px 4px 5px #49351c24, 4px 9px 14px -7px #49351c40;
+}
+
+.sketch-button > .sketch-button__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sketch-button.btn-primary > .sketch-button__surface {
+  border-color: #a32b24;
+  background: linear-gradient(#ffffff0d, #6a130a12), var(--paper-grain) center / 320px, var(--red-pencil);
+  background-blend-mode: normal, multiply, normal;
+  box-shadow: inset 0 1px 0 #fff4, 0 1px 1px #5c1d173d, 2px 4px 5px #49351c2b, 4px 9px 14px -7px #49351c40;
+}
+
+.sketch-button.btn-primary > .sketch-button__surface::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed #fff6;
+  border-radius: 1px;
+}
+
+.sketch-button.btn-line > .sketch-button__surface {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+.sketch-button.btn-line .sketch-button__content::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 2px;
+  background: var(--red-pencil);
+  transform: scaleX(0.24);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.sketch-button:focus-visible {
+  outline: 3px solid var(--blue-ink);
+  outline-offset: 6px;
+}
+
+.sketch-button:focus-visible .sketch-button__content::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sketch-button.btn-line:hover .sketch-button__content::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (forced-colors: active) {
+  .sketch-button > .sketch-button__surface { border-color: ButtonText; }
+  .sketch-button:focus-visible { outline-color: Highlight; }
+}
+
+.notebook-rail {
+  background-image: url("/assets/artifacts/08-textures-background/svg/paper-texture.svg");
+  background-size: 280px;
+  box-shadow: 1px 0 0 rgb(255 255 255 / 75%), 4px 0 7px rgb(56 36 18 / 7%), 14px 0 24px rgb(56 36 18 / 5%);
+}
+
+.tab {
+  box-shadow: 1px 1px 0 rgb(255 255 255 / 30%) inset, 1px 2px 2px rgb(39 29 17 / 25%), 4px 6px 7px rgb(39 29 17 / 12%);
+  background-image: url("/assets/artifacts/08-textures-background/svg/paper-texture.svg");
+  background-size: 200px;
+  background-blend-mode: multiply;
+}
+
+.tab.active,
+.tab:hover {
+  box-shadow: 1px 1px 0 rgb(255 255 255 / 30%) inset, 2px 3px 2px rgb(39 29 17 / 20%), 6px 9px 10px rgb(39 29 17 / 14%);
+}
+
+.tab[aria-current="location"] span {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.reactive-avatar {
+  display: none;
+  right: auto;
+  left: 12px;
+  bottom: 28px;
+  z-index: 55;
+  width: 102px;
+  padding: 12px 7px 10px;
+  border: 1px solid rgb(87 64 38 / 25%);
+  border-radius: 1px 3px 2px 1px;
+  background: url("/assets/artifacts/08-textures-background/svg/paper-texture.svg") center / 260px, #fff9ef;
+  box-shadow: 0 1px 1px rgb(44 29 13 / 22%), 2px 4px 5px rgb(44 29 13 / 14%), 5px 10px 16px rgb(44 29 13 / 10%);
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+.reactive-avatar__sheet > img {
+  height: 82px;
+  filter: drop-shadow(1px 2px 1px rgb(52 36 18 / 12%));
+}
+
+.reactive-avatar p {
+  margin-top: 5px;
+  color: #315b94;
+  font-size: 0.875rem;
+  line-height: 1.1;
+  text-wrap: pretty;
+}
+
+@media (min-width: 1101px) and (min-height: 820px) {
+  .reactive-avatar {
+    display: block;
+  }
+
+  .scroll-note {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .notebook-rail {
+    height: calc(72px + env(safe-area-inset-bottom));
+    padding: 0 0 env(safe-area-inset-bottom);
+  }
+
+  .tab-nav {
+    margin: 0;
+    scroll-padding-inline: 12px;
+    scrollbar-width: none;
+  }
+
+  .tab-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+}
+
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
+  .tab {
+    transition: none;
+  }
+
+  .tab.active,
+  .tab:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .skip-link,
+  .tab,
+  .notebook-rail {
+    border-color: CanvasText;
+  }
+
+  #content:focus-visible,
+  .scene:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Scene sheets: the paper lives on each sheet so a finished scene can tear off the pin. */
+.reactive-avatar { padding: 0; border: 0; background: none; box-shadow: none; }
+.reactive-avatar__sheet {
+  padding: 12px 7px 10px;
+  border: 1px solid rgb(87 64 38 / 25%);
+  border-radius: 1px 3px 2px 1px;
+  background: url("/assets/artifacts/08-textures-background/svg/paper-texture.svg") center / 260px, #fff9ef;
+  box-shadow: 0 1px 1px rgb(44 29 13 / 22%), 2px 4px 5px rgb(44 29 13 / 14%), 5px 10px 16px rgb(44 29 13 / 10%);
+}
+.reactive-avatar > .reactive-avatar__pin { z-index: 3; }

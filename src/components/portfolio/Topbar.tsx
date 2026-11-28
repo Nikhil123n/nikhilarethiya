@@ -6,20 +6,18 @@ type TopbarProps = {
 };
 
 export function Topbar({ site }: TopbarProps) {
-  const emailHref = site.contactEmail ? `mailto:${site.contactEmail}` : "#contact";
-
   return (
     <header className="topbar">
       <div className="top-socials" aria-label="Contact and social links">
-        <a href={site.githubUrl || "#contact"} target="_blank" rel="noreferrer" aria-label="GitHub">
+        {site.githubUrl ? <a href={site.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub">
           <GitHubMark />
-        </a>
-        <a href={site.linkedinUrl || "#contact"} target={site.linkedinUrl ? "_blank" : undefined} rel={site.linkedinUrl ? "noreferrer" : undefined} aria-label="LinkedIn">
+        </a> : null}
+        {site.linkedinUrl ? <a href={site.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn">
           <LinkedInMark />
-        </a>
-        <a href={emailHref} aria-label="Email">
+        </a> : null}
+        {site.contactEmail ? <a href={`mailto:${site.contactEmail}`} aria-label="Email">
           <MailMark />
-        </a>
+        </a> : null}
       </div>
     </header>
   );

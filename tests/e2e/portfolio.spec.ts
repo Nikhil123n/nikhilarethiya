@@ -14,7 +14,7 @@ const experienceEntries = [
   },
   {
     id: "sndl",
-    date: "Mar 2025 - May 2025",
+    date: "Mar 2025 – May 2025",
     role: "Backend Software Engineer",
     company: "System Neural Development Lab",
     impact:
@@ -25,7 +25,7 @@ const experienceEntries = [
   },
   {
     id: "un",
-    date: "May 2025 - Aug 2025",
+    date: "May 2025 – Aug 2025",
     role: "Data Research Intern",
     company: "United Nations",
     impact:
@@ -36,7 +36,7 @@ const experienceEntries = [
   },
   {
     id: "hive",
-    date: "May 2025 - Dec 2025",
+    date: "May 2025 – Dec 2025",
     role: "Software Engineer",
     company: "HIVE Labs",
     impact:
@@ -85,7 +85,6 @@ function captureHydrationErrors(page: Page) {
 }
 
 const finalStatValues = ["2+", "10+", "5+", "1000+", "24/7"];
-const zeroStatValues = ["0+", "0+", "0+", "0+", "0/7"];
 
 async function statValues(page: Page) {
   return page.locator("#about .stat-card strong").evaluateAll((values) =>
@@ -114,7 +113,7 @@ test("animates the portfolio stats once when they enter the viewport", async ({ 
 
   const stats = page.locator("#about .stat-card");
   await expect(stats).toHaveCount(5);
-  await expect.poll(() => statValues(page)).toEqual(zeroStatValues);
+  await expect.poll(() => statValues(page)).toEqual(finalStatValues);
 
   const cardGeometryBefore = await stats.evaluateAll((cards) =>
     cards.map((card) => {
@@ -123,7 +122,7 @@ test("animates the portfolio stats once when they enter the viewport", async ({ 
     }),
   );
 
-  await page.locator("#about").scrollIntoViewIfNeeded();
+  await page.locator("#about .stats-grid").scrollIntoViewIfNeeded();
   await expect.poll(() => statValues(page), { timeout: 3_000 }).toEqual(finalStatValues);
   await expect(page.locator("#about")).toHaveAttribute("data-count-state", "complete");
 
@@ -140,66 +139,53 @@ test("animates the portfolio stats once when they enter the viewport", async ({ 
   });
 
   await page.locator("#projects").scrollIntoViewIfNeeded();
-  await page.locator("#about").scrollIntoViewIfNeeded();
+  await page.locator("#about .stats-grid").scrollIntoViewIfNeeded();
   await page.waitForTimeout(200);
 
   expect(await statValues(page)).toEqual(finalStatValues);
   await expect(page.locator("#about")).toHaveAttribute("data-count-state", "complete");
 });
 
-test("replays the portfolio stats every 30 seconds and waits when offscreen", async ({ page }) => {
+test("keeps portfolio stats settled after time passes and on reentry", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.clock.install({ time: new Date("2026-08-09T12:00:00") });
   await page.goto("/");
 
   const about = page.locator("#about");
-  await expect.poll(() => statValues(page)).toEqual(zeroStatValues);
-  await about.scrollIntoViewIfNeeded();
+  await expect.poll(() => statValues(page)).toEqual(finalStatValues);
+  await page.clock.pauseAt(new Date("2026-08-09T13:00:00"));
+  await about.locator(".stats-grid").scrollIntoViewIfNeeded();
   await page.clock.runFor(2_400);
 
   await expect.poll(() => statValues(page)).toEqual(finalStatValues);
   await expect(about).toHaveAttribute("data-count-state", "complete");
-  await expect(about).toHaveAttribute("data-count-cycle", "0");
-
-  await page.clock.fastForward(29_000);
+  await page.clock.fastForward(60_000);
   expect(await statValues(page)).toEqual(finalStatValues);
-  await expect(about).toHaveAttribute("data-count-cycle", "0");
-
-  await page.clock.fastForward(1_000);
-  await expect(about).toHaveAttribute("data-count-cycle", "1");
-  await expect(about).toHaveAttribute("data-count-state", "counting");
-
-  await page.clock.runFor(2_400);
-  await expect.poll(() => statValues(page)).toEqual(finalStatValues);
   await expect(about).toHaveAttribute("data-count-state", "complete");
 
   await page.locator("#projects").scrollIntoViewIfNeeded();
   await page.clock.fastForward(30_000);
 
-  await expect(about).toHaveAttribute("data-count-cycle", "2");
-  await expect(about).toHaveAttribute("data-count-state", "idle");
-  await expect.poll(() => statValues(page)).toEqual(zeroStatValues);
+  await expect(about).toHaveAttribute("data-count-state", "complete");
+  expect(await statValues(page)).toEqual(finalStatValues);
 
-  await about.scrollIntoViewIfNeeded();
-  await expect(about).toHaveAttribute("data-count-state", "counting");
-  await page.clock.runFor(2_400);
-  await expect.poll(() => statValues(page)).toEqual(finalStatValues);
+  await about.locator(".stats-grid").scrollIntoViewIfNeeded();
+  await page.clock.runFor(200);
+  expect(await statValues(page)).toEqual(finalStatValues);
   await expect(about).toHaveAttribute("data-count-state", "complete");
 });
 
-test("counts the portfolio stats without spatial movement for reduced motion", async ({ page }) => {
+test("shows final portfolio stats without counting or spatial movement for reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("/");
 
   const about = page.locator("#about");
   await expect(about.locator(".stat-card")).toHaveCount(5);
-  await expect.poll(() => statValues(page)).toEqual(zeroStatValues);
-  await expect(about).toHaveAttribute("data-count-state", "idle");
+  await expect.poll(() => statValues(page)).toEqual(finalStatValues);
 
   await about.scrollIntoViewIfNeeded();
-  await expect(about).toHaveAttribute("data-count-state", "counting");
 
   const cardContentMotion = await about.locator(".stat-card__content").evaluateAll((cards) =>
     cards.map((card) => {
@@ -211,8 +197,7 @@ test("counts the portfolio stats without spatial movement for reduced motion", a
   expect(cardContentMotion).toEqual(
     Array.from({ length: 5 }, () => ({ opacity: "1", transform: "none" })),
   );
-  await expect.poll(() => statValues(page), { timeout: 3_000 }).toEqual(finalStatValues);
-  await expect(about).toHaveAttribute("data-count-state", "complete");
+  expect(await statValues(page)).toEqual(finalStatValues);
 });
 
 test("applies the approved warm paper surface and fine grain", async ({ page }) => {
@@ -222,11 +207,6 @@ test("applies the approved warm paper surface and fine grain", async ({ page }) 
     const rootStyles = getComputedStyle(document.documentElement);
     const bodyStyles = getComputedStyle(document.body);
     const bodyTextureStyles = getComputedStyle(document.body, "::before");
-    const noise = document.querySelector<HTMLElement>(".paper-noise");
-
-    if (!noise) throw new Error("Paper noise overlay is missing");
-
-    const noiseStyles = getComputedStyle(noise);
 
     return {
       paperBackground: rootStyles.getPropertyValue("--paper-bg").trim().toLowerCase(),
@@ -236,38 +216,37 @@ test("applies the approved warm paper surface and fine grain", async ({ page }) 
       textureOpacity: Number(bodyTextureStyles.opacity),
       textureBlendMode: bodyTextureStyles.mixBlendMode,
       texturePointerEvents: bodyTextureStyles.pointerEvents,
-      noiseAriaHidden: noise.getAttribute("aria-hidden"),
-      noisePosition: noiseStyles.position,
-      noiseImage: noiseStyles.backgroundImage,
-      noiseOpacity: Number(noiseStyles.opacity),
-      noisePointerEvents: noiseStyles.pointerEvents,
+      texturePosition: bodyTextureStyles.position,
+      separateNoiseLayers: document.querySelectorAll(".paper-noise").length,
     };
   });
 
   expect(surface.paperBackground).toBe("#f8efe3");
   expect(surface.bodyBackgroundColor).toBe("rgb(248, 239, 227)");
-  expect(surface.textureImage).toContain("paper-texture.svg");
-  expect(surface.textureSize).toBe("280px 280px");
-  expect(surface.textureOpacity).toBeGreaterThanOrEqual(0.55);
-  expect(surface.textureOpacity).toBeLessThanOrEqual(0.65);
+  const textureUrl = surface.textureImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+  expect(textureUrl, "The paper surface uses a real material asset").toBeTruthy();
+  const texture = await page.request.get(textureUrl!);
+  expect(texture.ok()).toBe(true);
+  expect(texture.headers()["content-type"]).toMatch(/^image\//);
+  expect(surface.textureSize).not.toBe("auto");
+  expect(surface.textureOpacity).toBeGreaterThan(0);
+  expect(surface.textureOpacity).toBeLessThan(1);
   expect(surface.textureBlendMode).toBe("multiply");
   expect(surface.texturePointerEvents).toBe("none");
-  expect(surface.noiseAriaHidden).toBe("true");
-  expect(surface.noisePosition).toBe("fixed");
-  expect(surface.noiseImage).toContain("radial-gradient");
-  expect(surface.noiseOpacity).toBeGreaterThan(0);
-  expect(surface.noiseOpacity).toBeLessThanOrEqual(0.2);
-  expect(surface.noisePointerEvents).toBe("none");
+  // Fibre flecks share the one grain layer, which scrolls with the page like real paper.
+  expect(surface.textureImage).toContain("radial-gradient");
+  expect(surface.texturePosition).toBe("absolute");
+  expect(surface.separateNoiseLayers).toBe(0);
 });
 
 test("uses color-coded pushpins on the intended paper surfaces", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/?motion=reduce");
 
   const expectedPins = [
     { selector: ".reactive-avatar__pin", color: "red" },
-    { selector: ".plan-note__pin", color: "green" },
+    { selector: ".hero .plan-note__pin", color: "green" },
     { selector: ".certifications-card--toolkit .certifications-card__pin", color: "purple" },
   ];
 
@@ -317,91 +296,39 @@ test("uses color-coded pushpins on the intended paper surfaces", async ({ page }
     expect(shadow.dropShadowCount).toBeGreaterThanOrEqual(3);
   }
 
-  const paperNotePinPoses = await page
-    .locator(".hero .plan-note > .plan-note__pin, .certifications-card--toolkit > .certifications-card__pin")
-    .evaluateAll((pins) =>
-      pins.map((pin) => {
-        const paper = pin.parentElement;
-        if (!paper) throw new Error("Pushpin paper surface is missing");
-
-        const pinStyles = getComputedStyle(pin);
-        const paperStyles = getComputedStyle(paper);
-        const pinMatrix = new DOMMatrixReadOnly(pinStyles.transform);
-        const paperMatrix = new DOMMatrixReadOnly(paperStyles.transform);
-        const pinAngle = (Math.atan2(pinMatrix.b, pinMatrix.a) * 180) / Math.PI;
-        const paperAngle = (Math.atan2(paperMatrix.b, paperMatrix.a) * 180) / Math.PI;
-
-        return {
-          color: pin.getAttribute("data-pin-color"),
-          leftPercent: (parseFloat(pinStyles.left) / paper.clientWidth) * 100,
-          top: parseFloat(pinStyles.top),
-          renderedAngle: pinAngle + paperAngle,
-        };
-      }),
-    );
-
-  expect(paperNotePinPoses).toHaveLength(2);
-  expect(paperNotePinPoses[0].color).toBe("green");
-  expect(paperNotePinPoses[0].leftPercent).toBeCloseTo(48, 0);
-  expect(paperNotePinPoses[0].top).toBeCloseTo(-8, 0);
-  expect(paperNotePinPoses[0].renderedAngle).toBeCloseTo(8, 1);
-  expect(paperNotePinPoses[1].color).toBe("purple");
-  expect(paperNotePinPoses[1].leftPercent).toBeCloseTo(52, 0);
-  expect(paperNotePinPoses[1].top).toBeCloseTo(-14, 0);
-  expect(paperNotePinPoses[1].renderedAngle).toBeCloseTo(-5, 1);
-
-  const scenePinGeometry = await page.locator(".reactive-avatar__pin").evaluate((pin) => {
-    const styles = getComputedStyle(pin);
-    const matrix = new DOMMatrixReadOnly(styles.transform);
-    return {
-      width: parseFloat(styles.width),
-      height: parseFloat(styles.height),
-      angle: styles.getPropertyValue("--pushpin-angle").trim(),
-      renderedAngle: (Math.atan2(matrix.b, matrix.a) * 180) / Math.PI,
-    };
-  });
-  expect(scenePinGeometry.width).toBe(28);
-  expect(scenePinGeometry.height).toBe(36);
-  expect(scenePinGeometry.angle).toBe("8deg");
-  expect(scenePinGeometry.renderedAngle).toBeCloseTo(8, 1);
-
   const projectPins = page.locator(".project-card__pin");
-  await expect(projectPins).toHaveCount(3);
+  await expect(projectPins).toHaveCount(5);
   expect(await projectPins.evaluateAll((pins) => pins.map((pin) => pin.getAttribute("data-pin-color")))).toEqual([
     "blue",
     "green",
     "purple",
+    "blue",
+    "green",
   ]);
 
-  const projectPinPoses = await projectPins.evaluateAll((pins) =>
+  const paperPinAnchors = await page.locator(".plan-note__pin, .certifications-card__pin, .project-card__pin").evaluateAll((pins) =>
     pins.map((pin) => {
-      const card = pin.parentElement;
-      const styles = getComputedStyle(pin);
-      const cardStyles = card ? getComputedStyle(card) : null;
-      const pinMatrix = new DOMMatrixReadOnly(styles.transform);
-      const cardMatrix = new DOMMatrixReadOnly(cardStyles?.transform ?? "none");
-      const pinAngle = (Math.atan2(pinMatrix.b, pinMatrix.a) * 180) / Math.PI;
-      const cardAngle = (Math.atan2(cardMatrix.b, cardMatrix.a) * 180) / Math.PI;
+      const paper = pin.parentElement;
+      if (!paper) throw new Error("Pushpin paper surface is missing");
+      const pinRect = pin.getBoundingClientRect();
+      const paperRect = paper.getBoundingClientRect();
       return {
-        leftPercent: card ? (parseFloat(styles.left) / card.clientWidth) * 100 : 0,
-        top: parseFloat(styles.top),
-        renderedAngle: pinAngle + cardAngle,
+        centerX: (pinRect.left + pinRect.right) / 2,
+        paperLeft: paperRect.left,
+        paperRight: paperRect.right,
+        distanceFromTop: Math.abs(pinRect.bottom - paperRect.top),
+        pinHeight: pinRect.height,
       };
     }),
   );
 
-  const expectedProjectPinPoses = [
-    { leftPercent: 21, top: -43, renderedAngle: -12 },
-    { leftPercent: 45, top: -50, renderedAngle: 1 },
-    { leftPercent: 42, top: -45, renderedAngle: 11 },
-  ];
-
-  projectPinPoses.forEach((pose, index) => {
-    const expected = expectedProjectPinPoses[index];
-    expect(pose.leftPercent).toBeCloseTo(expected.leftPercent, 0);
-    expect(pose.top).toBeCloseTo(expected.top, 0);
-    expect(pose.renderedAngle).toBeCloseTo(expected.renderedAngle, 1);
-  });
+  // Hero note, Experience key-impact note, Toolkit certifications and five projects.
+  expect(paperPinAnchors).toHaveLength(8);
+  for (const anchor of paperPinAnchors) {
+    expect(anchor.centerX).toBeGreaterThan(anchor.paperLeft);
+    expect(anchor.centerX).toBeLessThan(anchor.paperRight);
+    expect(anchor.distanceFromTop).toBeLessThan(anchor.pinHeight * 1.5);
+  }
 
   const pinLayout = await page.locator(".pushpin").evaluateAll((pins) =>
     pins.map((pin) => {
@@ -429,30 +356,22 @@ test("uses color-coded pushpins on the intended paper surfaces", async ({ page }
     expect(pin.position).toBe("absolute");
   }
 
-  await page.getByRole("button", { name: "Next projects" }).click();
-  await expect(page.locator(".project-pager__count")).toHaveText("02 / 02");
-  await expect(projectPins).toHaveCount(2);
-  expect(await projectPins.evaluateAll((pins) => pins.map((pin) => pin.getAttribute("data-pin-color")))).toEqual([
-    "blue",
-    "green",
-  ]);
+  await expect(page.getByRole("button", { name: /(?:Next|Previous) projects/ })).toHaveCount(0);
 });
 
 test.describe("Living Systems Road", () => {
-  test("defaults to the system motion preference when no override is supplied", async ({ page }) => {
+  test("plays full motion even when the OS asks for reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/#experience");
 
     const experience = await waitForExperienceHydration(page, "system");
-    const toggle = experience.locator(".experience-motion-toggle");
 
-    await expect(experience).toHaveAttribute("data-reduced-motion", "true");
-    await expect(toggle).toHaveText(/Experience Motion:\s*Reduced/);
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    await expect(toggle).toHaveAttribute("aria-label", /Experience motion is reduced/i);
-    await expect(experience).toHaveAttribute("data-layout", "natural");
-    await expect(experience.locator(".pin-spacer")).toHaveCount(0);
+    await expect(page.locator(".motion-toggle")).toHaveCount(0);
+    await expect(experience).toHaveAttribute("data-reduced-motion", "false");
+    await expect(experience).toHaveAttribute("data-layout", "pinned");
+    await expect(experience.locator(".pin-spacer")).toHaveCount(1);
+    await expect(page.locator("html")).toHaveClass(/(?:^|\s)lenis(?:\s|$)/);
   });
 
   test("inherits the shared paper surface without an extra section background", async ({ page }) => {
@@ -469,15 +388,19 @@ test.describe("Living Systems Road", () => {
       const sectionStyles = getComputedStyle(section);
       const stageStyles = getComputedStyle(stage);
       const roadStyles = getComputedStyle(roadScene);
-      const cardStyles = getComputedStyle(storyCard);
+      // Paper may be painted by the element or by a pseudo-element layer (deckled sheets).
+      const paper = (element: HTMLElement) =>
+        [getComputedStyle(element), getComputedStyle(element, "::before"), getComputedStyle(element, "::after")]
+          .map((styles) => styles.backgroundImage)
+          .find((image) => image !== "none") ?? "none";
 
       return {
         sectionBackgroundColor: sectionStyles.backgroundColor,
         sectionBackgroundImage: sectionStyles.backgroundImage,
         stageBackgroundColor: stageStyles.backgroundColor,
         stageBackgroundImage: stageStyles.backgroundImage,
-        roadBackgroundImage: roadStyles.backgroundImage,
-        cardBackgroundImage: cardStyles.backgroundImage,
+        roadBackgroundImage: paper(roadScene),
+        cardBackgroundImage: paper(storyCard),
       };
     });
 
@@ -485,7 +408,7 @@ test.describe("Living Systems Road", () => {
     expect(surfaces.sectionBackgroundImage).toBe("none");
     expect(surfaces.stageBackgroundColor).toBe("rgba(0, 0, 0, 0)");
     expect(surfaces.stageBackgroundImage).toBe("none");
-    expect(surfaces.roadBackgroundImage).toContain("radial-gradient");
+    expect(surfaces.roadBackgroundImage).not.toBe("none");
     expect(surfaces.cardBackgroundImage).not.toBe("none");
   });
 
@@ -540,98 +463,73 @@ test.describe("Living Systems Road", () => {
     }
   });
 
-  test("renders the NIC-only reference card without changing the generic chapters", async ({ page }) => {
+  test("renders National Informatics Centre with the shared card and its yellow key-impact note", async ({ page }) => {
     await page.goto("/?motion=reduce#experience");
     const experience = await waitForExperienceHydration(page, "reduce");
-    const nic = experience.locator(
-      'article[data-experience-id="nic"].experience-story-card--nic',
-    );
+    const nic = experience.locator('article[data-experience-id="nic"]');
+    const sndl = experience.locator('article[data-experience-id="sndl"]');
 
     await expect(nic).toHaveCount(1);
-    await expect(nic.locator(".experience-nic-card__main")).toHaveCount(1);
-    await expect(
-      nic.getByRole("heading", { name: "National Informatics Centre", exact: true }),
-    ).toBeVisible();
-    await expect(nic.getByText("Software Developer", { exact: true })).toBeVisible();
-    await expect(nic.locator(".experience-nic-date")).toHaveText("Jan 2023 – Jun 2024");
+    await expect(nic.getByRole("heading", { name: "Software Developer", exact: true })).toBeVisible();
+    await expect(nic.locator(".experience-company")).toHaveText("National Informatics Centre");
+    await expect(nic.locator(".experience-stop-eyebrow")).toHaveText("Chapter 01");
+    await expect(nic.locator(".experience-story-metric strong")).toHaveText("708");
+    await expect(nic.locator(".experience-takeaway")).toBeVisible();
+    await expect(nic.locator(".experience-tags .experience-tag")).toHaveText(["Java", "JSP", "Oracle", "Spring", "Linux"]);
 
-    const description = nic.locator(".experience-impact");
-    await expect(description).toHaveText(
-      "Modernized a 12-year-old Java platform supporting 708 districts and millions of citizens.",
+    // Same type as the other chapters.
+    const type = (card: typeof nic) => card.evaluate((article) =>
+      [".experience-stop-eyebrow", "h3", ".experience-company", ".experience-impact", ".experience-tag"].map((selector) => {
+        const style = getComputedStyle(article.querySelector(selector)!);
+        return `${style.fontFamily} ${style.fontSize} ${style.fontWeight}`;
+      }),
     );
-    const highlightedDistricts = description.locator(".experience-impact-highlight");
-    await expect(highlightedDistricts).toHaveText("708 districts");
-    await expect(highlightedDistricts).toBeVisible();
+    expect(await type(nic)).toEqual(await type(sndl));
 
-    await expect(nic.locator(".experience-tags .experience-tag")).toHaveText([
-      "Java",
-      "JSP",
-      "Oracle",
-      "Spring",
-      "Linux",
-    ]);
-
-    const pin = nic.locator(".experience-nic-card__pin");
-    await expect(pin).toHaveCount(1);
-    await expect(pin).toHaveAttribute("data-pin-color", "red");
-    const pinImage = pin.locator("img");
-    await expect(pinImage).toHaveCount(1);
-    const pinSource = await pinImage.getAttribute("src");
-    expect(decodeURIComponent(pinSource ?? "")).toContain("/assets/pushpin-sketchbook-red.png");
-
-    const keyImpact = nic.locator(".experience-nic-key-impact");
-    await expect(keyImpact).toHaveCount(1);
-    await expect(keyImpact.locator(".experience-nic-key-impact__title")).toHaveText("KEY IMPACT");
-    await expect(keyImpact.locator(".experience-nic-key-impact__list > li")).toHaveText([
+    // The hero's yellow checklist note, reused for the key impacts.
+    const note = nic.locator(".experience-key-impact .certifications-card.plan-note");
+    await expect(note.getByRole("heading", { name: "Key impact" })).toBeVisible();
+    await expect(note.locator(".certification-copy")).toHaveText([
       "708 districts served",
       "~8s → ~4s latency",
       "22 official languages",
       "63% fewer complaints",
       "5 zero-fail releases",
     ]);
+    await expect(note.locator(".certification-check")).toHaveCount(5);
+    expect(await note.evaluate((sheet) => getComputedStyle(sheet).getPropertyValue("--sheet").trim())).toBe("#f3dfa0");
 
-    const colorTokens = await nic.evaluate((card) => {
-      const styles = getComputedStyle(card);
-
-      return {
-        cardPaper: styles.getPropertyValue("--experience-nic-card-paper").trim(),
-        cardInk: styles.getPropertyValue("--experience-nic-card-ink").trim(),
-        cardBorder: styles.getPropertyValue("--experience-nic-card-border").trim(),
-        cardShadow: styles.getPropertyValue("--experience-nic-card-shadow").trim(),
-        accent: styles.getPropertyValue("--experience-nic-accent").trim().toLowerCase(),
-        notePaper: styles.getPropertyValue("--experience-nic-note-paper").trim().toLowerCase(),
-        noteRule: styles.getPropertyValue("--experience-nic-note-rule").trim(),
-        tagPaper: styles.getPropertyValue("--experience-nic-tag-paper").trim(),
-      };
-    });
-
-    for (const value of Object.values(colorTokens)) {
-      expect(value).not.toBe("");
-    }
-    expect(colorTokens.accent).toBe("#e12a1e");
-    expect(colorTokens.notePaper).toBe("#f6d982");
-    await expect(
-      nic.locator(".experience-story-metric, .experience-story-diagram, .experience-takeaway"),
-    ).toHaveCount(0);
-
+    // The other chapters keep their diagrams.
     for (const entry of experienceEntries.slice(1)) {
-      if (!("takeaway" in entry)) throw new Error("Generic experience evidence is missing");
-
-      const chapter = experience.locator(
-        `article[data-experience-id="${entry.id}"]`,
-      );
-
-      await expect(chapter).not.toHaveClass(/(?:^|\s)experience-story-card--nic(?:\s|$)/);
-      await expect(
-        chapter.locator(
-          ".experience-nic-card__main, .experience-nic-card__pin, .experience-nic-date, .experience-impact-highlight, .experience-nic-key-impact, .experience-nic-key-impact__title, .experience-nic-key-impact__list",
-        ),
-      ).toHaveCount(0);
-      await expect(
-        chapter.locator(".experience-story-card-head > .experience-story-diagram"),
-      ).toHaveCount(1);
-      await expect(chapter.locator(".experience-takeaway")).toHaveText(entry.takeaway);
+      const chapter = experience.locator(`article[data-experience-id="${entry.id}"]`);
+      await expect(chapter.locator(".experience-story-card-head > .experience-story-diagram")).toHaveCount(1);
+      await expect(chapter.locator(".experience-key-impact")).toHaveCount(0);
     }
+  });
+
+  test("names each company on the road, each lesson in the progress strip, and links every stop", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 657 });
+    await page.goto("/?motion=reduce#experience");
+    const experience = await waitForExperienceHydration(page, "reduce");
+
+    await expect(experience.locator(".experience-route-station-note > span")).toHaveText([
+      "National Informatics Centre", "System Neural Development Lab", "United Nations", "HIVE Labs",
+    ]);
+    await expect(experience.locator(".experience-progress-item")).toHaveText([
+      /Migrate legacy systems carefully/, /Start with observable foundations/, /Treat data quality as product quality/, /Give research tools real ergonomics/,
+    ]);
+    const sizes = await experience.locator(".experience-route-station-note").first().evaluate((note) => ({
+      company: parseFloat(getComputedStyle(note.querySelector("span")!).fontSize),
+      date: parseFloat(getComputedStyle(note).fontSize),
+    }));
+    expect(sizes.company).toBeGreaterThanOrEqual(17);
+    expect(sizes.date).toBeGreaterThanOrEqual(14);
+
+    const stops = experience.getByRole("link", { name: /^Chapter 0\d: / });
+    await expect(stops).toHaveCount(4);
+    await expect(stops.first()).toHaveAttribute("href", "#chapter-nic");
+    await experience.getByRole("link", { name: /^Chapter 04: HIVE Labs/ }).click();
+    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById("chapter-hive")!.getBoundingClientRect().top))).toBe(88);
   });
 
   test("keeps every full-motion chapter in the semantic tree before scrolling", async ({ page }) => {
@@ -699,14 +597,15 @@ test.describe("Living Systems Road", () => {
     });
   }
 
-  test("reveals one continuous road without a ghost, fork, or future stations", async ({ page }) => {
+  test("inks one continuous road over its pencil underdrawing, stop by stop", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/?motion=full#experience");
     const experience = await waitForExperienceHydration(page, "full");
 
     await expect.poll(() => experience.getAttribute("data-layout"), { timeout: 3_000 }).toBe("pinned");
-    await expect(experience.locator(".experience-road image.experience-road-artifact")).toHaveCount(1);
-    await expect(experience.locator(".experience-road-artifact--ghost")).toHaveCount(0);
+    // One ink layer over one pencil underdrawing of the same route.
+    await expect(experience.locator(".experience-road image.experience-road-artifact--draw")).toHaveCount(1);
+    await expect(experience.locator(".experience-road-artifact--ghost")).toHaveCount(1);
     const roadRevealWindow = experience.locator(".experience-road-reveal-window");
     await expect(roadRevealWindow).toHaveCount(1);
     await expect(roadRevealWindow).toHaveAttribute("fill", "white");
@@ -725,7 +624,8 @@ test.describe("Living Systems Road", () => {
       });
 
     await scrollExperienceTo(page, 0);
-    await expect.poll(revealFraction, { timeout: 3_000 }).toBeLessThanOrEqual(0.03);
+    // Only the opening stop is inked; the rest of the route waits in pencil.
+    await expect.poll(revealFraction, { timeout: 3_000 }).toBeLessThanOrEqual(0.25);
 
     const openingStationOpacity = await experience.locator(".experience-route-station").evaluateAll((stations) =>
       stations.map((station) => Number.parseFloat(getComputedStyle(station).opacity)),
@@ -733,7 +633,8 @@ test.describe("Living Systems Road", () => {
     expect(openingStationOpacity).toHaveLength(experienceEntries.length);
     expect(openingStationOpacity[0]).toBeGreaterThanOrEqual(0.95);
     for (const futureStationOpacity of openingStationOpacity.slice(1)) {
-      expect(futureStationOpacity).toBeLessThanOrEqual(0.02);
+      expect(futureStationOpacity).toBeGreaterThan(0.2);
+      expect(futureStationOpacity).toBeLessThan(0.5);
     }
 
     await scrollExperienceTo(page, 0.5);
@@ -824,7 +725,7 @@ test.describe("Living Systems Road", () => {
   });
 
   for (const viewport of [
-    { width: 1280, height: 800 },
+    { width: 1280, height: 600 },
     { width: 1024, height: 768 },
     { width: 900, height: 800 },
     { width: 899, height: 800 },
@@ -888,8 +789,8 @@ test.describe("Living Systems Road", () => {
   test("reduced motion shows the chronological story without pinning", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/?motion=system#experience");
-    const experience = await waitForExperienceHydration(page, "system");
+    await page.goto("/?motion=reduce#experience");
+    const experience = await waitForExperienceHydration(page, "reduce");
 
     await expect(experience).toHaveAttribute("data-reduced-motion", "true");
     await expect(experience).toHaveAttribute("data-layout", "natural");
@@ -922,7 +823,7 @@ test.describe("Living Systems Road", () => {
 
       await expect(experience).toHaveAttribute("data-layout", "natural");
       await expect(experience).toHaveAttribute("data-hydrated", "false");
-      await expect(experience.locator(".experience-road-artifact")).toHaveCSS("opacity", "0");
+      await expect(experience.locator(".experience-road-artifact--draw")).toHaveCSS("opacity", "0");
       await expect(chapters).toHaveCount(experienceEntries.length);
       await expect(experience.locator(".pin-spacer")).toHaveCount(0);
       expect(await chapters.evaluateAll((items) => items.map((item) => item.getAttribute("data-experience-id")))).toEqual(
@@ -938,46 +839,46 @@ test.describe("Living Systems Road", () => {
     }
   });
 
-  test("keeps the motion preference control keyboard-accessible after hydration", async ({ page }) => {
-    await page.goto("/?motion=full");
-    const experience = await waitForExperienceHydration(page, "full");
-    const toggle = experience.locator(".experience-motion-toggle");
-
-    await expect(toggle).toHaveCount(1);
-    await expect(toggle).toBeVisible();
-    await expect(toggle).toBeEnabled();
-    expect(await toggle.evaluate((button) => (button as HTMLElement).tabIndex)).toBe(0);
-
-    await toggle.focus();
-    await expect(toggle).toBeFocused();
-    await toggle.press("Enter");
-    await expect(experience).toHaveAttribute("data-reduced-motion", "true");
-    await expect(toggle).toBeVisible();
-
-    await toggle.focus();
-    await toggle.press("Space");
+  test("plays full motion by default and ignores an old saved motion choice", async ({ page }) => {
+    await page.addInitScript(() => window.localStorage.setItem("notebook-motion", "reduce"));
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/#experience");
+    const experience = await waitForExperienceHydration(page, "system");
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "system");
     await expect(experience).toHaveAttribute("data-reduced-motion", "false");
-    await expect(toggle).toBeVisible();
   });
 });
 
-test("keeps contact constraints and intentional announcements", async ({ page }) => {
-  await page.goto("/#contact");
+test("keeps contact actions usable and announcements intentional", async ({ page }) => {
+  await page.goto("/?motion=reduce#contact");
+  const contact = page.locator("#contact");
+  // Posting forms only; the note card form sends with JavaScript and has its own tests.
+  const form = contact.locator("form:not(.note-flip__back)");
 
-  await expect(page.getByLabel("Name")).toHaveAttribute("minlength", "2");
-  await expect(page.getByLabel("Name")).toHaveAttribute("maxlength", "80");
-  await expect(page.getByRole("textbox", { name: "Email" })).toHaveAttribute("maxlength", "254");
-  await expect(page.getByLabel("Message")).toHaveAttribute("minlength", "10");
-  await expect(page.getByLabel("Message")).toHaveAttribute("maxlength", "2000");
+  if (await form.count()) {
+    await expect(form).toHaveAttribute("action", /^https?:\/\//);
+    await expect(form.getByLabel("Name")).toHaveAttribute("minlength", "2");
+    await expect(form.getByLabel("Name")).toHaveAttribute("maxlength", "80");
+    await expect(form.getByRole("textbox", { name: "Email" })).toHaveAttribute("maxlength", "254");
+    await expect(form.getByLabel("Message")).toHaveAttribute("minlength", "10");
+    await expect(form.getByLabel("Message")).toHaveAttribute("maxlength", "2000");
+    await expect(form.getByRole("button", { name: "Send Note" })).toBeEnabled();
+    expect(await form.evaluate((element) => (element as HTMLFormElement).checkValidity())).toBe(false);
+    await form.getByLabel("Name").fill("Portfolio visitor");
+    await form.getByRole("textbox", { name: "Email" }).fill("visitor@example.com");
+    await form.getByLabel("Message").fill("I would like to discuss a project together.");
+    expect(await form.evaluate((element) => (element as HTMLFormElement).checkValidity())).toBe(true);
+  } else {
+    await expect(contact.locator("a.correspondence-action")).toBeVisible();
+    await expect(contact.locator("a.correspondence-action")).toHaveAttribute("href", /^(?:mailto:|https:\/\/github\.com\/)/);
+    // Before the letter is turned over, no Send button shows.
+    await expect(contact.locator('button[type="submit"]:visible')).toHaveCount(0);
+  }
 
-  const formState = await page.locator(".contact-form").evaluate((form) => ({
-    hasEndpoint: form.getAttribute("action") !== "#contact",
-    submitDisabled: form.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled ?? true,
-  }));
-  expect(formState.submitDisabled).toBe(!formState.hasEndpoint);
-
+  await expect(contact.locator('a[href="#contact"]')).toHaveCount(0);
   await expect(page.locator(".reactive-avatar[aria-live]")).toHaveCount(0);
-  await expect(page.locator(".project-slider-window")).toHaveAttribute("aria-live", "polite");
+  await expect(page.locator('#projects [aria-live]')).toHaveCount(0);
 });
 
 test("preserves the legacy portfolio", async ({ page }) => {

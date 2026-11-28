@@ -7,6 +7,7 @@ This migration preserves the original static portfolio assets and copies them in
 | Type | Count |
 | --- | ---: |
 | PNG | 298 |
+| WebP | 2 |
 | SVG | 166 |
 | JPG | 8 |
 | JSON | 3 |
@@ -18,6 +19,8 @@ This migration preserves the original static portfolio assets and copies them in
 ## Primary Asset Groups
 
 - `avatars/` contains the seven transparent avatar illustrations plus the avatar contact sheet and manifest.
+- `avatars/working-at-desk-cutout.webp` is the cleaned working portrait used by the premium hero. The source PNG is preserved.
+- `materials/cotton-paper.webp` provides the generated cotton-paper grain shared by the page and loose sheets. Prompts and provenance are recorded in `premium-upgrade.md`.
 - `artifacts/01-homepage-layout/` contains separated homepage source crops, transparent PNGs, and recreated tech SVGs.
 - `artifacts/03-icons-doodles/` contains the hand-drawn icons, contact icons, education doodles, arrows, scribbles, and tech icon exports.
 - `artifacts/04-hand-drawn-ui-elements/` contains tape, sticky notes, paper clips, pushpins, buttons, bubbles, paper, and arrows.
@@ -43,9 +46,9 @@ The Next.js app references used assets through `src/data/assets.ts`. This provid
 - project-card paper, tape, paperclip, tag, and title-ray assets
 - the toolkit SVG sprite
 
-Keeping the full taxonomy in `public/assets` preserves source context, while semantic aliases keep component code readable. The original `assets/` tree contains 283 PNG files; the 15 additional PNGs in `public/assets/` are the selected Experience road and its generated candidates.
+Keeping the full taxonomy in `public/assets` preserves source context, while semantic aliases keep component code readable. The original `assets/` tree contains 283 PNG files; the Experience road was generated separately: its selected artwork ships as `public/assets/artifacts/experience-road/sketchbook-road-diagonal-selected.webp`.
 
-The selected road path is referenced directly by `ExperienceJourneySection.tsx`; the remaining files under `artifacts/experience-road/candidates/` are retained visual alternatives.
+The selected road path is referenced directly by `ExperienceJourneySection.tsx`. Its lossless PNG source, the reference sketches and the generated candidates live in `design-source/experience-road/`, outside `public/`, so they are kept for re-encoding without being deployed.
 
 ## Legacy Copy
 

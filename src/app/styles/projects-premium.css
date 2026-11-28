@@ -1,0 +1,209 @@
+.projects-section.projects-premium {
+  display: block;
+  min-height: 0;
+  padding-inline: var(--scene-inline-padding);
+  padding-block: clamp(76px, 8vw, 120px);
+}
+/* The Projects tab lands on "03 / Selected work", like About, Toolkit and Education: the
+   chapter lands at the top and its own padding just clears the top bar. */
+@media (min-width: 901px) {
+  #projects { scroll-margin-top: 0; }
+  .projects-section.projects-premium { padding-top: clamp(80px, 12svh, 96px); }
+}
+
+.project-notebook { width: min(100%, 1220px); margin-inline: auto; }
+.project-heading { display: grid; grid-template-columns: 1.15fr 1fr; align-items: end; gap: 32px; }
+.project-heading__intro { max-width: 36ch; margin: 0 0 5px; }
+.project-heading__kicker { margin-top: 0; }
+.project-heading h2 { margin-block: 9px 0; }
+.project-index { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 30px 0 48px; padding-block: 16px; border-block: 1px solid #51443835; }
+.project-index a { display: inline-flex; gap: 8px; align-items: center; min-height: 40px; font: 500 13px/1.35 var(--font-ui); text-underline-offset: 5px; }
+.project-index a:hover { text-decoration: underline; text-decoration-color: var(--red-pencil); }
+.project-index a span { color: #756652; font-size: 10px; font-variant-numeric: tabular-nums; }
+/* Link-Shrink spans the row; every later card sits two to a row. Each folio is as long as
+   its own content, like pinned sheets of different lengths. */
+.project-folios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 34px; align-items: start; }
+.project-folio-wrap { min-width: 0; container-type: inline-size; }
+.project-folio-wrap--featured { grid-column: 1 / -1; }
+
+.project-folio {
+  --folio-accent: #356193;
+  --folio-tint: #e3eaf0;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  height: 100%;
+  scroll-margin-top: 100px;
+}
+.project-folio__paper { height: 100%; --paper-pivot: calc(100% - 34px) 0px; }
+.project-folio__surface {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: 31px clamp(22px, 3vw, 38px) 24px;
+  border: 1px solid #7b664c40;
+  border-radius: 2px 4px 5px 2px;
+  background:
+    linear-gradient(112deg, #fff9ed8c, transparent 35%, #b5997012 95%),
+    var(--paper-grain, url("/assets/artifacts/08-textures-background/transparent-png/notebook-paper-texture-soft.png")) center / 420px 420px repeat,
+    #fff9ed;
+  box-shadow: 0 1px 1px #62452825, 1px 5px 7px -4px #513b283b, 4px 14px 24px -15px #4c372b57, inset 0 1px 0 #fffdf3;
+}
+.project-folio--case-graph { --folio-accent: #3f7653; --folio-tint: #e5ecda; }
+.project-folio--medical { --folio-accent: #80609b; --folio-tint: #eee3f0; }
+.project-folio--pipeline { --folio-accent: #3f7653; --folio-tint: #e5ecda; }
+.project-folio__surface::before { content: ""; position: absolute; z-index: -1; inset: 6px -3px -5px 5px; border-right: 1px solid #77675036; border-bottom: 1px solid #77675036; border-radius: 3px 1px 7px 2px; background: linear-gradient(transparent calc(100% - 4px), #eee3d2 0); box-shadow: 0 2px 3px #64503320; rotate: -0.3deg; }
+.project-folio__surface::after { content: ""; position: absolute; pointer-events: none; bottom: -1px; right: -1px; width: 24px; height: 24px; background: linear-gradient(135deg, #e0d0b6 0%, #f1e5d0 46%, #f8efe3 49%, #ad947237 52%, #f8efe3 57%); border-top-left-radius: 3px; }
+.project-folio > .project-folio__pin { position: absolute; z-index: 3; top: -27px; right: 18px; left: auto; --pushpin-width: 31px; --pushpin-height: 43px; transform: rotate(9deg); }
+.project-folio__header { position: relative; z-index: 1; }
+.project-folio__category { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font: 600 11px/1.35 var(--font-ui); color: #5f574c; letter-spacing: 0.065em; text-transform: uppercase; }
+.project-folio__number { display: inline-grid; place-items: center; width: 29px; height: 29px; flex-shrink: 0; border: 1px solid #80715b63; border-radius: 48% 53% 47% 50%; font: 500 12px/1 var(--font-ui); color: var(--folio-accent); }
+.project-folio h3 { margin: 0; font: 400 clamp(30px, 7.4cqi, 40px)/1.06 var(--font-sketch-caps); letter-spacing: -0.015em; text-wrap: balance; }
+
+/* Each sketch is a still drawing, described for screen readers by its label. */
+.project-diagram { position: relative; margin: 25px -5px 18px; padding: 20px 5px 10px; border-block: 1px solid #95816a35; background: linear-gradient(#5478a70b 1px, transparent 1px), linear-gradient(90deg, #5478a70b 1px, transparent 1px); background-size: 18px 18px; }
+.project-diagram::before { content: ""; position: absolute; top: -9px; left: 53%; width: 59px; height: 18px; background: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / 100% 100% no-repeat; rotate: -4deg; opacity: 0.75; }
+.project-diagram__label { display: block; padding-left: 8px; font: 500 10px/1.3 var(--font-ui); letter-spacing: 0.025em; color: #706455; }
+.project-diagram > svg { width: min(100%, 440px); height: auto; max-height: 270px; margin: 5px auto 0; overflow: visible; }
+.diagram-ink { fill: none; stroke: #403b35; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.diagram-wash { fill: var(--folio-tint); opacity: 0.58; }
+.diagram-ink .diagram-link { stroke: #3e6b9e; stroke-width: 2; stroke-dasharray: 5 4; }
+.diagram-ink .diagram-observe { stroke: #427755; stroke-width: 1.8; }
+.diagram-ink .diagram-center { fill: #f6ede2; stroke: #ad463b; stroke-width: 2; }
+.diagram-label { fill: #353d46; font: 17px var(--font-hand); text-anchor: middle; }
+.diagram-note { fill: #a94337; font: 17px var(--font-hand); }
+.diagram-pencil { fill: none; stroke: #bd5345; stroke-width: 1.6; stroke-linecap: round; }
+
+.project-folio__body { display: flex; flex: 1; flex-direction: column; }
+/* Each proof point sits in its description: the card's colour rules the text and underlines
+   its key phrases. */
+.project-folio__description { margin: 0; padding-left: 13px; border-left: 2px solid var(--folio-accent); color: #423d35; font: 400 clamp(20px, 4.9cqi, 23px)/1.4 var(--font-hand); text-wrap: pretty; }
+.project-description-mark {
+  padding: 0 1px 2px;
+  background:
+    linear-gradient(178deg, transparent 0 70%, color-mix(in srgb, var(--folio-accent) 75%, transparent) 72% 79%, transparent 80%) 0 100% / 100% 0.9em no-repeat,
+    linear-gradient(181deg, transparent 0 75%, color-mix(in srgb, var(--folio-accent) 45%, transparent) 77% 83%, transparent 84%) 0 100% / 92% 0.9em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Technology chips as on the deployed site: Patrick Hand in a hand-drawn tag frame. The frame
+   drawing carries its own cream paper; whitened and multiplied onto the card, only its pencil
+   lines and shading show, so each chip takes the card's paper colour. */
+.project-folio__technologies { display: flex; flex-wrap: wrap; gap: 13px; margin: 16px 0 20px; padding: 0; list-style: none; }
+.project-folio__technologies li { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 59px; min-height: 30px; padding: 8px 12px; color: var(--ink); font: 500 17px/1 var(--font-sketch); }
+.project-folio__technologies li::before { content: ""; position: absolute; inset: -5px -8px -7px; z-index: -1; background: url("/assets/artifacts/project-card/sketch-tech-tag-frame.png") center / 100% 100% no-repeat; pointer-events: none; filter: grayscale(1) brightness(1.07); mix-blend-mode: multiply; }
+
+/* GitHub and Live demo as on the deployed site: blue marker capitals over a double pencil
+   stroke, red on hover. */
+.project-folio__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 9px; border-top: 1px dashed #9682695c; }
+.project-folio__actions a { position: relative; display: inline-flex; align-items: center; gap: 7px; padding-bottom: 9px; color: #1f6fd1; font: 700 20px/1 var(--font-sketch-caps); letter-spacing: 0.05em; text-decoration: none; text-shadow: 0.25px 0 currentColor; text-transform: uppercase; transition: color 0.18s ease; }
+.project-folio__actions a::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: linear-gradient(176deg, transparent 0 35%, currentColor 36% 52%, transparent 53%), linear-gradient(179deg, transparent 0 58%, currentColor 59% 72%, transparent 73%); background-repeat: no-repeat; opacity: 0.95; rotate: -1deg; }
+.project-folio__actions a > span { white-space: nowrap; }
+.project-folio__actions a:hover, .project-folio__actions a:focus-visible { color: var(--red); }
+.project-folio__no-source { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-muted); font: 600 13px/1.3 var(--font-ui); }
+
+.project-case-note { margin: 0 0 20px; border-top: 1px dashed #9682695c; }
+.project-case-note summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 0; color: var(--folio-accent); font: 600 12px/1.4 var(--font-ui); cursor: pointer; list-style: none; }
+.project-case-note summary::-webkit-details-marker { display: none; }
+.project-case-note summary:hover { color: #a94337; }
+.project-case-note__mark { position: relative; width: 12px; height: 12px; flex-shrink: 0; }
+.project-case-note__mark::before, .project-case-note__mark::after { content: ""; position: absolute; left: 0; top: 5px; width: 12px; height: 1.5px; background: currentColor; }
+.project-case-note__mark::after { rotate: 90deg; transition: rotate 160ms ease; }
+.project-case-note[open] .project-case-note__mark::after { rotate: 0deg; }
+.project-case-note__body { padding: 2px 0 12px; animation: case-note-open 220ms ease-out; }
+.project-case-note__body strong { font: 400 24px/1.15 var(--font-sketch-caps); color: var(--folio-accent); }
+.project-case-note__body p { margin: 8px 0 0; font: 400 18px/1.4 var(--font-hand); color: #4d4439; text-wrap: pretty; }
+.project-case-note summary:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 4px; }
+@keyframes case-note-open { from { opacity: 0.6; translate: 0 -3px; } to { opacity: 1; translate: 0 0; } }
+
+@container (min-width: 690px) {
+  .project-folio--featured .project-folio__surface { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; padding: 38px 40px 24px; }
+  .project-folio--featured .project-folio__header { grid-column: 1; grid-row: 1; }
+  .project-folio--featured h3 { font-size: clamp(42px, 5.2cqi, 62px); }
+  .project-folio--featured .project-diagram { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-block: 2px 22px; padding-block: 22px 16px; rotate: 1deg; }
+  .project-folio--featured .project-diagram > svg { max-height: 330px; }
+  .project-folio--featured .project-folio__body { grid-column: 1; grid-row: 2; }
+  .project-folio--featured .project-folio__description { margin-top: 20px; font-size: 24px; }
+  .project-folio--featured .project-folio__actions { grid-column: 1 / -1; grid-row: 3; }
+}
+
+/* Cards 2 onward: on desktop widths their sketch, type and spacing scale with screen height,
+   and titles size to the card so each stays on one line. */
+@media (min-width: 901px) {
+  .project-folio:not(.project-folio--featured) .project-folio__surface { padding-top: clamp(20px, 3.6svh, 31px); padding-bottom: clamp(10px, 2svh, 24px); }
+  .project-folio:not(.project-folio--featured) .project-folio__category { margin-bottom: clamp(6px, 1.4svh, 12px); }
+  .project-folio:not(.project-folio--featured) h3 { font-size: clamp(28px, min(6.6cqi, 5.4svh), 40px); }
+  .project-folio:not(.project-folio--featured) .project-diagram { margin-block: clamp(12px, 2.6svh, 25px) clamp(8px, 2svh, 18px); padding-block: clamp(10px, 2.2svh, 20px) clamp(4px, 1svh, 10px); }
+  .project-folio:not(.project-folio--featured) .project-diagram > svg { max-height: clamp(170px, 34svh, 270px); }
+  .project-folio:not(.project-folio--featured) .project-folio__description { font-size: clamp(19px, min(4.9cqi, 3.2svh), 23px); line-height: 1.36; }
+  .project-folio:not(.project-folio--featured) .project-case-note { margin-bottom: clamp(4px, 1.4svh, 20px); }
+}
+
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
+  .project-folio__actions a, .project-case-note__mark::after { transition: none; }
+  .project-case-note__body { animation: none; }
+}
+@media (max-width: 1100px) {
+  .project-heading { grid-template-columns: 1fr; gap: 18px; }
+  .project-heading__intro { max-width: 48ch; }
+}
+@media (max-width: 820px) {
+  .project-folio__technologies { gap: clamp(10px, 3vw, 18px); margin: clamp(16px, 5vw, 24px) 0 clamp(20px, 6vw, 30px); }
+  .project-folio__technologies li { min-width: clamp(68px, 22vw, 96px); min-height: clamp(31px, 8vw, 40px); font-size: clamp(16px, 4.6vw, 22px); }
+  .project-folio__actions a { font-size: clamp(20px, 5.8vw, 28px); }
+}
+@media (max-width: 760px) {
+  .project-folios { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .project-index { gap: 4px 19px; margin-block: 22px 40px; }
+  .project-index a { font-size: 12px; }
+  .project-folio__surface { padding: 28px 25px 20px; }
+  .project-folio h3 { font-size: 36px; }
+  .project-diagram { margin-top: 22px; }
+  .project-folio__description { font-size: 22px; }
+}
+@media (max-width: 440px) {
+  .project-folio__technologies { gap: 12px; }
+  .project-folio__technologies li { min-width: 0; font-size: 15px; }
+  .project-folio__actions a { font-size: 21px; }
+}
+@media (max-width: 420px) {
+  .project-folio__surface { padding-inline: 19px; }
+  .project-folio h3 { font-size: 31px; }
+  .project-folio__category { font-size: 10px; }
+  .project-folio__description { font-size: 21px; }
+}
+
+/* Projects footer: the deployed site's centred "View all projects" link and its two
+   notes, redrawn as deckled paper with tape. The blue note links to Contact. */
+.project-notebook__footer { display: grid; justify-content: stretch; justify-items: center; gap: clamp(28px, 4vw, 44px); margin-top: clamp(36px, 5vw, 56px); }
+.project-more-link { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 0; padding-bottom: 9px; color: #1f6fd1; font: 700 20px/1 var(--font-sketch-caps); letter-spacing: 0.05em; text-decoration: none; text-shadow: 0.25px 0 currentColor; text-transform: uppercase; transition: color 0.18s ease; }
+.project-more-link::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: linear-gradient(176deg, transparent 0 35%, currentColor 36% 52%, transparent 53%), linear-gradient(179deg, transparent 0 58%, currentColor 59% 72%, transparent 73%); background-repeat: no-repeat; opacity: 0.95; rotate: -1deg; }
+.project-more-link:hover, .project-more-link:focus-visible { color: var(--red); }
+.project-footer-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 390px)); justify-content: center; gap: clamp(28px, 6vw, 92px); width: 100%; }
+.project-footer-note { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px; margin: 0; padding: 16px 26px 16px 32px; color: var(--ink); font: 700 clamp(17px, 1.3vw, 21px)/1.15 var(--font-sketch); letter-spacing: 0.04em; text-decoration: none; filter: drop-shadow(0 1px 1px #59452726) drop-shadow(3px 8px 8px #5945272e); }
+/* The paper is a masked layer just outside the box, like the hero's notes, so its fibre edge shows. */
+.project-footer-note::before { content: ""; position: absolute; inset: -2px; z-index: -1; background: var(--paper-grain, none) center / 440px, var(--note-paper); background-blend-mode: multiply; -webkit-mask: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat; mask: url("/assets/materials/deckle-mask.svg") 0 0 / 100% 100% no-repeat; }
+.project-footer-note::after { content: ""; position: absolute; top: -11px; left: 50%; width: 74px; height: 22px; background: url("/assets/artifacts/08-textures-background/svg/tape-strip.svg") center / 100% 100% no-repeat; translate: -50% 0; rotate: -3deg; opacity: 0.85; }
+/* Each note lifts off the page and swings a little on hover, like paper held by one strip of tape. */
+.project-footer-note { transition: rotate 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.22s ease; }
+.project-footer-note:hover { translate: 0 -5px; filter: drop-shadow(0 2px 2px #5945272e) drop-shadow(5px 14px 12px #59452738); }
+.project-footer-note--yellow { --note-paper: #f3dfa0; rotate: -0.6deg; }
+.project-footer-note--yellow:hover { rotate: -1.8deg; }
+.project-footer-note--blue { --note-paper: #a9d4ec; rotate: 0.5deg; }
+.project-footer-note--blue:hover, .project-footer-note--blue:focus-visible { rotate: 1.6deg; }
+.project-footer-note--blue:focus-visible { outline: 2px solid var(--red-pencil); outline-offset: 5px; }
+.project-footer-note__icon { flex: 0 0 auto; display: block; background: center / contain no-repeat; opacity: 0.88; }
+.project-footer-note__icon--camera { width: 46px; height: 38px; background-image: url("data:image/svg+xml,%3Csvg width='74' height='58' viewBox='0 0 74 58' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23242423' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 18h12l5-7h17l5 7h10c4 0 7 3 7 7v22c0 4-3 7-7 7H13c-4 0-7-3-7-7V25c0-4 3-7 7-7z'/%3E%3Ccircle cx='39' cy='36' r='12'/%3E%3Ccircle cx='39' cy='36' r='6' opacity='.45'/%3E%3Cpath d='M13 18c2-2 5-3 9-3M6 29c2-1 4-2 6-2M61 23c2 1 4 2 5 4' opacity='.35'/%3E%3C/g%3E%3C/svg%3E"); }
+.project-footer-note__icon--sparkle { width: 36px; height: 34px; background-image: url("data:image/svg+xml,%3Csvg width='62' height='58' viewBox='0 0 62 58' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23242423' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 7l4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11z'/%3E%3Cpath d='M18 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z'/%3E%3Cpath d='M18 8v8M14 12h8M51 43v6M48 46h6' opacity='.42'/%3E%3C/g%3E%3C/svg%3E"); }
+@media (max-width: 760px) {
+  .project-footer-notes { grid-template-columns: minmax(0, 390px); }
+}
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
+  .project-more-link, .project-footer-note { transition: none; }
+  .project-footer-note:hover { translate: none; }
+}

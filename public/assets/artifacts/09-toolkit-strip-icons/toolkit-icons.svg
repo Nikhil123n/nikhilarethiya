@@ -45,7 +45,7 @@
   </symbol>
 
   <symbol id="icon-django" viewBox="0 0 64 64">
-    <text x="4" y="39" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="900" fill="#092E20">django</text>
+    <text x="5" y="39" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="900" fill="#092E20" textLength="54" lengthAdjust="spacingAndGlyphs">django</text>
     <path d="M4 46c13 3 35 3 56 0" fill="none" stroke="#242423" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 5"/>
   </symbol>
 

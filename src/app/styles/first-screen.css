@@ -1,0 +1,143 @@
+/* First-screen fit for laptops (approved from /lab/first-screen, 2026-11-24): on desktop
+   widths the hero, About, Toolkit and Education are each one screen tall, scaling with screen height as
+   well as width, so a 14-16" laptop shows each chapter without scrolling. */
+
+/* The hero fits a laptop's first screen. On desktop widths the hero is
+   one screen tall; type, spacing and the illustration scale with screen height as well
+   as width, and the two desk notes are pinned onto the paper around the illustration
+   instead of stacking below it. The mantra and the copy are unchanged. */
+@media (min-width: 901px) {
+  .hero {
+    min-height: 100svh;
+    align-items: center;
+    padding-top: clamp(84px, 12svh, 132px);
+    padding-bottom: clamp(24px, 5svh, 72px);
+  }
+  .hero-edition { margin-bottom: clamp(10px, 2.4svh, 24px); }
+  .hero-kicker { margin-bottom: clamp(4px, 1.2svh, 12px); }
+  .hero-name { font-size: clamp(50px, min(6.8vw, 10svh), 98px); }
+  .hero-role { margin-top: clamp(12px, 2.6svh, 24px); }
+  .hero-description { margin-top: clamp(10px, 2.2svh, 20px); }
+  .hero-mantra { margin-top: clamp(10px, 2.4svh, 22px); }
+  .hero-actions { margin-top: clamp(14px, 3svh, 28px); }
+
+  .hero-stage { width: min(100%, 560px, calc(78svh - 40px)); }
+  .hero-stage-card { position: relative; }
+  .hero-desk-notes {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    pointer-events: none;
+  }
+  .hero-desk-notes > * { position: absolute; pointer-events: auto; }
+  /* Code note on the paper left of the figure, plan note pinned up by the thought doodle. */
+  .hero-desk-notes > .hero-settle--code { left: -22%; top: 47%; width: 33%; }
+  /* Never hang further out than the page's side padding allows (narrow desktops). */
+  .hero-desk-notes > .hero-note-anchor { right: max(-13%, calc(18px - var(--scene-inline-padding))); top: 12%; width: 36%; }
+  .hero .code-note pre { font-size: clamp(10px, min(0.9vw, 1.6svh), 13px); }
+  .hero .plan-note .certification-copy { font-size: clamp(14px, min(1.28vw, 2.3svh), 19px); }
+  .hero .certifications-card.plan-note { padding: 40px 14px 16px; }
+}
+
+/* About fits a laptop's screen. On desktop widths the chapter is one
+   screen tall; type, spacing, the process note and the stat notes scale with screen
+   height. All copy, order and the five stats are unchanged. */
+@media (min-width: 901px) {
+  /* Land the chapter at the top; its own padding clears the top bar, so the bar's
+     height is not counted twice. */
+  #about { scroll-margin-top: 0; }
+  .about-section {
+    min-height: 100svh;
+    padding-top: clamp(80px, 12svh, 96px);
+    padding-bottom: clamp(20px, 4svh, 72px);
+  }
+  .about-spread { gap: clamp(32px, 5vw, 90px); align-items: start; }
+  .about-narrative .folio-title {
+    margin: clamp(6px, 1.4svh, 16px) 0 clamp(10px, 2svh, 22px);
+    font-size: clamp(36px, min(4.5vw, 6.8svh), 66px);
+  }
+  .about-narrative > p:not(.folio-kicker) {
+    max-width: 46ch;
+    margin-bottom: 0.55em;
+    font-size: clamp(16px, min(1.55vw, 2.65svh), 21px);
+    line-height: 1.4;
+  }
+  .about-narrative > .about-lead { font-size: clamp(19px, min(1.85vw, 3.4svh), 25px) !important; }
+  .about-narrative > .about-margin-note { margin-top: clamp(8px, 1.8svh, 24px); }
+
+  .about-process { padding: clamp(16px, 3svh, 28px) clamp(18px, 2vw, 26px) clamp(14px, 2.6svh, 24px); }
+  .about-process h3 { margin-bottom: clamp(10px, 2.4svh, 24px); font-size: clamp(22px, 4.2svh, 29px); }
+  .about-process ol { gap: clamp(10px, 2.4svh, 24px); }
+  .about-process h4 { font-size: clamp(18px, 3.4svh, 23px); }
+  .about-process li p { font-size: clamp(15px, 2.6svh, 18px); }
+  .about-process-return { margin-top: clamp(10px, 2.4svh, 26px); }
+
+  .about-stats-caption { margin: clamp(10px, 2svh, 54px) 0 clamp(6px, 1.4svh, 20px); }
+  .about-section .stats-grid article { min-height: clamp(84px, 14svh, 170px); padding: clamp(8px, 1.5svh, 17px) 14px; }
+  .about-section .stats-grid img { width: clamp(22px, 3.6svh, 30px); height: clamp(22px, 3.6svh, 30px); margin-bottom: clamp(3px, 0.8svh, 14px); }
+  .about-section .stats-grid strong { min-height: 0; font-size: clamp(28px, min(3.1vw, 4.8svh), 46px); }
+  .about-section .stats-grid span { font-size: clamp(15px, min(1.65vw, 2.8svh), 23px); }
+  /* The counting number is a span inside <strong>; it keeps the number size. */
+  .about-section .stats-grid strong span { font-size: inherit; }
+}
+
+/* Toolkit and Education each fit a laptop's screen. On desktop widths
+   each chapter is one screen tall and lands at the top; type and spacing scale with
+   screen height. Every tool, count, record and line of copy is kept. */
+@media (min-width: 901px) {
+  #toolkit,
+  #education { scroll-margin-top: 0; }
+  .scene.toolkit-premium,
+  .scene.education-premium {
+    min-height: 100svh;
+    padding-top: clamp(80px, 12svh, 96px);
+    padding-bottom: clamp(20px, 4svh, 72px);
+  }
+  .toolkit-premium .chapter-heading,
+  .education-premium .chapter-heading { margin-bottom: clamp(12px, 2.6svh, 54px); }
+  #toolkit .folio-title,
+  #education .folio-title { font-size: clamp(34px, min(4.7vw, 7svh), 64px); }
+
+  /* Toolkit: five tools to a row, so each family is a single line. */
+  .toolkit-ledger { padding: clamp(14px, 2.6svh, 38px) clamp(18px, 2.4vw, 38px); }
+  .toolkit-ledger-caption { padding-bottom: clamp(8px, 1.6svh, 20px); font-size: clamp(17px, 2.6svh, 20px); }
+  .toolkit-family { padding-top: clamp(10px, 2svh, 25px); padding-bottom: clamp(8px, 1.6svh, 20px); }
+  .toolkit-family h3 { margin-bottom: clamp(8px, 1.8svh, 20px); font-size: clamp(18px, min(1.6vw, 3.2svh), 27px); }
+  .toolkit-tools { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 4px; }
+  .toolkit-tool svg { width: clamp(30px, 5svh, 46px); height: clamp(30px, 5svh, 46px); }
+  .toolkit-tool-face,
+  .toolkit-tool > span { gap: 4px; font-size: clamp(13px, min(1.1vw, 2.2svh), 17px); }
+  .toolkit-ledger-footer { margin-top: clamp(8px, 1.6svh, 20px); padding-top: clamp(8px, 1.4svh, 17px); font-size: clamp(15px, 2.4svh, 18px); }
+  /* Scoped by the chapter class so these outrank the card's two-class base rules. */
+  .toolkit-premium .certifications-card--toolkit,
+  .toolkit-premium .certifications-card--toolkit .certifications-card__content { min-height: 0; }
+  .toolkit-premium .certifications-card--toolkit { width: min(100%, 315px, 44svh); }
+  .toolkit-premium .certifications-card--toolkit .certifications-title { font-size: clamp(22px, 4svh, 32px); }
+  .toolkit-premium .certifications-card--toolkit .certification-copy { font-size: clamp(15px, 2.6svh, 19px); }
+
+  /* Education: compact study cards beside a books margin sized to the screen. */
+  .education-records { gap: clamp(10px, 1.8svh, 26px); }
+  .education-record { padding: clamp(10px, 1.8svh, 24px) clamp(20px, 2.5vw, 36px) clamp(12px, 2.2svh, 28px); }
+  .education-record-topline { margin-bottom: clamp(4px, 1.1svh, 20px); }
+  .education-record-body { grid-template-columns: clamp(48px, 8svh, 72px) minmax(0, 1fr); }
+  .education-record-body > img { width: clamp(48px, 8svh, 72px); height: clamp(48px, 8svh, 72px); }
+  .education-record-copy h3 { font-size: clamp(20px, min(2.1vw, 3.7svh), 32px); }
+  .education-school { margin: clamp(3px, 0.8svh, 9px) 0 clamp(6px, 1.3svh, 15px); font-size: clamp(16px, 2.6svh, 20px); }
+  .education-record-copy .education-coursework { max-width: 70ch; margin-top: clamp(6px, 1.3svh, 16px); font-size: clamp(14px, 2.3svh, 17px); line-height: 1.38; }
+  /* On short screens the Coursework label runs into its list, saving a line. */
+  .education-coursework > span { display: inline; margin-right: 8px; }
+  .education-books { width: min(100%, 290px, 34svh); }
+  .education-margin p { font-size: clamp(18px, min(1.8vw, 3.6svh), 28px); }
+}
+
+/* Short laptop screens (up to 720px tall, e.g. 1366x657): the fit above left About only a few
+   pixels to spare, and other systems' font metrics wrap the story one line longer (Linux CI
+   measured 28px over). Tighter spacing here gives the chapter about 40px of slack. */
+@media (min-width: 901px) and (max-height: 720px) {
+  .about-section { padding-top: 70px; padding-bottom: 8px; }
+  .about-narrative .folio-title { margin: 4px 0 8px; }
+  .about-narrative > p:not(.folio-kicker) { line-height: 1.32; margin-bottom: 0.45em; }
+  .about-stats-caption { margin: 6px 0 4px; }
+  .about-section .stats-grid article { min-height: 76px; padding-block: 6px; }
+}

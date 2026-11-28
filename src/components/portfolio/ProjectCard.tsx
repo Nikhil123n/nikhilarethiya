@@ -1,136 +1,78 @@
 import type { Project } from "@/data";
+import { ProjectDiagram } from "./ProjectDiagram";
 import { PushPin, type PushPinColor } from "./PushPin";
+import { TiltCard } from "./TiltCard";
 
 type ProjectCardProps = {
   project: Project;
+  index: number;
   pinColor?: PushPinColor;
 };
 
-export function ProjectCard({ project, pinColor = "blue" }: ProjectCardProps) {
-  const githubHref = project.githubUrl || "#contact";
-  const liveDemoHref = project.liveDemoUrl || project.demoUrl || githubHref;
+export function ProjectCard({ project, index, pinColor = "blue" }: ProjectCardProps) {
+  // Without a demo URL, Live demo points to the repository (backlog: real demos).
+  const demoHref = project.liveDemoUrl || project.demoUrl || project.githubUrl;
+  const note = project.caseNote;
 
   return (
-    <article className="project-card project-card--artifact project-card--reference">
-      <span className="project-card-paper" aria-hidden="true" />
-      <PushPin color={pinColor} className="project-card__pin" />
-      <span className="project-paperclip-pin" aria-hidden="true" />
-      <span className="project-tape-pin" aria-hidden="true" />
-      <div className="project-card-content">
-        <div className={`project-sketch ${project.sketch}-sketch`} aria-hidden="true">
-          {project.sketch === "dashboard" ? <DashboardSketch /> : null}
-          {project.sketch === "medical" ? <MedicalSketch /> : null}
-          {project.sketch === "neural" ? <NeuralSketch /> : null}
-        </div>
-        <h3>
-          <span className="project-title-copy">{project.title}</span>
-          <span className="project-title-star" aria-hidden="true" />
-        </h3>
-        <div className="tags">
-          {project.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-        <p>{renderHighlightedDescription(project.description, project.descriptionHighlights)}</p>
-        <div className="project-card__actions">
-          <a href={githubHref} target={isExternal(githubHref) ? "_blank" : undefined} rel={isExternal(githubHref) ? "noreferrer" : undefined}>
-            {project.ctaLabel} <span>&rarr;</span>
-          </a>
-          <a href={liveDemoHref} target={isExternal(liveDemoHref) ? "_blank" : undefined} rel={isExternal(liveDemoHref) ? "noreferrer" : undefined}>
-            {project.liveDemoLabel || "Live Demo"} <span>&rarr;</span>
-          </a>
-        </div>
+    <article
+      id={`project-${project.id}`}
+      className={`project-folio project-folio--${project.sketch}${index === 0 ? " project-folio--featured" : ""}`}
+      aria-labelledby={`project-title-${project.id}`}
+      tabIndex={-1}
+    >
+      <PushPin color={pinColor} className="project-card__pin project-folio__pin" />
+      <TiltCard className="project-folio__paper" surfaceClassName="project-folio__surface" baseRotate={index % 2 === 0 ? "0.3deg" : "-0.25deg"} pinned>
+      <span className="project-folio__sheet" aria-hidden="true" />
+      <header className="project-folio__header">
+        <p className="project-folio__category">
+          <span className="project-folio__number">{String(index + 1).padStart(2, "0")}</span>
+          {project.category}
+        </p>
+        <h3 id={`project-title-${project.id}`}>{project.title}</h3>
+      </header>
+
+      <ProjectDiagram sketch={project.sketch} />
+
+      <div className="project-folio__body">
+        <p className="project-folio__description">{highlightPhrases(project.description, project.descriptionHighlights)}</p>
+        <ul className="project-folio__technologies" aria-label="Technologies">
+          {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
+        <details className="project-case-note">
+          <summary>Case note <span className="project-case-note__mark" aria-hidden="true" /></summary>
+          <div className="project-case-note__body">
+            <strong>{note.title}</strong>
+            <p>{note.body}</p>
+          </div>
+        </details>
       </div>
+
+      <footer className="project-folio__actions">
+        {project.githubUrl ? (
+          <a href={project.githubUrl} target="_blank" rel="noreferrer">
+            {project.ctaLabel} <span aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <span className="project-folio__no-source">{project.ctaLabel}</span>
+        )}
+        {demoHref ? (
+          <a href={demoHref} target="_blank" rel="noreferrer">
+            {project.liveDemoLabel || "Live demo"} <span aria-hidden="true">→</span>
+          </a>
+        ) : null}
+      </footer>
+      </TiltCard>
     </article>
   );
 }
 
-function isExternal(href: string) {
-  return /^https?:\/\//i.test(href);
-}
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-function renderHighlightedDescription(text: string, phrases: string[] = []) {
-  const highlights = phrases.map((phrase) => phrase.trim()).filter(Boolean);
-
-  if (!text || highlights.length === 0) {
-    return text;
-  }
-
-  const lowerSource = text.toLowerCase();
-  const lowerHighlights = highlights.map((phrase) => phrase.toLowerCase());
-  const nodes = [];
-  let cursor = 0;
-  let key = 0;
-
-  while (cursor < text.length) {
-    let nextIndex = -1;
-    let nextPhrase = "";
-
-    lowerHighlights.forEach((phrase, index) => {
-      const foundIndex = lowerSource.indexOf(phrase, cursor);
-      if (
-        foundIndex !== -1 &&
-        (nextIndex === -1 || foundIndex < nextIndex || (foundIndex === nextIndex && phrase.length > nextPhrase.length))
-      ) {
-        nextIndex = foundIndex;
-        nextPhrase = highlights[index];
-      }
-    });
-
-    if (nextIndex === -1) {
-      nodes.push(text.slice(cursor));
-      break;
-    }
-
-    if (nextIndex > cursor) {
-      nodes.push(text.slice(cursor, nextIndex));
-    }
-
-    nodes.push(
-      <span className="project-description-mark" key={`mark-${key}`}>
-        {text.slice(nextIndex, nextIndex + nextPhrase.length)}
-      </span>,
-    );
-    key += 1;
-    cursor = nextIndex + nextPhrase.length;
-  }
-
-  return nodes;
-}
-
-function DashboardSketch() {
-  return (
-    <>
-      <span className="dash-panel" />
-      <span className="dash-list" />
-      <span className="dash-map" />
-      <span className="dash-chart chart-one" />
-      <span className="dash-chart chart-two" />
-      <span className="dash-pin" />
-    </>
-  );
-}
-
-function MedicalSketch() {
-  return (
-    <>
-      <span className="medical-note note-left" />
-      <span className="medical-note note-right" />
-      <span className="profile-head" />
-      <span className="profile-neck" />
-      <span className="brain-loop loop-one" />
-      <span className="brain-loop loop-two" />
-      <span className="brain-stem" />
-    </>
-  );
-}
-
-function NeuralSketch() {
-  return (
-    <>
-      {Array.from({ length: 8 }, (_, index) => (
-        <span key={index} className={`node n${index + 1}`} />
-      ))}
-    </>
-  );
+// Wrap each phrase in a pencil-underline mark; longest first, so a phrase inside another never splits it.
+// split() with one capture group puts the matches at the odd indexes.
+function highlightPhrases(text: string, phrases: readonly string[] = []) {
+  if (phrases.length === 0) return text;
+  const pattern = new RegExp(`(${[...phrases].sort((a, b) => b.length - a.length).map(escapeRegExp).join("|")})`);
+  return text.split(pattern).map((part, index) => (index % 2 === 1 ? <span className="project-description-mark" key={index}>{part}</span> : part));
 }

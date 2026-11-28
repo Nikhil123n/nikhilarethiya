@@ -1,0 +1,109 @@
+.notebook-rail .tab,
+.notebook-rail .tab:is(:hover, .active) {
+  transform: rotate(var(--tab-rest-angle, -1.2deg));
+}
+
+.notebook-rail .tab:nth-child(even) {
+  --tab-rest-angle: 1.2deg;
+}
+
+.notebook-rail .tab span {
+  position: relative;
+  text-decoration: none;
+}
+
+.notebook-rail .tab span::after {
+  position: absolute;
+  right: -1px;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  border-radius: 50% 25% 45% 20%;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0) rotate(-1deg);
+  transform-origin: left center;
+  transition: transform 180ms ease-out;
+}
+
+.notebook-rail .tab:is(:hover, :focus-visible, .active) span::after {
+  transform: scaleX(1) rotate(-1deg);
+}
+
+.notebook-rail .tab img,
+.top-socials a svg {
+  transform: translateY(0) rotate(0deg);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.top-socials a:is(:hover, :focus-visible) {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notebook-rail .tab:hover img {
+    transform: translateY(-1px) rotate(-6deg);
+  }
+
+  .top-socials a:hover svg {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 900px) {
+  .notebook-rail .tab,
+  .notebook-rail .tab:nth-child(even) {
+    --tab-rest-angle: 0deg;
+  }
+
+  /* All seven chapters fit across the phone: icon over label, no sideways scrolling. */
+  .notebook-rail { height: calc(64px + env(safe-area-inset-bottom)); }
+  .notebook-rail .tab-nav {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    overflow: visible;
+  }
+  .notebook-rail .tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 5px 1px 4px;
+    font-size: clamp(9.5px, 2.85vw, 13px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  .notebook-rail .tab img { width: 19px; height: 19px; }
+  .notebook-rail .tab span { max-width: 100%; }
+}
+
+/* Calm version only when the site is pinned to it (?motion=reduce); the OS setting is not consulted. */
+html[data-motion="reduce"] {
+  .notebook-rail .tab,
+  .notebook-rail .tab:is(:hover, .active) {
+    transform: none;
+  }
+
+  .notebook-rail .tab span::after,
+  .notebook-rail .tab img,
+  .top-socials a svg {
+    transition: none;
+  }
+}
+
+.top-socials a:nth-child(2):is(:hover, :focus-visible) { color: #0a66c2; }
+
+
+@media (max-width: 360px) {
+  .notebook-rail .tab-nav { gap: 3px; padding-inline: 4px; }
+  .notebook-rail .tab { padding-inline: 0; letter-spacing: -0.035em; }
+}
+
+/* The fixed chapter bar must never cover the footer on phones. */
+@media (max-width: 900px) {
+  .site-footer { padding-bottom: calc(22px + 64px + env(safe-area-inset-bottom)); }
+}
