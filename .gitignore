@@ -36,3 +36,6 @@ font_map.md
 # Local browser review evidence
 .playwright-mcp/
 tests/*.local.config.ts
+
+# Design skills installed locally for the coding agents; only the set already on main is tracked.
+.agents/skills/
