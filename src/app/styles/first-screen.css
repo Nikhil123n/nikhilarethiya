@@ -130,3 +130,14 @@
   .education-books { width: min(100%, 290px, 34svh); }
   .education-margin p { font-size: clamp(18px, min(1.8vw, 3.6svh), 28px); }
 }
+
+/* Short laptop screens (up to 720px tall, e.g. 1366x657): the fit above left About only a few
+   pixels to spare, and other systems' font metrics wrap the story one line longer (Linux CI
+   measured 28px over). Tighter spacing here gives the chapter about 40px of slack. */
+@media (min-width: 901px) and (max-height: 720px) {
+  .about-section { padding-top: 70px; padding-bottom: 8px; }
+  .about-narrative .folio-title { margin: 4px 0 8px; }
+  .about-narrative > p:not(.folio-kicker) { line-height: 1.32; margin-bottom: 0.45em; }
+  .about-stats-caption { margin: 6px 0 4px; }
+  .about-section .stats-grid article { min-height: 76px; padding-block: 6px; }
+}
