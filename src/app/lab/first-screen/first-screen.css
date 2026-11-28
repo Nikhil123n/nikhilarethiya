@@ -1,2 +1,0 @@
-/* Review page /lab/first-screen only: every rule is scoped to .lab-first-screen, so it
-   cannot restyle the home page even after client navigation keeps this sheet loaded. */
